@@ -1,0 +1,886 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-26T02:14:40.516Z",
+  "title": "Design System: Gabriel Reverso — Portfólio",
+  "extensions": {
+    "colorMeta": {
+      "constellation-night": {
+        "role": "neutral",
+        "displayName": "Noite de Constelação",
+        "canonical": "#0f0c29",
+        "tonalRamp": [
+          "#16113b",
+          "#241d63",
+          "#33288a",
+          "#4134b2",
+          "#5a4dcb",
+          "#8a81da",
+          "#b6b0e8",
+          "#edebf9"
+        ]
+      },
+      "indigo-dusk": {
+        "role": "neutral",
+        "displayName": "Crepúsculo Índigo",
+        "canonical": "#302b63",
+        "tonalRamp": [
+          "#1a1735",
+          "#2b2759",
+          "#3c367c",
+          "#4e45a0",
+          "#675fba",
+          "#938dce",
+          "#bbb8e0",
+          "#eeedf7"
+        ]
+      },
+      "twilight-base": {
+        "role": "neutral",
+        "displayName": "Base Crepuscular",
+        "canonical": "#24243e",
+        "tonalRamp": [
+          "#1c1c30",
+          "#2f2f51",
+          "#424271",
+          "#545491",
+          "#6e6eab",
+          "#9898c3",
+          "#bebeda",
+          "#efeff6"
+        ]
+      },
+      "deep-space": {
+        "role": "neutral",
+        "displayName": "Espaço Profundo",
+        "canonical": "#020617",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "void": {
+        "role": "neutral",
+        "displayName": "Vazio",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "starlight": {
+        "role": "neutral",
+        "displayName": "Luz Estelar",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "menu-indigo": {
+        "role": "neutral",
+        "displayName": "Índigo de Menu",
+        "canonical": "#251f57",
+        "tonalRamp": [
+          "#181438",
+          "#28215e",
+          "#382f84",
+          "#483ca9",
+          "#6156c3",
+          "#8f87d4",
+          "#b9b4e4",
+          "#edecf8"
+        ]
+      },
+      "menu-indigo-deep": {
+        "role": "neutral",
+        "displayName": "Índigo de Menu Profundo",
+        "canonical": "#191442",
+        "tonalRamp": [
+          "#16123b",
+          "#251e62",
+          "#342a89",
+          "#4335b0",
+          "#5c4fca",
+          "#8b82d9",
+          "#b7b1e7",
+          "#edebf9"
+        ]
+      },
+      "signal-cyan": {
+        "role": "primary",
+        "displayName": "Ciano Sinal",
+        "canonical": "#22d3ee",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "signal-cyan-strong": {
+        "role": "primary",
+        "displayName": "Ciano Sinal Forte",
+        "canonical": "#06b6d4",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "signal-cyan-deep": {
+        "role": "primary",
+        "displayName": "Ciano Profundo",
+        "canonical": "#0891b2",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "nebula-violet": {
+        "role": "secondary",
+        "displayName": "Violeta Nebulosa",
+        "canonical": "#a78bfa",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#8b5cf6",
+          "#a78bfa",
+          "#c4b5fd",
+          "#ede9fe"
+        ]
+      },
+      "nebula-violet-strong": {
+        "role": "secondary",
+        "displayName": "Violeta Nebulosa Forte",
+        "canonical": "#8b5cf6",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#8b5cf6",
+          "#a78bfa",
+          "#c4b5fd",
+          "#ede9fe"
+        ]
+      },
+      "orbit-purple": {
+        "role": "secondary",
+        "displayName": "Roxo Órbita",
+        "canonical": "#c084fc",
+        "tonalRamp": [
+          "#3b0764",
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#a855f7",
+          "#c084fc",
+          "#d8b4fe",
+          "#f3e8ff"
+        ]
+      },
+      "orbit-purple-strong": {
+        "role": "secondary",
+        "displayName": "Roxo Órbita Forte",
+        "canonical": "#a855f7",
+        "tonalRamp": [
+          "#3b0764",
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#a855f7",
+          "#c084fc",
+          "#d8b4fe",
+          "#f3e8ff"
+        ]
+      },
+      "lavender-glow": {
+        "role": "secondary",
+        "displayName": "Lavanda",
+        "canonical": "#c4b5fd",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#8b5cf6",
+          "#a78bfa",
+          "#c4b5fd",
+          "#ede9fe"
+        ]
+      },
+      "dawn-rose": {
+        "role": "tertiary",
+        "displayName": "Rosa Aurora",
+        "canonical": "#fda4af",
+        "tonalRamp": [
+          "#4c0519",
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#f43f5e",
+          "#fb7185",
+          "#fda4af",
+          "#ffe4e6"
+        ]
+      },
+      "dawn-rose-strong": {
+        "role": "tertiary",
+        "displayName": "Rosa Aurora Forte",
+        "canonical": "#fb7185",
+        "tonalRamp": [
+          "#4c0519",
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#f43f5e",
+          "#fb7185",
+          "#fda4af",
+          "#ffe4e6"
+        ]
+      },
+      "blush-pink": {
+        "role": "tertiary",
+        "displayName": "Rosa Blush",
+        "canonical": "#f9a8d4",
+        "tonalRamp": [
+          "#500724",
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#ec4899",
+          "#f9a8d4",
+          "#fbcfe8",
+          "#fce7f3"
+        ]
+      },
+      "comet-blue": {
+        "role": "tertiary",
+        "displayName": "Azul Cometa",
+        "canonical": "#3b82f6",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#3b82f6",
+          "#60a5fa",
+          "#93c5fd",
+          "#dbeafe"
+        ]
+      },
+      "shape-cobalt": {
+        "role": "decorative",
+        "displayName": "Cobalto",
+        "canonical": "#053eb0",
+        "tonalRamp": [
+          "#021a4a",
+          "#042c7c",
+          "#053dae",
+          "#064fdf",
+          "#2068f9",
+          "#6094fa",
+          "#9cbcfc",
+          "#e6eefe"
+        ]
+      },
+      "shape-azure": {
+        "role": "decorative",
+        "displayName": "Azure",
+        "canonical": "#016bd6",
+        "tonalRamp": [
+          "#00264c",
+          "#013f7f",
+          "#0159b2",
+          "#0172e4",
+          "#1b8cfe",
+          "#5dadfe",
+          "#99ccff",
+          "#e6f2ff"
+        ]
+      },
+      "shape-sky": {
+        "role": "decorative",
+        "displayName": "Céu",
+        "canonical": "#0193d6",
+        "tonalRamp": [
+          "#00344c",
+          "#01577f",
+          "#017ab2",
+          "#019de4",
+          "#1bb6fe",
+          "#5dcbfe",
+          "#99dfff",
+          "#e6f7ff"
+        ]
+      },
+      "shape-electric-violet": {
+        "role": "decorative",
+        "displayName": "Violeta Elétrico",
+        "canonical": "#9a01d6",
+        "tonalRamp": [
+          "#37004c",
+          "#5b017f",
+          "#8001b2",
+          "#a401e4",
+          "#be1bfe",
+          "#d15dfe",
+          "#e299ff",
+          "#f8e6ff"
+        ]
+      },
+      "shape-magenta-violet": {
+        "role": "decorative",
+        "displayName": "Magenta-Violeta",
+        "canonical": "#af01d6",
+        "tonalRamp": [
+          "#3e004c",
+          "#68017f",
+          "#9101b2",
+          "#bb01e4",
+          "#d41bfe",
+          "#e15dfe",
+          "#ec99ff",
+          "#fae6ff"
+        ]
+      },
+      "shape-royal-purple": {
+        "role": "decorative",
+        "displayName": "Roxo Real",
+        "canonical": "#8101d6",
+        "tonalRamp": [
+          "#2e004c",
+          "#4c017f",
+          "#6b01b2",
+          "#8a01e4",
+          "#a31bfe",
+          "#be5dfe",
+          "#d699ff",
+          "#f5e6ff"
+        ]
+      },
+      "shape-ultraviolet": {
+        "role": "decorative",
+        "displayName": "Ultravioleta",
+        "canonical": "#4f01d6",
+        "tonalRamp": [
+          "#1c004c",
+          "#2f017f",
+          "#4201b2",
+          "#5401e4",
+          "#6e1bfe",
+          "#985dfe",
+          "#be99ff",
+          "#efe6ff"
+        ]
+      },
+      "shape-plum": {
+        "role": "decorative",
+        "displayName": "Ameixa",
+        "canonical": "#5f0b81",
+        "tonalRamp": [
+          "#340646",
+          "#570a75",
+          "#790ea4",
+          "#9c12d3",
+          "#b52ced",
+          "#cb69f2",
+          "#dea1f7",
+          "#f7e8fd"
+        ]
+      },
+      "shape-amethyst": {
+        "role": "decorative",
+        "displayName": "Ametista",
+        "canonical": "#6037ad",
+        "tonalRamp": [
+          "#20123a",
+          "#361f61",
+          "#4b2b87",
+          "#6137ae",
+          "#7a51c8",
+          "#a183d8",
+          "#c4b2e6",
+          "#f0ecf9"
+        ]
+      },
+      "halo-ice": {
+        "role": "decorative",
+        "displayName": "Halo Gelo",
+        "canonical": "#99f6ff",
+        "tonalRamp": [
+          "#00464d",
+          "#007480",
+          "#00a3b3",
+          "#00d1e6",
+          "#1aebff",
+          "#5cf1ff",
+          "#99f6ff",
+          "#e5fdff"
+        ]
+      },
+      "halo-indigo": {
+        "role": "decorative",
+        "displayName": "Halo Índigo",
+        "canonical": "#3d34ad",
+        "tonalRamp": [
+          "#15123b",
+          "#231d62",
+          "#302989",
+          "#3e35b0",
+          "#584fca",
+          "#8882d9",
+          "#b5b1e7",
+          "#ecebf9"
+        ]
+      },
+      "halo-violet": {
+        "role": "decorative",
+        "displayName": "Halo Violeta",
+        "canonical": "#6634ad",
+        "tonalRamp": [
+          "#23123b",
+          "#3a1d62",
+          "#512989",
+          "#6835b0",
+          "#824fca",
+          "#a682d9",
+          "#c7b1e7",
+          "#f1ebf9"
+        ]
+      },
+      "halo-orchid": {
+        "role": "decorative",
+        "displayName": "Halo Orquídea",
+        "canonical": "#9b34ad",
+        "tonalRamp": [
+          "#35123b",
+          "#581d62",
+          "#7b2989",
+          "#9e35b0",
+          "#b84fca",
+          "#cc82d9",
+          "#dfb1e7",
+          "#f7ebf9"
+        ]
+      },
+      "linkedin-blue": {
+        "role": "brand",
+        "displayName": "LinkedIn Blue",
+        "canonical": "#0e76a8",
+        "tonalRamp": [
+          "#063247",
+          "#0a5376",
+          "#0e74a5",
+          "#1295d4",
+          "#2baeed",
+          "#68c6f2",
+          "#a1dbf7",
+          "#e7f6fd"
+        ]
+      },
+      "linkedin-blue-deep": {
+        "role": "brand",
+        "displayName": "LinkedIn Blue Profundo",
+        "canonical": "#0f6086",
+        "tonalRamp": [
+          "#083145",
+          "#0d5273",
+          "#1273a1",
+          "#1794ce",
+          "#31ade8",
+          "#6cc5ef",
+          "#a3dbf5",
+          "#e8f6fc"
+        ]
+      },
+      "github-graphite": {
+        "role": "brand",
+        "displayName": "GitHub Graphite",
+        "canonical": "#24292e",
+        "tonalRamp": [
+          "#22262b",
+          "#384048",
+          "#4e5964",
+          "#657381",
+          "#7e8c9a",
+          "#a3adb7",
+          "#c6ccd2",
+          "#f1f2f4"
+        ]
+      },
+      "github-graphite-deep": {
+        "role": "brand",
+        "displayName": "GitHub Graphite Profundo",
+        "canonical": "#191d22",
+        "tonalRamp": [
+          "#20262c",
+          "#363f49",
+          "#4c5867",
+          "#617184",
+          "#7b8a9e",
+          "#a1acba",
+          "#c4cbd4",
+          "#f0f2f4"
+        ]
+      },
+      "ember-red": {
+        "role": "brand",
+        "displayName": "Ember Red",
+        "canonical": "#a33939",
+        "tonalRamp": [
+          "#391414",
+          "#5e2121",
+          "#842e2e",
+          "#aa3b3b",
+          "#c45555",
+          "#d58686",
+          "#e5b3b3",
+          "#f8ecec"
+        ]
+      },
+      "ember-red-deep": {
+        "role": "brand",
+        "displayName": "Ember Red Profundo",
+        "canonical": "#802626",
+        "tonalRamp": [
+          "#3b1212",
+          "#621d1d",
+          "#8a2929",
+          "#b13535",
+          "#ca4e4e",
+          "#da8181",
+          "#e8b0b0",
+          "#f9ebeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o nome 'Gabriel' no hero, em ciano."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção centralizados."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sobretítulos, títulos de card/experiência, texto de botão."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Parágrafos de Sobre mim e modais."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Frases de apoio sob títulos de seção."
+      },
+      "mono-display": {
+        "displayName": "Mono Display",
+        "purpose": "'Desenvolvedor' + typewriter no hero."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Descrições de card, 'Veja mais!', rodapé."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-lift",
+        "value": "0 4px 6px -1px #0005, 0 2px 4px -2px #0005",
+        "purpose": "Todos os botões de ação."
+      },
+      {
+        "name": "header-bar",
+        "value": "0 10px 15px -3px #0003",
+        "purpose": "Header fixo."
+      },
+      {
+        "name": "side-drawer",
+        "value": "-5px 0 10px 0 rgba(0,0,0,0.7)",
+        "purpose": "Gaveta de menu mobile."
+      },
+      {
+        "name": "footer-inset",
+        "value": "inset 0 10px 10px 0 #00000060",
+        "purpose": "Rodapé afundado."
+      },
+      {
+        "name": "constellation-vignette",
+        "value": "inset -8px 0 50px 25px #020617",
+        "purpose": "Borda do padrão de constelação em Projetos."
+      },
+      {
+        "name": "logo-glow",
+        "value": "drop-shadow(0 0 10px rgba(255,255,255,0.111))",
+        "purpose": "Logos de tecnologia (filter)."
+      },
+      {
+        "name": "go-to-start",
+        "value": "0 10px 15px -3px #0004",
+        "purpose": "Forma-botão 'Home' em Contato."
+      },
+      {
+        "name": "halo",
+        "value": "conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); blur 13px (5px minimalista, 20px no hover)",
+        "purpose": "Moldura girante de destaque máximo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "aos-section",
+        "value": "800ms ease-in-out, mirror",
+        "purpose": "Entrada fade/fade-up das seções."
+      },
+      {
+        "name": "aos-stagger",
+        "value": "100ms",
+        "purpose": "Atraso em cascata entre cards de projeto."
+      },
+      {
+        "name": "halo-spin",
+        "value": "5s linear infinite",
+        "purpose": "Rotação do halo completo (cards)."
+      },
+      {
+        "name": "halo-spin-minimal",
+        "value": "10s linear infinite",
+        "purpose": "Rotação do halo minimalista (CTA, modal)."
+      },
+      {
+        "name": "hover-state",
+        "value": "150ms transition-all",
+        "purpose": "Troca de cor e escala 1.05–1.1 no hover."
+      },
+      {
+        "name": "card-reveal",
+        "value": "200ms ease-in-out",
+        "purpose": "Revelação da descrição do card."
+      },
+      {
+        "name": "typewriter-pause",
+        "value": "2500ms",
+        "purpose": "Pausa entre Mobile / Desktop / Web."
+      },
+      {
+        "name": "parallax",
+        "value": "-10px a -50px por viewport",
+        "purpose": "Deslocamento por mouse no hero (desligado no mobile)."
+      },
+      {
+        "name": "scroll-hint",
+        "value": "1.5s–2s ease-in-out infinite",
+        "purpose": "Indicador de scroll (mouse/dedo)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-type-xs",
+        "value": "350px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "about-stack",
+        "value": "780px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "nav-drawer",
+        "value": "1300px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "1430px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão LinkedIn",
+      "kind": "button",
+      "refersTo": "button-linkedin",
+      "description": "Botão social tátil nas cores reais do LinkedIn; hero, Sobre mim e Contato.",
+      "html": "<button class=\"ds-btn-linkedin\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z\"/></svg> Linkedin</button>",
+      "css": ".ds-btn-linkedin { display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:11rem; border:none; border-radius:0.75rem; background:#0e76a8; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; box-shadow:0 4px 6px -1px #0005, 0 2px 4px -2px #0005; cursor:pointer; transition:all 150ms ease; } .ds-btn-linkedin:hover { background:#0f6086; } .ds-btn-linkedin:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; }"
+    },
+    {
+      "name": "Botão GitHub",
+      "kind": "button",
+      "refersTo": "button-github",
+      "description": "Botão social em grafite GitHub; hero.",
+      "html": "<button class=\"ds-btn-github\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z\"/></svg> GitHub</button>",
+      "css": ".ds-btn-github { display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:11rem; border:none; border-radius:0.75rem; background:#24292e; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; box-shadow:0 4px 6px -1px #0005, 0 2px 4px -2px #0005; cursor:pointer; transition:all 150ms ease; } .ds-btn-github:hover { background:#191d22; } .ds-btn-github:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; }"
+    },
+    {
+      "name": "Botão Currículo / E-mail",
+      "kind": "button",
+      "refersTo": "button-ember",
+      "description": "Download do currículo ou e-mail, em vermelho ember.",
+      "html": "<button class=\"ds-btn-ember\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg> Currículo</button>",
+      "css": ".ds-btn-ember { display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:11rem; border:none; border-radius:0.75rem; background:#a33939; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; box-shadow:0 4px 6px -1px #0005, 0 2px 4px -2px #0005; cursor:pointer; transition:all 150ms ease; } .ds-btn-ember:hover { background:#802626; } .ds-btn-ember:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; }"
+    },
+    {
+      "name": "Botão Halo",
+      "kind": "button",
+      "refersTo": "button-halo",
+      "description": "CTA de destaque máximo com borda de gradiente cônico girando (versão minimalista).",
+      "html": "<div class=\"ds-halo-stage\"><button class=\"ds-btn-halo\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z\"/></svg> GitHub - Conheça Todos!</button></div>",
+      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-halo-stage { position:relative; z-index:0; padding:1.5rem; background:#020617; } .ds-btn-halo { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:20rem; border:none; border-radius:0.75rem; background:#24292e; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; cursor:pointer; transition:all 150ms ease; } .ds-btn-halo:hover { background:#191d22; } .ds-btn-halo:focus-visible { outline:2px solid #22d3ee; outline-offset:6px; } .ds-btn-halo::before, .ds-btn-halo::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 10s linear infinite; } .ds-btn-halo::after { filter:blur(5px); transition:all 0.2s ease-in-out; }"
+    },
+    {
+      "name": "Card de Projeto",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Card 18×24rem com imagem do projeto, gradiente inferior e halo completo; revela descrição e 'Veja mais!' no hover.",
+      "html": "<div class=\"ds-card-stage\"><div class=\"ds-card\" tabindex=\"0\"><div class=\"ds-card-inner\"><p class=\"ds-card-title\">Codap</p><p class=\"ds-card-desc\">Aplicativo Android interativo para aprender desenvolvimento web</p><button class=\"ds-card-btn\">Veja mais!</button></div></div></div>",
+      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-card-stage { position:relative; z-index:0; padding:2rem; background:#020617; } .ds-card { position:relative; width:18rem; height:24rem; border-radius:1rem; background:#141f29; color:#ededed; transition:all 200ms ease-in-out; } .ds-card:hover, .ds-card:focus-visible { scale:1.1; outline:none; } .ds-card::before, .ds-card::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 5s linear infinite; } .ds-card::after { filter:blur(13px); transition:all 0.2s ease-in-out; } .ds-card:hover::after { filter:blur(20px); } .ds-card-inner { display:flex; flex-direction:column; justify-content:flex-end; height:100%; box-sizing:border-box; padding:1.25rem 1.75rem; border-radius:1rem; background:linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); font-family:\"Geist Mono\", ui-monospace, monospace; } .ds-card-title { margin:0; font-size:1.875rem; font-weight:700; } .ds-card-desc, .ds-card-btn { display:none; } .ds-card:hover .ds-card-desc, .ds-card:focus-visible .ds-card-desc { display:block; margin:0.25rem 0 0; font-size:1rem; } .ds-card:hover .ds-card-btn, .ds-card:focus-visible .ds-card-btn { display:block; width:fit-content; margin:0.75rem 0; padding:0.375rem; border:1px solid #fff; border-radius:0.5rem; background:transparent; color:#ededed; font:inherit; font-size:1rem; cursor:pointer; }"
+    },
+    {
+      "name": "Header / Navegação",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Barra fixa de 5rem; link ativo em roxo órbita com escala 1.05.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-header-name\">Gabriel Reverso Pereira</span><nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\" class=\"ds-active\">Sobre mim</a><a href=\"#\">Tecnologias</a><a href=\"#\">Projetos</a><a href=\"#\">Contato</a></nav></header>",
+      "css": ".ds-header { display:flex; align-items:center; justify-content:space-between; gap:2rem; height:5rem; padding:0 2rem; background:#0f0c29; color:#ededed; box-shadow:0 10px 15px -3px #0003; font-family:Geist, system-ui, sans-serif; } .ds-header-name { font-size:1.25rem; font-weight:700; } .ds-nav { display:flex; gap:1.5rem; } .ds-nav a { color:#ededed; text-decoration:none; font-size:1.125rem; font-weight:700; transition:all 150ms ease; } .ds-nav a:hover { transform:scale(1.05); } .ds-nav a.ds-active { color:#c084fc; transform:scale(1.05); } .ds-nav a:focus-visible { outline:2px solid #22d3ee; outline-offset:4px; border-radius:0.25rem; }"
+    },
+    {
+      "name": "Botão de Menu (mobile)",
+      "kind": "button",
+      "refersTo": "menu-button",
+      "description": "Hambúrguer quadrado em índigo de menu; abre a gaveta lateral abaixo de 1300px.",
+      "html": "<button class=\"ds-menu-btn\" aria-label=\"Abrir menu\"><span></span><span></span><span></span></button>",
+      "css": ".ds-menu-btn { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.375rem; width:3rem; height:3rem; border:none; border-radius:0.5rem; background:#251f57; box-shadow:0 1px 2px 0 #000; cursor:pointer; transition:all 150ms ease; } .ds-menu-btn:hover { background:#191442; } .ds-menu-btn:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; } .ds-menu-btn span { width:50%; height:0.25rem; border-radius:9999px; background:#f0f0f0; }"
+    },
+    {
+      "name": "Forma Flutuante",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Assinatura do sistema: quadrados de cantos 1em, sólidos ou contornados em branco, em aglomerados assimétricos sobre o céu índigo.",
+      "html": "<div class=\"ds-sky\"><div class=\"ds-shape\" style=\"width:15em;height:15em;background:#5f0b81;left:4%;top:10%\"></div><div class=\"ds-shape ds-outline\" style=\"width:10em;height:10em;left:22%;top:4%\"></div><div class=\"ds-shape\" style=\"width:8em;height:8em;background:#053eb0;left:40%;top:45%\"></div><div class=\"ds-shape\" style=\"width:10em;height:8em;background:#9a01d6;left:62%;top:12%\"></div><div class=\"ds-shape\" style=\"width:8em;height:10em;background:#016bd6;left:78%;top:40%\"></div></div>",
+      "css": ".ds-sky { position:relative; height:22em; overflow:hidden; font-size:12px; background:linear-gradient(to top, #24243e, #302b63, #0f0c29); } .ds-shape { position:absolute; border-radius:1em; } .ds-outline { background:transparent; border:4px solid #fff; }"
+    },
+    {
+      "name": "Item de Linha do Tempo",
+      "kind": "custom",
+      "refersTo": "experience-badge",
+      "description": "Entrada do currículo: disco azul cometa com ícone, título em ciano profundo e período.",
+      "html": "<div class=\"ds-exp\"><div class=\"ds-exp-dot\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z\"/></svg></div><div class=\"ds-exp-text\"><p class=\"ds-exp-title\">Engenharia da computação</p><p class=\"ds-exp-sub\">Bacharel</p></div><p class=\"ds-exp-date\">2022 - 2026</p></div>",
+      "css": ".ds-exp { display:flex; align-items:flex-start; gap:1.25rem; color:#ededed; font-family:Geist, system-ui, sans-serif; } .ds-exp-dot { display:flex; align-items:center; justify-content:center; width:4rem; height:4rem; flex:none; border-radius:9999px; background:#3b82f6; } .ds-exp-text p { margin:0; } .ds-exp-title { font-size:1.5rem; font-weight:700; color:#0891b2; } .ds-exp-sub { font-size:1.25rem; font-weight:700; margin-top:0.5rem; } .ds-exp-date { margin:0.5rem 0 0; font-size:0.875rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Constelação Noturna",
+    "overview": "O portfólio é um céu noturno. O fundo é um índigo profundo que escurece em direção ao quase-preto, e sobre ele flutuam formas quadradas de cantos suaves em azul-cobalto, violeta elétrico e ameixa, como corpos celestes. Elas se deslocam em parallax quando o cursor se move pelo hero. O ciano é a luz das estrelas: aparece nos nomes e títulos que precisam ser vistos primeiro. A seção de Projetos leva isso ao pé da letra, com um padrão de constelação sobre o espaço profundo.\n\nO clima é **tecnológico, vibrante, acolhedor e lúdico** ao mesmo tempo. O lado tecnológico vem da Geist Mono no \"Desenvolvedor ___\" digitado ao vivo, nos títulos dos cards e no rodapé, e dos gradientes digitais. A vibração vem das cores saturadas sobre um fundo muito escuro. O acolhimento vem da foto em destaque, da voz em primeira pessoa e dos botões grandes e amigáveis. O lado lúdico vem do movimento: typewriter, parallax, borda que gira e cards que se revelam no hover.\n\nOs quatro adjetivos não disputam o mesmo espaço, cada um tem sua camada: **o conteúdo é acolhedor, a moldura é tecnológica, o fundo é vibrante e o movimento é lúdico.** Texto e ações ficam sempre calmos e legíveis. A energia vive em volta deles, nunca em cima.\n\n**The Mood Priority Rule.** Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou forma atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. O acolhedor, com a legibilidade e a voz próxima, nunca é sacrificado.\n\nA densidade é baixa e generosa. Cada seção ocupa a tela com tipografia grande e centralizada e muito respiro vertical. É uma página de apresentação, não uma ferramenta.",
+    "keyCharacteristics": [
+      "Fundo escuro em camadas de índigo (#0f0c29 → #302b63 → #24243e) e espaço profundo (#020617).",
+      "Ciano como cor de destaque primária para nomes e títulos de seção. Violeta, roxo e rosa como cores de apoio.",
+      "Formas decorativas flutuantes (8–20em, cantos de 1em, sólidas ou só contorno branco de 4px) em composições assimétricas nas laterais.",
+      "Borda de gradiente cônico animado (\"halo\") como assinatura de destaque máximo.",
+      "Geist para a voz principal e Geist Mono para a camada \"código\".",
+      "Movimento constante e suave: AOS fade/fade-up, parallax, typewriter, hover com escala."
+    ],
+    "rules": [
+      {
+        "name": "The Mood Priority Rule",
+        "body": "Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou forma atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. O acolhedor, com a legibilidade e a voz próxima, nunca é sacrificado.",
+        "section": "overview"
+      },
+      {
+        "name": "The Starlight Rule",
+        "body": "O ciano é reservado ao nome de Gabriel, aos títulos de seção e aos títulos de projeto. Não use ciano em texto corrido, bordas ou fundos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Link-Is-Purple Rule",
+        "body": "Dentro de parágrafos, roxo (orbit-purple) significa \"clicável\" e ciano profundo significa \"destaque não clicável\". Não troque os papéis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shapes-Only Palette Rule",
+        "body": "Os nove tons saturados de azul, violeta e ameixa vivem apenas nas formas flutuantes, como o céu por trás do conteúdo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Eyebrow-Then-Name Rule",
+        "body": "Seções editoriais abrem com um sobretítulo em bold branco (\"Sobre mim\", \"Saiba mais\") logo acima de um título grande em ciano. Mantenha a dupla.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono-Means-Code Rule",
+        "body": "Geist Mono aparece só onde o conteúdo \"fala como dev\" (typewriter, cards, rodapé). Não use Mono em parágrafos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Halo Is Earned Rule",
+        "body": "A borda de gradiente cônico girando é o destaque máximo do sistema: cards de projeto, o CTA \"GitHub - Conheça Todos!\" e a moldura do modal. Use-a apenas onde o destaque precisa ser maior. Botões comuns ficam táteis e sólidos.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dark Lift Rule",
+        "body": "Sombras são sempre pretas e translúcidas (#0003–#0007), nunca coloridas. O brilho colorido pertence só ao halo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do manter o fundo escuro em camadas: gradiente índigo no hero e espaço profundo (#020617) nas seções seguintes.",
+      "Do abrir seções com a dupla sobretítulo branco em bold + título grande em ciano ou violeta.",
+      "Do compor formas flutuantes em aglomerados assimétricos nas laterais, com cantos de 1em e mistura de sólidas e contornadas.",
+      "Do usar botões sólidos de 4rem com cantos de 0.75rem, nas cores reais das marcas, com ícone à esquerda.",
+      "Do reservar o halo cônico animado para o que precisa de destaque máximo (cards de projeto, CTA do GitHub, modal).",
+      "Do usar Geist Mono para o que \"fala como código\" e Geist para todo o resto.",
+      "Do fazer as colunas de formas decorativas sumirem antes de o conteúdo apertar em telas menores.",
+      "Do manter cada adjetivo na sua camada: conteúdo acolhedor, moldura tecnológica, fundo vibrante, movimento lúdico."
+    ],
+    "donts": [
+      "Don't usar fundo claro ou modo claro. O sistema é `color-scheme: dark`.",
+      "Don't usar ciano em texto corrido, bordas ou fundos. Ele é a luz das estrelas, não a tinta.",
+      "Don't colocar o halo em todo botão. Se tudo brilha, nada se destaca.",
+      "Don't recolorir os botões de LinkedIn, GitHub e Currículo/E-mail fora das cores de marca.",
+      "Don't usar sombras coloridas fora do halo.",
+      "Don't deixar formas decorativas sobrepor texto ou ações.",
+      "Don't colocar movimento ou cor saturada no texto corrido ou nos botões de ação. Energia fica na moldura e no fundo, nunca no conteúdo."
+    ]
+  }
+}
