@@ -26,13 +26,13 @@ cd portfolio
 Instale as dependências:
 
 ```ssh
-npm install
+pnpm install
 ```
 
 Inicie o servidor de desenvolvimento:
 
 ```ssh
-npx next dev
+pnpm dev
 ```
 
 Acesse http://localhost:3000 no navegador.
