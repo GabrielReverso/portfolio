@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "src/app/sections/MainSection.tsx"
+        ],
+        "createdAt": "2026-09-26T02:54:36.632Z",
+        "reason": "Claude triage: text-violet-300 is the documented DESIGN.md token lavender-glow (#c4b5fd), the incumbent color of the typewriter word 'Mobile'; palette preserved per PRODUCT.md brand commitment (base evolutiva)"
+      }
+    ]
+  }
+}

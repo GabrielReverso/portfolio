@@ -1,5 +1,4 @@
-import openNewTab from "../utils/functions/NewTab";
-import openEmail from "../utils/functions/OpenEmail";
+import ExternalLink from "../components/shared/ExternalLink";
 import BackgroundShape from "../components/shared/BackgroundShape";
 import FontelloIcon from "../components/shared/FontelloIcon";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
@@ -79,9 +78,9 @@ export default function AboutMe() {
 					<p className="text-2xl md:text-3xl mb-2 font-bold">
 						Sobre mim
 					</p>
-					<p className="text-4xl md:text-5xl mb-3 text-cyan-400 font-bold">
+					<h2 className="text-4xl md:text-5xl mb-3 text-cyan-400 font-bold">
 						Gabriel Reverso Pereira
-					</p>
+					</h2>
 					<p className="text-2xl md:text-3xl mb-5 text-rose-300 font-bold">
 						Ribeirão Preto, SP
 					</p>
@@ -91,12 +90,12 @@ export default function AboutMe() {
 							Engenharia da Computação
 						</span>{" "}
 						na{" "}
-						<span
-							onClick={() => openNewTab("https://www.unaerp.br")}
-							className="text-purple-500 font-bold"
+						<ExternalLink
+							href="https://www.unaerp.br"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							UNAERP
-						</span>{" "}
+						</ExternalLink>{" "}
 						e formado em{" "}
 						<span className="not-link text-cyan-600 font-bold">
 							Técnico de Automação Industrial
@@ -108,84 +107,70 @@ export default function AboutMe() {
 						Adoro desafios e resolver problemas de forma criativa.
 						Trabalho com desenvolvimento web e mobile, utilizando
 						tecnologias como{" "}
-						<span
-							onClick={() => openNewTab("https://react.dev")}
-							className="text-purple-500 font-bold"
+						<ExternalLink
+							href="https://react.dev"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							React
-						</span>
+						</ExternalLink>
 						,{" "}
-						<span
-							onClick={() =>
-								openNewTab("https://reactnative.dev")
-							}
-							className="text-purple-500 font-bold"
+						<ExternalLink
+							href="https://reactnative.dev"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							React Native
-						</span>{" "}
+						</ExternalLink>{" "}
 						e{" "}
-						<span
-							onClick={() => openNewTab("https://nextjs.org")}
-							className="text-purple-500 font-bold"
+						<ExternalLink
+							href="https://nextjs.org"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							Next.js
-						</span>
+						</ExternalLink>
 						, além de gostar de explorar outros frameworks para
-						adiquirir novos conhecimentos.
+						adquirir novos conhecimentos.
 					</p>
 					<p className="text-lg md:text-xl my-1.5">
 						Nos momentos de lazer, me dedico a jogos e cultivo minha
 						paixão por plantas carnívoras. Se quiser saber mais ou
 						colaborar comigo, entre em contato pelo{" "}
-						<span
-							onClick={() =>
-								openNewTab(
-									"https://www.linkedin.com/in/gabriel-reverso-pereira"
-								)
-							}
-							className="text-purple-500 font-bold"
+						<ExternalLink
+							href="https://www.linkedin.com/in/gabriel-reverso-pereira"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							LinkedIn
-						</span>{" "}
+						</ExternalLink>{" "}
 						ou{" "}
-						<span
-							onClick={() =>
-								openEmail("reversogabrielpereira@gmail.com")
-							}
-							className="text-purple-500 font-bold"
+						<a
+							href="mailto:reversogabrielpereira@gmail.com"
+							className="text-purple-400 font-bold underline-offset-4 hover:underline"
 						>
 							e-mail
-						</span>
+						</a>
 						!
 					</p>
 
 					<div className="flex flex-row mt-10">
-						<button
-							onClick={() =>
-								openNewTab(
-									"https://www.linkedin.com/in/gabriel-reverso-pereira"
-								)
-							}
-							className="h-16 w-full rounded-xl text-xl font-bold bg-[#0e76a8] shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-all"
+						<ExternalLink
+							href="https://www.linkedin.com/in/gabriel-reverso-pereira"
+							className="flex items-center justify-center h-16 w-full rounded-xl text-xl font-bold bg-[#0e76a8] text-white shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-colors"
 						>
 							<FontelloIcon
 								name={"icon-linkedin"}
 								classStyling="mr-1 text-2xl"
 							/>{" "}
-							Linkedin
-						</button>
-						<button
-							onClick={() =>
-								openEmail("reversogabrielpereira@gmail.com")
-							}
-							className="h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] ml-4 shadow-md shadow-[#0005] hover:bg-[#802626] transition-all"
+							LinkedIn
+						</ExternalLink>
+						<a
+							href="mailto:reversogabrielpereira@gmail.com"
+							className="flex items-center justify-center h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] text-white ml-4 shadow-md shadow-[#0005] hover:bg-[#802626] transition-colors"
 						>
 							<FontelloIcon
 								name={"icon-mail-alt"}
 								classStyling="mr-1 text-2xl"
 							/>{" "}
 							E-mail
-						</button>
+						</a>
 					</div>
 				</div>
 				<div className="text-base w-1/3">

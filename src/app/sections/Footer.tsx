@@ -1,4 +1,4 @@
-import openNewTab from "../utils/functions/NewTab";
+import ExternalLink from "../components/shared/ExternalLink";
 import FontelloIcon from "../components/shared/FontelloIcon";
 
 export default function Footer() {
@@ -26,21 +26,16 @@ export default function Footer() {
 					</p>
 					<p className="lg:text-right text-base">
 						Confira o repositório no{" "}
-						<span
-							role="button"
-							onClick={() =>
-								openNewTab(
-									"https://github.com/GabrielReverso/portfolio"
-								)
-							}
-							className="text-violet-300 hover:cursor-pointer"
+						<ExternalLink
+							href="https://github.com/GabrielReverso/portfolio"
+							className="text-violet-300 underline-offset-4 hover:underline"
 						>
-							Github
+							GitHub
 							<FontelloIcon
 								name={"icon-github-circled"}
 								classStyling="text-lg ml-1"
 							/>
-						</span>
+						</ExternalLink>
 					</p>
 				</div>
 			</div>

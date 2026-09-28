@@ -10,7 +10,8 @@ interface Props {
 	bottom?: number | string;
 	left?: number | string;
 	right?: number | string;
-	onClick?: () => void;
+	href: string;
+	label?: string;
 }
 
 const sizes = {
@@ -29,7 +30,8 @@ export default function GoToStartShape({
 	bottom,
 	left,
 	right,
-	onClick,
+	href,
+	label = "Voltar ao início",
 }: Props) {
 	let baseStyles = {
 		position: "absolute",
@@ -45,16 +47,17 @@ export default function GoToStartShape({
 	} as CSSProperties;
 
 	return (
-		<div
-			onClick={onClick}
+		<a
+			href={href}
+			aria-label={label}
 			style={baseStyles}
-			className="hover:cursor-pointer hover:scale-110 transition-all flex flex-col justify-center items-center shadow-lg shadow-[#0004]"
+			className="hover:scale-110 transition-all flex flex-col justify-center items-center shadow-lg shadow-[#0004]"
 		>
 			<FontelloIcon
 				name={"icon-up-open"}
 				classStyling="text-[3em] md:text-4xl"
 			/>
-			<p className="text-[1.75em] md:text-xl mt-0 md:mt-3">Home</p>
-		</div>
+			<span aria-hidden="true" className="text-[1.75em] md:text-xl mt-0 md:mt-3">Home</span>
+		</a>
 	);
 }

@@ -1,4 +1,4 @@
-import openNewTab from "@/app/utils/functions/NewTab";
+import ExternalLink from "./ExternalLink";
 import Image from "next/image";
 
 interface Props {
@@ -28,6 +28,30 @@ interface Props {
 		| "vue";
 }
 
+const logoLabels: Record<Props["logoName"], string> = {
+	c: "C",
+	cpp: "C++",
+	css: "CSS",
+	electron: "Electron",
+	expo: "Expo",
+	golang: "Go",
+	html: "HTML",
+	java: "Java",
+	javascript: "JavaScript",
+	mysql: "MySQL",
+	php: "PHP",
+	next: "Next.js",
+	python: "Python",
+	react: "React",
+	"react-native": "React Native",
+	sass: "Sass",
+	sqlite: "SQLite",
+	tailwind: "Tailwind CSS",
+	typescript: "TypeScript",
+	vite: "Vite",
+	vue: "Vue.js",
+};
+
 const logoMap = {
 	c: require("../../assets/logos/c-1.svg"),
 	cpp: require("../../assets/logos/c.svg"),
@@ -54,20 +78,18 @@ const logoMap = {
 
 export default function LogoLink({ link, logoName, important = false }: Props) {
 	return (
-		<div
-			role="button"
-			aria-details={`${logoName} logo`}
-			onClick={() => openNewTab(link)}
+		<ExternalLink
+			href={link}
+			ariaLabel={logoLabels[logoName]}
+			className="logo-link block hover:scale-110 transition-transform"
 		>
 			<Image
-				className={`hover:cursor-pointer hover:scale-110 transition-all w-fit ${
-					important ? "h-16 md:h-24" : "h-12 md:h-16"
-				}`}
+				className={`w-fit ${important ? "h-16 md:h-24" : "h-12 md:h-16"}`}
 				src={logoMap[logoName]}
-				alt={logoName}
+				alt=""
 				loading="lazy"
 				unoptimized
 			/>
-		</div>
+		</ExternalLink>
 	);
 }

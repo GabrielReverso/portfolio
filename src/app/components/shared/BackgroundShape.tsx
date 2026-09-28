@@ -12,6 +12,9 @@ interface Props {
   left?: number | string
   right?: number | string
   translate?: { x: number, y: number }
+  /** Profundidade para parallax (quanto maior, mais a forma se desloca) */
+  depth?: number
+  className?: string
 }
 
 const sizes = {
@@ -32,7 +35,9 @@ export default function BackgroundShape(
     bottom,
     left,
     right,
-    translate = { x: 0, y: 0 }
+    translate = { x: 0, y: 0 },
+    depth,
+    className
   }: Props) {
 
   let baseStyles: CSSProperties;
@@ -71,7 +76,7 @@ export default function BackgroundShape(
   }
 
   return (
-    <div style={baseStyles}>
+    <div style={baseStyles} data-depth={depth} className={className} aria-hidden="true">
     </div>
   );
 }

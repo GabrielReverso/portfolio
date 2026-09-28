@@ -38,20 +38,21 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 ### Estrutura de pastas (`src/app/`)
 
 - `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Technologies, Projects, Curriculum, Contact, Footer).
-- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ExpandableCard`, `ProjectModal`, `Experience`, `GoToStartShape`, carrossel Embla em `components/carousel/`).
-- `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
+- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `StarField`, `HeroConstellation`, `Experience`, `GoToStartShape`, constelação de projetos em `components/constellation/`, carrossel Embla em `components/carousel/`).
+- `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
 - `stores/` — stores Zustand.
 - `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).
 - `utils/functions/` — funções utilitárias puras, sem estado (ver padrão abaixo).
+- `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger` e `Flip` uma vez. Importe `gsap`/plugins sempre daqui.
 - `assets/` — imagens (`.webp`), SVGs de logos (`assets/logos/`), imagens de projetos (`assets/projects/`), certificados (`assets/certificates/`) e a fonte de ícones Fontello (`assets/fontello/`).
 
 ### Padrão das funções utilitárias (`utils/functions/`)
 
-`Navigate.ts`, `Download.ts`, `NewTab.ts`, `OpenEmail.ts` seguem todos o mesmo padrão: criam dinamicamente um `<a>`, disparam `.click()` e removem o elemento do DOM. São funções puras (não hooks), com export default, chamadas diretamente em `onClick` a partir dos componentes/seções.
+Funções puras com export default (ex.: `WithBasePath.ts`, que prefixa caminhos de `public/` com o basePath via `NEXT_PUBLIC_BASE_PATH`). **Navegação e links são sempre elementos reais**: âncoras internas com `<a href="#secao">`, links externos com o componente `ExternalLink` (nova aba + `noopener noreferrer`), e-mail com `<a href="mailto:...">` e currículo com `<a href download>`. Não use `<span>`/`<p>`/`<div>` com `onClick` para navegar — isso quebra teclado e leitores de tela.
 
 ### Padrão dos hooks (`utils/hooks/`)
 
-Hooks recebem parâmetros simples e retornam valor(es) primitivos, tupla ou objeto — ex.: `useIsVisible(options)` retorna `[ref, isVisible]`; `useWindowResize()` retorna `{ width, height }`. Vários hooks (`UseMobile`, `UseMousePosition`, `UseWindow`) usam `react-device-detect` (`isMobile`) para simplificar/desligar comportamento em mobile. JSDoc curto acima de cada hook explicando parâmetros e retorno é o padrão já estabelecido — mantenha ao criar novos hooks.
+Hooks recebem parâmetros simples e retornam valor(es) primitivos, tupla ou objeto — ex.: `useIsVisible(options)` retorna `[ref, isVisible]`; `useReducedMotion()` retorna `boolean`. `UseMobile` usa `react-device-detect` (`isMobile`) para simplificar comportamento em mobile. JSDoc curto acima de cada hook explicando parâmetros e retorno é o padrão já estabelecido — mantenha ao criar novos hooks.
 
 ### Imagens e assets estáticos
 
@@ -59,7 +60,7 @@ Como o build é `output: "export"` com `images.unoptimized: true`, imagens são 
 
 ### Modal de projetos
 
-`ProjectModal.tsx` centraliza o conteúdo detalhado de cada projeto (Codap, Power Beast, Jira, Cardapium, Enciclopet) em componentes internos ao próprio arquivo (`CodapModal`, `PowerBeastModal`, etc.), selecionados por um `switch` sobre a prop `type`. Cada `ExpandableCard` na seção `Projects` chama `setModalVisible(type)` para abrir o modal correto. Ao adicionar um novo projeto: criar uma nova função `XModal()` dentro de `ProjectModal.tsx`, adicionar o `case` no switch, e um novo `ExpandableCard` em `sections/Projects.tsx`.
+Os dados factuais de cada projeto (plataforma, stack, equipe, prêmio, links, arte, posição na constelação) ficam em `components/constellation/project-array.ts`, junto com `connections` (ligações da constelação — só o que os projetos realmente compartilham). A seção `Projects` renderiza `ProjectConstellation` (canvas com céu e linhas + um `ProjectStar` acessível por projeto) e abre o `ProjectModal`, um `<dialog>` nativo (Esc, clique fora e retorno de foco nativos) que exibe a faixa de fatos e o texto de `XModal()` selecionado por `switch`. Ao adicionar um novo projeto: nova entrada em `project-array.ts` (e ligações reais em `connections`), nova função `XModal()` + `case` em `ProjectModal.tsx`.
 
 ## Padrões de código
 
@@ -67,7 +68,7 @@ Como o build é `output: "export"` com `images.unoptimized: true`, imagens são 
 - Componentes React: `export default function NomeDoComponente(...)`, sempre com PascalCase, um componente principal por arquivo.
 - Componentes com interatividade no browser (estado, hooks de efeito, listeners) começam com `"use client"`.
 - Estilização é feita quase exclusivamente com **classes utilitárias Tailwind** direto no JSX; CSS customizado (`globals.css`, `embla.css`, `scrollAnimation.css`) é reservado para efeitos que o Tailwind não cobre bem (ex.: `animated-shadow` com gradiente cônico animado via `@property --angle`).
-- Animações de entrada de seção usam **AOS** (`data-aos="fade"`, `data-aos-delay="..."`), inicializado uma única vez em `page.tsx`.
+- Animações de entrada simples de seção usam **AOS** (`data-aos="fade"`), inicializado uma única vez em `page.tsx` com `once: true` e desligado em `prefers-reduced-motion`. Movimento mais rico (hero, constelação, modal) usa **GSAP** via `useGSAP` + `gsap.matchMedia()`. Toda animação precisa respeitar `prefers-reduced-motion` e partir de conteúdo já visível — só elementos decorativos podem começar ocultos.
 - Paleta de cores é usada diretamente como valores hex/tailwind (`#0f0c29`, `text-cyan-500`, `text-violet-500`, etc.) — não há um design token/theme centralizado além das variáveis CSS `--background`/`--foreground`/`--gradient-shadow` em `globals.css`.
 - Textos de UI são em **português (pt-BR)**.
 - Componentes de UI reutilizável (botões, ícones, links de logo, formas de fundo) ficam em `components/shared/`, nunca duplicados dentro de uma seção.

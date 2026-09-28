@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-26T02:14:40.516Z",
+  "generatedAt": "2026-09-26T02:53:26.029Z",
   "title": "Design System: Gabriel Reverso — Portfólio",
   "extensions": {
     "colorMeta": {
@@ -657,6 +657,11 @@
         "purpose": "Forma-botão 'Home' em Contato."
       },
       {
+        "name": "signature-star",
+        "value": "0 0 8px 2px rgba(153,246,255,0.8), 0 0 24px 6px rgba(61,52,173,0.6)",
+        "purpose": "Brilho das estrelas-assinatura do hero."
+      },
+      {
         "name": "halo",
         "value": "conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); blur 13px (5px minimalista, 20px no hover)",
         "purpose": "Moldura girante de destaque máximo."
@@ -665,13 +670,38 @@
     "motion": [
       {
         "name": "aos-section",
-        "value": "800ms ease-in-out, mirror",
-        "purpose": "Entrada fade/fade-up das seções."
+        "value": "800ms ease-in-out, once",
+        "purpose": "Entrada fade/fade-up das seções (desligada em reduced motion)."
       },
       {
-        "name": "aos-stagger",
-        "value": "100ms",
-        "purpose": "Atraso em cascata entre cards de projeto."
+        "name": "sky-intro",
+        "value": "1.8s power2.out",
+        "purpose": "Canvas do céu acendendo no hero."
+      },
+      {
+        "name": "shapes-intro",
+        "value": "1.1s expo.out, stagger random 0.08s",
+        "purpose": "Formas do hero crescendo na entrada."
+      },
+      {
+        "name": "constellation-draw",
+        "value": "0.7–0.8s power2.inOut, stagger 0.14–0.18s",
+        "purpose": "Linhas de constelação se desenhando (hero e projetos)."
+      },
+      {
+        "name": "stars-cascade",
+        "value": "1s expo.out, stagger 0.12s",
+        "purpose": "Estrelas de projeto surgindo no scroll (uma vez)."
+      },
+      {
+        "name": "modal-morph",
+        "value": "0.7s expo.out (Flip.fit)",
+        "purpose": "Modal crescendo a partir da estrela clicada."
+      },
+      {
+        "name": "shooting-star",
+        "value": "1.1s power2.in, a cada 6–11s",
+        "purpose": "Estrela cadente no céu do hero."
       },
       {
         "name": "halo-spin",
@@ -689,9 +719,9 @@
         "purpose": "Troca de cor e escala 1.05–1.1 no hover."
       },
       {
-        "name": "card-reveal",
-        "value": "200ms ease-in-out",
-        "purpose": "Revelação da descrição do card."
+        "name": "star-lift",
+        "value": "0.35–0.5s cubic-bezier(0.16,1,0.3,1)",
+        "purpose": "Estrela sobe e mascote sai da moldura no hover/foco."
       },
       {
         "name": "typewriter-pause",
@@ -700,8 +730,8 @@
       },
       {
         "name": "parallax",
-        "value": "-10px a -50px por viewport",
-        "purpose": "Deslocamento por mouse no hero (desligado no mobile)."
+        "value": "quickTo 0.9s power3 (mouse) / scrub (toque)",
+        "purpose": "Formas e foto do hero em camadas de profundidade."
       },
       {
         "name": "scroll-hint",
@@ -725,6 +755,10 @@
       {
         "name": "lg",
         "value": "1024px"
+      },
+      {
+        "name": "constellation-free",
+        "value": "1280px"
       },
       {
         "name": "nav-drawer",
@@ -762,20 +796,20 @@
       "css": ".ds-btn-ember { display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:11rem; border:none; border-radius:0.75rem; background:#a33939; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; box-shadow:0 4px 6px -1px #0005, 0 2px 4px -2px #0005; cursor:pointer; transition:all 150ms ease; } .ds-btn-ember:hover { background:#802626; } .ds-btn-ember:focus-visible { outline:2px solid #22d3ee; outline-offset:3px; }"
     },
     {
-      "name": "Botão Halo",
+      "name": "Botão Currículo (halo)",
       "kind": "button",
       "refersTo": "button-halo",
-      "description": "CTA de destaque máximo com borda de gradiente cônico girando (versão minimalista).",
-      "html": "<div class=\"ds-halo-stage\"><button class=\"ds-btn-halo\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z\"/></svg> GitHub - Conheça Todos!</button></div>",
-      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-halo-stage { position:relative; z-index:0; padding:1.5rem; background:#020617; } .ds-btn-halo { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:0.25rem; height:4rem; width:20rem; border:none; border-radius:0.75rem; background:#24292e; color:#ededed; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; cursor:pointer; transition:all 150ms ease; } .ds-btn-halo:hover { background:#191d22; } .ds-btn-halo:focus-visible { outline:2px solid #22d3ee; outline-offset:6px; } .ds-btn-halo::before, .ds-btn-halo::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 10s linear infinite; } .ds-btn-halo::after { filter:blur(5px); transition:all 0.2s ease-in-out; }"
+      "description": "CTA principal do hero: o único halo que gira em repouso na página.",
+      "html": "<div class=\"ds-halo-stage\"><a class=\"ds-btn-halo\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg> Baixar currículo</a></div>",
+      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-halo-stage { position:relative; z-index:0; padding:1.5rem; background:#24243e; } .ds-btn-halo { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; height:4rem; width:14rem; border-radius:0.75rem; background:#a33939; color:#fff; text-decoration:none; font-family:Geist, system-ui, sans-serif; font-size:1.25rem; font-weight:700; box-shadow:0 4px 6px -1px #0005; transition:background 150ms ease, scale 200ms ease; } .ds-btn-halo:hover { background:#802626; scale:1.1; } .ds-btn-halo:focus-visible { outline:2px solid #22d3ee; outline-offset:6px; } .ds-btn-halo::before, .ds-btn-halo::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 5s linear infinite; } .ds-btn-halo::after { filter:blur(13px); transition:all 0.2s ease-in-out; }"
     },
     {
-      "name": "Card de Projeto",
+      "name": "Estrela de Projeto",
       "kind": "card",
-      "refersTo": "project-card",
-      "description": "Card 18×24rem com imagem do projeto, gradiente inferior e halo completo; revela descrição e 'Veja mais!' no hover.",
-      "html": "<div class=\"ds-card-stage\"><div class=\"ds-card\" tabindex=\"0\"><div class=\"ds-card-inner\"><p class=\"ds-card-title\">Codap</p><p class=\"ds-card-desc\">Aplicativo Android interativo para aprender desenvolvimento web</p><button class=\"ds-card-btn\">Veja mais!</button></div></div></div>",
-      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-card-stage { position:relative; z-index:0; padding:2rem; background:#020617; } .ds-card { position:relative; width:18rem; height:24rem; border-radius:1rem; background:#141f29; color:#ededed; transition:all 200ms ease-in-out; } .ds-card:hover, .ds-card:focus-visible { scale:1.1; outline:none; } .ds-card::before, .ds-card::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 5s linear infinite; } .ds-card::after { filter:blur(13px); transition:all 0.2s ease-in-out; } .ds-card:hover::after { filter:blur(20px); } .ds-card-inner { display:flex; flex-direction:column; justify-content:flex-end; height:100%; box-sizing:border-box; padding:1.25rem 1.75rem; border-radius:1rem; background:linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); font-family:\"Geist Mono\", ui-monospace, monospace; } .ds-card-title { margin:0; font-size:1.875rem; font-weight:700; } .ds-card-desc, .ds-card-btn { display:none; } .ds-card:hover .ds-card-desc, .ds-card:focus-visible .ds-card-desc { display:block; margin:0.25rem 0 0; font-size:1rem; } .ds-card:hover .ds-card-btn, .ds-card:focus-visible .ds-card-btn { display:block; width:fit-content; margin:0.75rem 0; padding:0.375rem; border:1px solid #fff; border-radius:0.5rem; background:transparent; color:#ededed; font:inherit; font-size:1rem; cursor:pointer; }"
+      "refersTo": "project-star",
+      "description": "Botão da constelação: prova visível em repouso; halo adormecido acende no hover/foco e o mascote sai da moldura.",
+      "html": "<div class=\"ds-card-stage\"><button class=\"ds-star\"><span class=\"ds-star-body\"><span class=\"ds-star-art\"><span class=\"ds-star-mascot\"></span></span><span class=\"ds-star-info\"><span class=\"ds-star-head\"><span class=\"ds-star-name\">Codap</span><span class=\"ds-chip ds-chip--platform\">Android</span></span><span class=\"ds-star-tag\">App Android interativo para aprender desenvolvimento web</span><span class=\"ds-star-award\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2l2.9 6.26 6.85.62-5.18 4.52 1.55 6.72L12 16.6l-6.12 3.52 1.55-6.72L2.25 8.88l6.85-.62z\"/></svg> 1º lugar · 14º desafio UNAERP</span><span class=\"ds-chips\"><span class=\"ds-chip\">React Native</span></span></span></span></button></div>",
+      "css": "@property --angle { syntax:\"<angle>\"; initial-value:0deg; inherits:false; } @keyframes ds-spin { from { --angle:0deg; } to { --angle:360deg; } } .ds-card-stage { position:relative; z-index:0; padding:2.5rem 2rem 2rem; background:#020617; } .ds-star { position:relative; display:block; width:16rem; padding:0; border:none; border-radius:1rem; background:transparent; color:#ededed; text-align:left; cursor:pointer; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1); } .ds-star::before, .ds-star::after { content:\"\"; position:absolute; top:-2px; left:-2px; width:calc(100% + 4px); height:calc(100% + 4px); border-radius:1rem; z-index:-1; background-image:conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); animation:ds-spin 5s linear infinite paused; opacity:0; transition:opacity 0.35s ease-out; } .ds-star::after { filter:blur(13px); } .ds-star:hover, .ds-star:focus-visible { transform:translateY(-6px); outline:none; } .ds-star:hover::before, .ds-star:hover::after, .ds-star:focus-visible::before, .ds-star:focus-visible::after { opacity:1; animation-play-state:running; } .ds-star-body { position:relative; display:block; border-radius:1rem; background:#0f0c29; } .ds-star-art { display:flex; align-items:flex-end; justify-content:center; height:8rem; border-radius:1rem 1rem 0 0; background:#141f29; } .ds-star-mascot { width:4.5rem; height:5.5rem; border-radius:45% 45% 20% 20%; background:linear-gradient(180deg,#6d7bff,#3d34ad); transition:transform 0.5s cubic-bezier(0.16,1,0.3,1); transform-origin:50% 100%; } .ds-star:hover .ds-star-mascot, .ds-star:focus-visible .ds-star-mascot { transform:translateY(-14%) scale(1.12); } .ds-star-info { display:flex; flex-direction:column; gap:0.5rem; padding:1rem 1.25rem 1.25rem; font-family:Geist, system-ui, sans-serif; } .ds-star-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.25rem 0.5rem; } .ds-star-name { font-family:\"Geist Mono\", ui-monospace, monospace; font-size:1.5rem; font-weight:700; } .ds-star-tag { font-size:1rem; line-height:1.35; color:#cbd5e1; } .ds-star-award { display:flex; align-items:center; gap:0.375rem; font-size:0.875rem; font-weight:700; color:#fda4af; } .ds-chips { display:flex; flex-wrap:wrap; gap:0.375rem; } .ds-chip { display:inline-flex; border-radius:0.375rem; border:1px solid #302b63; background:#191442; padding:0.125rem 0.5rem; font-size:0.75rem; color:#e2e8f0; } .ds-chip--platform { border-color:#164e63; background:#082f3a; color:#a5f3fc; white-space:nowrap; }"
     },
     {
       "name": "Header / Navegação",
@@ -854,7 +888,7 @@
       },
       {
         "name": "The Halo Is Earned Rule",
-        "body": "A borda de gradiente cônico girando é o destaque máximo do sistema: cards de projeto, o CTA \"GitHub - Conheça Todos!\" e a moldura do modal. Use-a apenas onde o destaque precisa ser maior. Botões comuns ficam táteis e sólidos.",
+        "body": "A borda de gradiente cônico girando é o destaque máximo do sistema. Só um halo gira por vez em repouso: o CTA \"Baixar currículo\" no hero. As estrelas de projeto têm o halo adormecido (`.halo-dormant`), que só acende no hover ou foco daquela estrela. A moldura do modal usa a versão minimalista. Botões comuns ficam táteis e sólidos.",
         "section": "elevation"
       },
       {
@@ -868,7 +902,9 @@
       "Do abrir seções com a dupla sobretítulo branco em bold + título grande em ciano ou violeta.",
       "Do compor formas flutuantes em aglomerados assimétricos nas laterais, com cantos de 1em e mistura de sólidas e contornadas.",
       "Do usar botões sólidos de 4rem com cantos de 0.75rem, nas cores reais das marcas, com ícone à esquerda.",
-      "Do reservar o halo cônico animado para o que precisa de destaque máximo (cards de projeto, CTA do GitHub, modal).",
+      "Do deixar só um halo girando em repouso (o CTA do currículo). Nas estrelas de projeto, o halo acende no hover ou foco.",
+      "Do ligar projetos na constelação apenas pelo que eles realmente compartilham.",
+      "Do manter conteúdo (texto, foto, botões) visível desde o primeiro quadro. Só o que é decorativo pode entrar animado.",
       "Do usar Geist Mono para o que \"fala como código\" e Geist para todo o resto.",
       "Do fazer as colunas de formas decorativas sumirem antes de o conteúdo apertar em telas menores.",
       "Do manter cada adjetivo na sua camada: conteúdo acolhedor, moldura tecnológica, fundo vibrante, movimento lúdico."
@@ -876,7 +912,8 @@
     "donts": [
       "Don't usar fundo claro ou modo claro. O sistema é `color-scheme: dark`.",
       "Don't usar ciano em texto corrido, bordas ou fundos. Ele é a luz das estrelas, não a tinta.",
-      "Don't colocar o halo em todo botão. Se tudo brilha, nada se destaca.",
+      "Don't colocar o halo em todo botão, nem deixar vários girando ao mesmo tempo. Se tudo brilha, nada se destaca.",
+      "Don't esconder prova (plataforma, stack, prêmio) atrás de hover. Ela aparece em repouso, inclusive no toque.",
       "Don't recolorir os botões de LinkedIn, GitHub e Currículo/E-mail fora das cores de marca.",
       "Don't usar sombras coloridas fora do halo.",
       "Don't deixar formas decorativas sobrepor texto ou ações.",

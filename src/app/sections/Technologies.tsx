@@ -12,9 +12,9 @@ export default function Technologies() {
 				className="w-screen py-20"
 			>
 				<div className="flex flex-col items-center justify-center wrapper w-screen h-fit px-5">
-					<h1 className="text-center text-5xl md:text-6xl mb-10 font-bold text-violet-500">
+					<h2 className="text-center text-5xl md:text-6xl mb-10 font-bold text-violet-500">
 						Tecnologias
-					</h1>
+					</h2>
 					<p className="text-center text-2xl md:text-3xl mb-10">
 						Principais tecnologias que costumo trabalhar
 					</p>

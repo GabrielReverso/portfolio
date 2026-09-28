@@ -1,10 +1,12 @@
-import navigate from "../utils/functions/Navigate";
-import openNewTab from "../utils/functions/NewTab";
-import openEmail from "../utils/functions/OpenEmail";
+import ExternalLink from "../components/shared/ExternalLink";
+import withBasePath from "../utils/functions/WithBasePath";
 import BackgroundShape from "../components/shared/BackgroundShape";
 import FontelloIcon from "../components/shared/FontelloIcon";
 import GoToStartShape from "../components/GoToStartShape";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
+
+const CV_FILE =
+	"/Gabriel_Reverso_Pereira_-_Desenvolvimento_de_Software_e_Web.pdf";
 
 export default function Contact() {
 	const contactRef = useHeaderAnchor("contact");
@@ -60,42 +62,51 @@ export default function Contact() {
 					className="wrapper flex flex-col items-center"
 				>
 					<div className="w-1/2">
-						<h1 className="text-center text-5xl md:text-6xl text-cyan-500 font-bold mb-10">
+						<h2 className="text-center text-5xl md:text-6xl text-cyan-500 font-bold mb-10">
 							Contato
-						</h1>
-						<p className="text-center text-2xl md:text-3xl">
+						</h2>
+						<p className="text-center text-2xl md:text-3xl leading-snug">
 							O que está esperando? Entre já em contato e torne
 							seu projeto realidade!
 						</p>
-						{/* <p className="text-center text-3xl">Imagine seu projeto digital virarando realidade. Próximo passo? Entre já em contato!</p> */}
+						<p className="text-center text-lg md:text-xl mt-6 text-slate-300">
+							<a
+								href="mailto:reversogabrielpereira@gmail.com"
+								className="font-bold text-purple-400 underline-offset-4 hover:underline break-all"
+							>
+								reversogabrielpereira@gmail.com
+							</a>
+						</p>
 					</div>
-					<div className="flex flex-row mt-12 w-1/2">
-						<button
-							onClick={() =>
-								openNewTab(
-									"https://www.linkedin.com/in/gabriel-reverso-pereira"
-								)
-							}
-							className="h-16 w-full rounded-xl text-xl font-bold bg-[#0e76a8] shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-all"
-						>
-							<FontelloIcon
-								name={"icon-linkedin"}
-								classStyling="mr-1 text-2xl"
-							/>{" "}
-							Linkedin
-						</button>
-						<button
-							onClick={() =>
-								openEmail("reversogabrielpereira@gmail.com")
-							}
-							className="h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] ml-4 shadow-md shadow-[#0005] hover:bg-[#802626] transition-all"
+					<div className="flex flex-col md:flex-row gap-4 mt-12 w-1/2">
+						<a
+							href="mailto:reversogabrielpereira@gmail.com"
+							className="flex items-center justify-center gap-1 h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] text-white shadow-md shadow-[#0005] hover:bg-[#802626] transition-colors"
 						>
 							<FontelloIcon
 								name={"icon-mail-alt"}
-								classStyling="mr-1 text-2xl"
-							/>{" "}
+								classStyling="text-2xl"
+							/>
 							E-mail
-						</button>
+						</a>
+						<ExternalLink
+							href="https://www.linkedin.com/in/gabriel-reverso-pereira"
+							className="flex items-center justify-center gap-1 h-16 w-full rounded-xl text-xl font-bold bg-[#0e76a8] text-white shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-colors"
+						>
+							<FontelloIcon
+								name={"icon-linkedin"}
+								classStyling="text-2xl"
+							/>
+							LinkedIn
+						</ExternalLink>
+						<a
+							href={withBasePath(CV_FILE)}
+							download
+							className="flex items-center justify-center gap-2 h-16 w-full rounded-xl text-xl font-bold bg-[#24292e] shadow-md shadow-[#0005] hover:bg-[#191d22] transition-colors"
+						>
+							<FontelloIcon name={"icon-download"} />
+							Currículo
+						</a>
 					</div>
 				</div>
 				<div className="text-base w-1/3">
@@ -146,7 +157,7 @@ export default function Contact() {
 						left={"80%"}
 						top={"80%"}
 						zIndex={5}
-						onClick={() => navigate("#home")}
+						href="#home"
 					/>
 				</div>
 			</section>

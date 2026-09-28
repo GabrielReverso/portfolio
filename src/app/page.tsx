@@ -16,9 +16,10 @@ export default function Home() {
 	useEffect(() => {
 		AOS.init({
 			duration: 800,
-			once: false,
+			once: true,
 			easing: "ease-in-out",
-			mirror: true,
+			disable: () =>
+				window.matchMedia("(prefers-reduced-motion: reduce)").matches,
 		});
 	}, []);
 	return (
@@ -26,13 +27,18 @@ export default function Home() {
 			className="flex flex-col w-screen font-[family-name:var(--font-geist-sans)]"
 			style={{ overflowX: "hidden" }}
 		>
+			<a href="#home" className="skip-link">
+				Pular para o conteúdo
+			</a>
 			<Header />
-			<MainSection />
-			<AboutMe />
-			<Technologies />
-			<Projects />
-			<Curriculum />
-			<Contact />
+			<main>
+				<MainSection />
+				<AboutMe />
+				<Technologies />
+				<Projects />
+				<Curriculum />
+				<Contact />
+			</main>
 			<Footer />
 		</div>
 	);

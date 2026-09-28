@@ -117,30 +117,24 @@ components:
   button-ember-hover:
     backgroundColor: "{colors.ember-red-deep}"
   button-halo:
-    backgroundColor: "{colors.github-graphite}"
-    textColor: "{colors.starlight}"
+    backgroundColor: "{colors.ember-red}"
+    textColor: "#ffffff"
+    typography: "{typography.title}"
     rounded: "{rounded.md}"
     height: "4rem"
-    width: "20rem"
-  button-ghost-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.starlight}"
-    typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "0.375rem"
-  project-card:
-    backgroundColor: "#000000"
+    width: "14rem"
+  project-star:
+    backgroundColor: "{colors.constellation-night}"
     textColor: "{colors.starlight}"
     rounded: "{rounded.lg}"
-    padding: "1.25rem 1.75rem"
-    width: "18rem"
-    height: "24rem"
+    padding: "1rem 1.25rem 1.25rem"
+    width: "16rem"
   project-modal:
     backgroundColor: "{colors.constellation-night}"
     textColor: "{colors.starlight}"
     rounded: "{rounded.lg}"
     width: "80%"
-    height: "80%"
+    height: "85%"
   header-bar:
     backgroundColor: "{colors.constellation-night}"
     textColor: "{colors.starlight}"
@@ -270,7 +264,7 @@ A profundidade vem de **camadas de cor e movimento**, não de uma escala de somb
 - **Halo** (gradiente cônico ice → índigo → violeta → orquídea, blur 13px; 5px na versão minimalista; 20px no hover): ver Components.
 
 ### Named Rules
-**The Halo Is Earned Rule.** A borda de gradiente cônico girando é o destaque máximo do sistema: cards de projeto, o CTA "GitHub - Conheça Todos!" e a moldura do modal. Use-a apenas onde o destaque precisa ser maior. Botões comuns ficam táteis e sólidos.
+**The Halo Is Earned Rule.** A borda de gradiente cônico girando é o destaque máximo do sistema. Só um halo gira por vez em repouso: o CTA "Baixar currículo" no hero. As estrelas de projeto têm o halo adormecido (`.halo-dormant`), que só acende no hover ou foco daquela estrela. A moldura do modal usa a versão minimalista. Botões comuns ficam táteis e sólidos.
 
 **The Dark Lift Rule.** Sombras são sempre pretas e translúcidas (#0003–#0007), nunca coloridas. O brilho colorido pertence só ao halo.
 
@@ -285,19 +279,31 @@ Táteis e confiantes: grandes, sólidos, nas cores reais das marcas.
 - **Shape:** cantos arredondados (0.75rem), altura de 4rem, 11rem de largura no desktop e 100% no mobile.
 - **Primary (sociais):** fundo LinkedIn Blue, GitHub Graphite ou Ember Red, texto de 1.25rem em bold, ícone Fontello de 1.5rem à esquerda com 0.25rem de gap.
 - **Hover:** a cor escurece um passo (tokens `-deep`), com `transition-all` de 150ms. Sem mudança de escala.
-- **Halo (destaque):** mesmo formato sobre GitHub Graphite, com o halo cônico minimalista (rotação de 10s, blur de 5px) como moldura. Usado em "GitHub - Conheça Todos!".
-- **Ghost outline:** "Veja mais!" dentro dos cards, em Geist Mono 1rem, borda branca de 1px, cantos de 0.5rem e padding de 0.375rem.
+- **CTA principal (Currículo):** Ember Red, primeiro na ordem, 14rem de largura, com o halo cônico completo (rotação de 5s, blur de 13px). É o único halo que gira em repouso na página.
+- **Semântica:** todo botão de ação é um link real (`<a>`: `ExternalLink` para nova aba, `mailto:` para e-mail, `download` para o currículo). Texto branco puro sobre as cores de marca, para garantir contraste.
 
 ### Cards / Containers
-- **Project card:** 18rem × 24rem, cantos de 1rem, imagem do projeto em `contain` sobre um fundo sólido próprio de cada projeto, e gradiente preto de baixo para cima (90% → 0%) para legibilidade.
-- **Halo completo:** rotação de 5s, blur de 13px, que cresce para 20px com scale 1.1 no hover.
-- **Revelação no hover:** descrição e botão "Veja mais!" aparecem, e o fundo recebe `backdrop-blur-sm`. O título fica em Geist Mono 1.875rem bold.
-- **Modal de projeto:** 80% × 80% da viewport (90% no mobile), fundo Noite de Constelação, cantos de 1rem e halo minimalista. Overlay preto a 73% com blur. Scroll interno via SimpleBar e fechamento com um ícone "×" no canto.
+- **Estrela de projeto (`ProjectStar`):** um `<button>` de 16rem com cantos de 1rem sobre Noite de Constelação. A arte fica numa área de 10rem com o fundo próprio do projeto. Em repouso já mostra a prova: nome em Geist Mono 1.5rem bold, chip de plataforma (ciano escuro), descrição em Geist 1rem, selo de prêmio em Rosa Aurora com ícone de estrela em SVG, e chips de stack.
+- **Hover/foco:** a estrela sobe 6px, o halo adormecido acende, e os mascotes com fundo transparente (Cody, dragão, J.I.R.A) sobem 14% e crescem 12%, "saindo" da moldura. As estrelas não relacionadas caem para opacidade 0.5.
+- **Modal de projeto:** `<dialog>` nativo com 80% × 85% da viewport (94% × 92% no mobile), fundo Noite de Constelação, cantos de 1rem e halo minimalista. O backdrop é Espaço Profundo a 80% com blur de 4px. Abre "crescendo" a partir da estrela clicada (`Flip.fit`, 0.7s, expo.out).
+  - **Topo:** título `<h2>` em ciano e uma **faixa de fatos** (Plataforma · Stack · Resultado/Equipe · Links) antes do texto.
+  - **Fechar:** Esc, clique fora, botão "×" de 48px e um botão "Fechar" fixo embaixo no mobile.
 
 ### Navigation
 - **Header:** barra fixa de 5rem em Noite de Constelação. Nome à esquerda (1.25rem bold) e links em linha à direita (1.125rem bold, 1.5rem de gap).
 - **Estados:** o hover aplica scale 1.05. O item ativo (seção visível, via IntersectionObserver) fica em Roxo Órbita com scale 1.05.
 - **Mobile (<1300px):** um botão hambúrguer quadrado (menu-indigo, 60% da altura do header, cantos de 0.5rem, três barras arredondadas) abre uma gaveta lateral de 500px em menu-indigo que desliza da direita. A área escura restante fecha o menu ao toque.
+
+### Céu estrelado (`StarField`, assinatura)
+Canvas atrás do hero com estrelas em camadas de profundidade: as mais próximas são maiores, mais brilhantes e às vezes em Halo Gelo. Elas cintilam, deslocam-se em parallax suave seguindo o cursor e, a cada 6–11s, uma estrela cadente cruza o céu. O desenho pausa fora da tela, e com movimento reduzido é feito uma única vez.
+
+### Constelação-assinatura (`HeroConstellation`)
+Quatro estrelas nomeadas (**Mobile, Desktop, Web, Hardware**) ligadas por um arco de linhas em Halo Gelo a 45%, que contorna a cabeça na foto sem cruzar o rosto. Os pontos têm 10px com brilho gelo e índigo, e os rótulos são Geist Mono em caixa alta com espaçamento de 0.2em. Cada palavra digitada pelo typewriter faz a sua estrela pulsar.
+
+### Constelação de projetos (`ProjectConstellation`)
+A seção Projetos é um céu próprio: um canvas com estrelas e linhas ligando projetos que **compartilham algo real** (desafio UNAERP, React Native/Expo, parceria). No hover ou foco de uma estrela, as ligações dela acendem em gelo e mostram o motivo num rótulo em Geist Mono. As demais ligações esmaecem.
+- **Desktop (≥1280px):** constelação livre num palco de 1000px de altura.
+- **Abaixo disso:** trilha vertical em zigue-zague.
 
 ### Background Shape (assinatura)
 Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos nas laterais de cada seção, com z-index escalonado. No hero, cada forma responde ao mouse com um fator de parallax próprio. Sólidas na paleta de formas ou contornadas em branco de 4px. Elas nunca se sobrepõem ao texto: ficam nas colunas laterais, que somem em telas menores.
@@ -312,8 +318,13 @@ Logos SVG oficiais com um leve brilho branco. Os principais têm 6rem (4rem no m
 Uma forma decorativa em Roxo Real que também é botão: seta para cima + "Home", sombra `#0004` e scale 1.1 no hover. Fica ancorada no canto inferior direito da seção Contato.
 
 ### Motion
-- **Entrada de seção:** AOS `fade` / `fade-up`, 800ms, ease-in-out, com repetição ao rolar (`mirror`). Cards entram em cascata com 100ms de atraso entre eles.
-- **Hero:** typewriter em loop (Mobile → Desktop → Web, pausa de 2.5s) e parallax por mouse (desligado em mobile).
+- **Entrada de seção:** AOS `fade` / `fade-up`, 800ms, ease-in-out, **uma vez só** (`once: true`). É desligado com `prefers-reduced-motion`.
+- **Hero (GSAP):**
+  - **Conteúdo:** texto, foto e botões aparecem visíveis desde o primeiro quadro. A entrada acontece só no céu: o canvas acende em 1.8s, as formas crescem em ordem aleatória (1.1s, expo.out), as linhas da constelação se desenham (0.7s, stagger de 0.18s) e as estrelas-assinatura acendem (back.out).
+  - **Parallax:** com mouse, via `gsap.quickTo`; no toque, guiado pela rolagem (ScrollTrigger com scrub).
+  - **Typewriter:** loop Mobile → Desktop → Web, pausa de 2.5s.
+- **Constelação de projetos (GSAP):** na primeira vez que entra na tela, as estrelas surgem em cascata (1s, expo.out, stagger de 0.12s) e as linhas se desenham de estrela a estrela.
+- **Movimento reduzido:** tudo aparece no estado final, o céu fica parado e o typewriter vira o texto fixo "Mobile, Desktop e Web".
 - **Indicador de scroll:** um mouse (desktop) ou um dedo (touch) animados em loop de 1.5–2s.
 
 ## Do's and Don'ts
@@ -323,7 +334,9 @@ Uma forma decorativa em Roxo Real que também é botão: seta para cima + "Home"
 - **Do** abrir seções com a dupla sobretítulo branco em bold + título grande em ciano ou violeta.
 - **Do** compor formas flutuantes em aglomerados assimétricos nas laterais, com cantos de 1em e mistura de sólidas e contornadas.
 - **Do** usar botões sólidos de 4rem com cantos de 0.75rem, nas cores reais das marcas, com ícone à esquerda.
-- **Do** reservar o halo cônico animado para o que precisa de destaque máximo (cards de projeto, CTA do GitHub, modal).
+- **Do** deixar só um halo girando em repouso (o CTA do currículo). Nas estrelas de projeto, o halo acende no hover ou foco.
+- **Do** ligar projetos na constelação apenas pelo que eles realmente compartilham.
+- **Do** manter conteúdo (texto, foto, botões) visível desde o primeiro quadro. Só o que é decorativo pode entrar animado.
 - **Do** usar Geist Mono para o que "fala como código" e Geist para todo o resto.
 - **Do** fazer as colunas de formas decorativas sumirem antes de o conteúdo apertar em telas menores.
 - **Do** manter cada adjetivo na sua camada: conteúdo acolhedor, moldura tecnológica, fundo vibrante, movimento lúdico.
@@ -331,7 +344,8 @@ Uma forma decorativa em Roxo Real que também é botão: seta para cima + "Home"
 ### Don't:
 - **Don't** usar fundo claro ou modo claro. O sistema é `color-scheme: dark`.
 - **Don't** usar ciano em texto corrido, bordas ou fundos. Ele é a luz das estrelas, não a tinta.
-- **Don't** colocar o halo em todo botão. Se tudo brilha, nada se destaca.
+- **Don't** colocar o halo em todo botão, nem deixar vários girando ao mesmo tempo. Se tudo brilha, nada se destaca.
+- **Don't** esconder prova (plataforma, stack, prêmio) atrás de hover. Ela aparece em repouso, inclusive no toque.
 - **Don't** recolorir os botões de LinkedIn, GitHub e Currículo/E-mail fora das cores de marca.
 - **Don't** usar sombras coloridas fora do halo.
 - **Don't** deixar formas decorativas sobrepor texto ou ações.
