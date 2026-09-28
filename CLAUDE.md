@@ -38,7 +38,7 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 ### Estrutura de pastas (`src/app/`)
 
 - `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Technologies, Projects, Curriculum, Contact, Footer).
-- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `StarField`, `HeroConstellation`, `Experience`, `GoToStartShape`, constelação de projetos em `components/constellation/`, carrossel Embla em `components/carousel/`).
+- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `StarField`, `Experience`, `GoToStartShape`, constelação de projetos em `components/constellation/`, carrossel Embla em `components/carousel/`).
 - `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
 - `stores/` — stores Zustand.
 - `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).

@@ -243,7 +243,10 @@ LinkedIn Blue (#0e76a8 → #0f6086 no hover), GitHub Graphite (#24292e → #191d
 
 - **Container:** `.wrapper` com largura máxima de 70% da viewport no desktop (≥768px) e 90% no mobile, centralizado.
 - **Header fixo** de 5rem. O hero compensa com `margin-top: 5rem`, e o scroll-padding é de 5rem para as âncoras.
-- **Hero:** duas colunas (texto à esquerda com min-width 620px, foto de 928px à direita com formas atrás). Empilha verticalmente abaixo de 1430px.
+- **Hero:** grid de duas colunas.
+  - **Texto:** largura natural, com min-width de 620px. **Compartilha o eixo esquerdo do header** (15vw).
+  - **Foto:** ocupa o espaço restante, presa à direita e à base do hero, com até 720px (44vw) e as formas atrás. A coluna vai até um respiro de 5vw da viewport, e o conjunto tem no máximo 1480px para texto e foto não se separarem em telas muito largas.
+  - **Abaixo de 1430px:** empilha, mantendo o eixo de 15vw (5vw abaixo de 768px, igual ao header).
 - **Seções editoriais (Sobre mim, Contato):** três colunas. As laterais (1/3 cada) guardam as composições de formas, e a coluna central (33%, depois 50% e 85%) guarda o conteúdo. As colunas de formas somem progressivamente: a direita abaixo de 1300px e a esquerda abaixo de 780px.
 - **Ritmo vertical:** seções com 5rem de padding vertical (10rem em Sobre mim no desktop). Títulos seguidos de 2.5rem de espaço.
 - **Grades de conteúdo:** flex-wrap centralizado para logos (2.5rem entre itens) e cards de projeto (2.5rem de margem em volta de cada card).
@@ -297,9 +300,6 @@ Táteis e confiantes: grandes, sólidos, nas cores reais das marcas.
 ### Céu estrelado (`StarField`, assinatura)
 Canvas atrás do hero com estrelas em camadas de profundidade: as mais próximas são maiores, mais brilhantes e às vezes em Halo Gelo. Elas cintilam, deslocam-se em parallax suave seguindo o cursor e, a cada 6–11s, uma estrela cadente cruza o céu. O desenho pausa fora da tela, e com movimento reduzido é feito uma única vez.
 
-### Constelação-assinatura (`HeroConstellation`)
-Quatro estrelas nomeadas (**Mobile, Desktop, Web, Hardware**) ligadas por um arco de linhas em Halo Gelo a 45%, que contorna a cabeça na foto sem cruzar o rosto. Os pontos têm 10px com brilho gelo e índigo, e os rótulos são Geist Mono em caixa alta com espaçamento de 0.2em. Cada palavra digitada pelo typewriter faz a sua estrela pulsar.
-
 ### Constelação de projetos (`ProjectConstellation`)
 A seção Projetos é um céu próprio: um canvas com estrelas e linhas ligando projetos que **compartilham algo real** (desafio UNAERP, React Native/Expo, parceria). No hover ou foco de uma estrela, as ligações dela acendem em gelo e mostram o motivo num rótulo em Geist Mono. As demais ligações esmaecem.
 - **Desktop (≥1280px):** constelação livre num palco de 1000px de altura.
@@ -320,10 +320,11 @@ Uma forma decorativa em Roxo Real que também é botão: seta para cima + "Home"
 ### Motion
 - **Entrada de seção:** AOS `fade` / `fade-up`, 800ms, ease-in-out, **uma vez só** (`once: true`). É desligado com `prefers-reduced-motion`.
 - **Hero (GSAP):**
-  - **Conteúdo:** texto, foto e botões aparecem visíveis desde o primeiro quadro. A entrada acontece só no céu: o canvas acende em 1.8s, as formas crescem em ordem aleatória (1.1s, expo.out), as linhas da constelação se desenham (0.7s, stagger de 0.18s) e as estrelas-assinatura acendem (back.out).
+  - **Conteúdo:** texto, foto e botões aparecem visíveis desde o primeiro quadro. A entrada acontece só no céu: o canvas acende em 1.8s e as formas crescem em ordem aleatória (1.1s, expo.out).
   - **Parallax:** com mouse, via `gsap.quickTo`; no toque, guiado pela rolagem (ScrollTrigger com scrub).
   - **Typewriter:** loop Mobile → Desktop → Web, pausa de 2.5s.
-- **Constelação de projetos (GSAP):** na primeira vez que entra na tela, as estrelas surgem em cascata (1s, expo.out, stagger de 0.12s) e as linhas se desenham de estrela a estrela.
+  - **Foto:** ancorada na base do hero (o corte na cintura encosta na borda inferior), nunca flutuando no meio do céu.
+- **Constelação de projetos (GSAP):** cada estrela aparece quando o próprio topo chega a 85% da tela (0.8s, expo.out), com um ponto de revelação previsível em qualquer largura. Uma linha se desenha (0.7s) quando as duas pontas já estão visíveis. O céu da seção é estático e redesenhado só quando algo muda (revelação, hover, resize), sem loop por quadro.
 - **Movimento reduzido:** tudo aparece no estado final, o céu fica parado e o typewriter vira o texto fixo "Mobile, Desktop e Web".
 - **Indicador de scroll:** um mouse (desktop) ou um dedo (touch) animados em loop de 1.5–2s.
 

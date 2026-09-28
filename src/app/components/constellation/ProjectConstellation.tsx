@@ -25,8 +25,7 @@ interface Star {
 	x: number;
 	y: number;
 	r: number;
-	phase: number;
-	speed: number;
+	alpha: number;
 }
 
 const DESKTOP_QUERY = "(min-width: 1280px)";
@@ -83,7 +82,10 @@ export default function ProjectConstellation({ onOpen }: Props) {
 				ProjectType,
 				{ x: number; y: number; hw: number; hh: number }
 			>();
-			let revealed = reduceMotion;
+			// Estrelas de projeto que já apareceram na tela
+			const revealed = new Set<ProjectType>(
+				reduceMotion ? projects.map((p) => p.type) : []
+			);
 			// O canvas não resolve var(); usa o nome real da fonte do next/font
 			const monoFamily =
 				getComputedStyle(root)
@@ -91,64 +93,79 @@ export default function ProjectConstellation({ onOpen }: Props) {
 					.trim() || "monospace";
 
 			const buildEdges = (): Edge[] => {
-				if (desktopQuery.matches) {
-					return connections.map((c) => ({
-						...c,
-						progress: revealed ? 1 : 0,
-					}));
-				}
-				// Mobile/tablet: uma trilha ligando as estrelas na ordem de leitura
-				return projects.slice(1).map((p, i) => ({
-					from: projects[i].type,
-					to: p.type,
-					reason: "",
-					progress: revealed ? 1 : 0,
+				const base = desktopQuery.matches
+					? connections
+					: // Mobile/tablet: uma trilha ligando as estrelas na ordem de leitura
+					  projects.slice(1).map((p, i) => ({
+							from: projects[i].type,
+							to: p.type,
+							reason: "",
+					  }));
+				return base.map((c) => ({
+					...c,
+					progress: revealed.has(c.from) && revealed.has(c.to) ? 1 : 0,
 				}));
 			};
 			let edges = buildEdges();
+
+			// Desenho sob demanda: no máximo um redesenho por quadro, e só
+			// quando algo muda (revelação, hover, resize) — nada roda parado
+			let frame = 0;
+			const requestDraw = () => {
+				if (frame) return;
+				frame = requestAnimationFrame(() => {
+					frame = 0;
+					draw();
+				});
+			};
+
+			const measureCenters = () => {
+				const rect = root.getBoundingClientRect();
+				root.querySelectorAll<HTMLElement>("[data-star]").forEach((el) => {
+					// offsetLeft/Top ignoram transforms (entrada e hover), então
+					// as linhas sempre apontam para a posição final da estrela
+					const slot = el.parentElement as HTMLElement;
+					const slotRect = slot.getBoundingClientRect();
+					const x = slotRect.left - rect.left + slotRect.width / 2;
+					const y = slotRect.top - rect.top + slotRect.height / 2;
+					centers.set(el.dataset.star as ProjectType, {
+						x,
+						y,
+						hw: el.offsetWidth / 2,
+						hh: el.offsetHeight / 2,
+					});
+				});
+			};
 
 			const measure = () => {
 				const rect = root.getBoundingClientRect();
 				width = rect.width;
 				height = rect.height;
-				const dpr = Math.min(window.devicePixelRatio || 1, 2);
+				const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 				[canvas, labelsCanvas].forEach((c) => {
 					c.width = Math.round(width * dpr);
 					c.height = Math.round(height * dpr);
 				});
 				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 				labelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				measureCenters();
 
-				root.querySelectorAll<HTMLElement>("[data-star]").forEach((el) => {
-					const r = el.getBoundingClientRect();
-					centers.set(el.dataset.star as ProjectType, {
-						x: r.left - rect.left + r.width / 2,
-						y: r.top - rect.top + r.height / 2,
-						hw: r.width / 2,
-						hh: r.height / 2,
-					});
-				});
-
-				const count = Math.min(220, Math.round((width * height) / 7000));
+				const count = Math.min(180, Math.round((width * height) / 8000));
 				stars = Array.from({ length: count }, () => ({
 					x: gsap.utils.random(0, width),
 					y: gsap.utils.random(0, height),
 					r: gsap.utils.random(0.4, 1.6),
-					phase: gsap.utils.random(0, Math.PI * 2),
-					speed: gsap.utils.random(0.6, 1.8),
+					alpha: gsap.utils.random(0.15, 0.75),
 				}));
 			};
 
-			const draw = (time = 0) => {
+			const draw = () => {
 				ctx.clearRect(0, 0, width, height);
 				labelCtx.clearRect(0, 0, width, height);
 
+				ctx.fillStyle = "#ededed";
 				stars.forEach((s) => {
-					const twinkle = reduceMotion
-						? 0
-						: Math.sin(time * s.speed + s.phase) * 0.3;
-					ctx.globalAlpha = gsap.utils.clamp(0.1, 0.9, 0.45 + twinkle);
-					ctx.fillStyle = "#ededed";
+					ctx.globalAlpha = s.alpha;
 					ctx.beginPath();
 					ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
 					ctx.fill();
@@ -205,51 +222,57 @@ export default function ProjectConstellation({ onOpen }: Props) {
 				});
 			};
 
-			const tick = (time: number) => draw(time);
-			redrawRef.current = () => {
-				if (reduceMotion) draw();
-			};
+			redrawRef.current = requestDraw;
 
 			measure();
 			draw();
 
-			// Só anima o céu enquanto a seção está visível
-			ScrollTrigger.create({
-				trigger: root,
-				start: "top bottom",
-				end: "bottom top",
-				onToggle: (self) => {
-					if (reduceMotion) return;
-					if (self.isActive) gsap.ticker.add(tick);
-					else gsap.ticker.remove(tick);
-				},
-			});
+			/** Desenha as linhas cujas duas pontas já estão visíveis */
+			const drawReadyEdges = () => {
+				edges.forEach((edge) => {
+					if (
+						edge.progress === 0 &&
+						revealed.has(edge.from) &&
+						revealed.has(edge.to)
+					) {
+						gsap.to(edge, {
+							progress: 1,
+							duration: 0.7,
+							ease: "power2.inOut",
+							onUpdate: requestDraw,
+						});
+					}
+				});
+			};
 
 			if (!reduceMotion) {
-				const tl = gsap.timeline({
-					scrollTrigger: { trigger: root, start: "top 70%", once: true },
-					onComplete: () => {
-						revealed = true;
-					},
-				});
-				tl.from("[data-star]", {
-					autoAlpha: 0,
-					y: 48,
-					scale: 0.92,
-					duration: 1,
-					ease: "expo.out",
-					stagger: 0.12,
-					clearProps: "opacity,visibility,transform",
-				}).to(
-					edges,
-					{
-						progress: 1,
+				const starEls = gsap.utils.toArray<HTMLElement>("[data-star]");
+				gsap.set(starEls, { autoAlpha: 0, y: 32 });
+
+				// Cada estrela aparece quando ela mesma entra na tela (85% da
+				// viewport): ponto de revelação previsível em qualquer layout
+				const reveal = (batch: Element[]) => {
+					batch.forEach((el) =>
+						revealed.add((el as HTMLElement).dataset.star as ProjectType)
+					);
+					gsap.to(batch, {
+						autoAlpha: 1,
+						y: 0,
 						duration: 0.8,
-						ease: "power2.inOut",
-						stagger: 0.14,
-					},
-					"-=0.7"
-				);
+						ease: "expo.out",
+						stagger: 0.08,
+						overwrite: true,
+						clearProps: "opacity,visibility,transform",
+					});
+					drawReadyEdges();
+				};
+				ScrollTrigger.batch(starEls, {
+					start: "top 85%",
+					once: true,
+					onEnter: reveal,
+					// Página aberta já abaixo da seção: revela ao rolar de volta
+					onEnterBack: reveal,
+				});
 			}
 
 			const resizeObserver = new ResizeObserver(() => {
@@ -259,16 +282,15 @@ export default function ProjectConstellation({ onOpen }: Props) {
 			resizeObserver.observe(root);
 
 			const onBreakpoint = () => {
-				// Após trocar de layout as linhas já aparecem completas
-				revealed = true;
 				edges = buildEdges();
 				measure();
 				draw();
+				drawReadyEdges();
 			};
 			desktopQuery.addEventListener("change", onBreakpoint);
 
 			return () => {
-				gsap.ticker.remove(tick);
+				cancelAnimationFrame(frame);
 				resizeObserver.disconnect();
 				desktopQuery.removeEventListener("change", onBreakpoint);
 			};

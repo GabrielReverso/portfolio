@@ -128,7 +128,7 @@ export default function ProjectModal({ project, origin, onClose }: ModalProps) {
 							/>
 						</button>
 					</header>
-					<SimpleBar className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+					<SimpleBar className="project-scroll flex-1 min-h-0">
 						<div
 							ref={contentRef}
 							className="flex flex-col px-5 md:px-10 lg:px-24 pb-10 modal"

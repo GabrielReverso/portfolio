@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-26T02:53:26.029Z",
+  "generatedAt": "2026-09-28T00:56:42.093Z",
   "title": "Design System: Gabriel Reverso — Portfólio",
   "extensions": {
     "colorMeta": {
@@ -657,11 +657,6 @@
         "purpose": "Forma-botão 'Home' em Contato."
       },
       {
-        "name": "signature-star",
-        "value": "0 0 8px 2px rgba(153,246,255,0.8), 0 0 24px 6px rgba(61,52,173,0.6)",
-        "purpose": "Brilho das estrelas-assinatura do hero."
-      },
-      {
         "name": "halo",
         "value": "conic-gradient(from var(--angle), #99f6ff, #3d34ad, #6634ad, #9b34ad, #99f6ff); blur 13px (5px minimalista, 20px no hover)",
         "purpose": "Moldura girante de destaque máximo."
@@ -685,13 +680,13 @@
       },
       {
         "name": "constellation-draw",
-        "value": "0.7–0.8s power2.inOut, stagger 0.14–0.18s",
-        "purpose": "Linhas de constelação se desenhando (hero e projetos)."
+        "value": "0.7s power2.inOut",
+        "purpose": "Linha da constelação de projetos se desenha quando as duas pontas estão visíveis."
       },
       {
-        "name": "stars-cascade",
-        "value": "1s expo.out, stagger 0.12s",
-        "purpose": "Estrelas de projeto surgindo no scroll (uma vez)."
+        "name": "stars-reveal",
+        "value": "0.8s expo.out, ao topo da estrela chegar a 85% da tela",
+        "purpose": "Cada estrela de projeto aparece no seu próprio ponto de rolagem (uma vez)."
       },
       {
         "name": "modal-morph",
