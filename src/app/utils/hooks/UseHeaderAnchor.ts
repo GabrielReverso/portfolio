@@ -3,16 +3,26 @@ import useHeaderAnchorStore from "@/app/stores/headerAnchorStore";
 import useIsVisible from "./UseIsVisible";
 
 /**
- * Hook personalizado que define a âncora ativa no cabeçalho
- * com base na visibilidade de um elemento na tela.
+ * Observa só a linha central da tela: a seção ativa é a que a cruza, e como
+ * as seções são contíguas há sempre uma só. Constante de módulo para o
+ * observer não ser recriado a cada render.
+ */
+const CENTER_LINE: IntersectionObserverInit = {
+	rootMargin: "-50% 0px -50% 0px",
+	threshold: 0,
+};
+
+/**
+ * Hook personalizado que define a âncora ativa no cabeçalho: a seção que
+ * cruza o centro da tela.
  *
  * @param anchor - Nome da âncora a ser ativada
- * @param options - Opções do IntersectionObserver (threshold, rootMargin, etc.)
+ * @param options - Opções do IntersectionObserver (padrão: linha central)
  * @returns `elementRef` - Referência que deve ser atribuída ao elemento observado
  */
 export default function useHeaderAnchor(
 	anchor: string,
-	options: IntersectionObserverInit = { threshold: 0.001 }
+	options: IntersectionObserverInit = CENTER_LINE
 ) {
 	// Observa a visibilidade do elemento na viewport
 	const [elementRef, isVisible] = useIsVisible(options);

@@ -102,7 +102,7 @@ export default function MainSection() {
 					scene
 						.to(space, { darkness: 1, duration: 1 }, 0)
 						.to(space, { warp: 1, ease: "power2.in", duration: 0.55 }, 0.1)
-						.to(space, { warp: 0.15, ease: "power2.out", duration: 0.35 }, 0.65)
+						.to(space, { warp: 0, ease: "power2.out", duration: 0.35 }, 0.65)
 						// Zoom no rosto e saída da foto
 						.to(
 							".hero-photo",

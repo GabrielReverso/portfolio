@@ -16,8 +16,7 @@ export default function Contact() {
 	const revealRef = useRef<HTMLDivElement>(null);
 
 	/**
-	 * Cena 6 — o final: a câmera freia e as estrelas convergem para o
-	 * centro; "Contato" vem da profundidade, o convite e os botões sobem e
+	 * Cena 6 — o final: as estrelas se aproximam suavemente do centro; "Contato" vem da profundidade, o convite e os botões sobem e
 	 * as formas se encaixam. Tudo amarrado à rolagem.
 	 */
 	useGSAP(
@@ -35,7 +34,8 @@ export default function Contact() {
 						scrub: 1,
 					},
 				})
-					.to(space, { converge: 1, warp: 0, duration: 1 }, 0)
+					// Fechamento discreto: as estrelas se aproximam um pouco do centro
+					.to(space, { converge: 0.4, duration: 1 }, 0)
 					.fromTo(
 						".contact-title",
 						{ scale: 0.55, autoAlpha: 0, filter: "blur(12px)" },

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-28T23:59:29.738Z",
+  "generatedAt": "2026-09-30T14:34:22.624Z",
   "title": "Design System: Gabriel Reverso — Portfólio",
   "extensions": {
     "colorMeta": {
@@ -670,8 +670,8 @@
       },
       {
         "name": "scene-about-arrival",
-        "value": "pin +=120%, scrub 1",
-        "purpose": "Nome chegando de longe, leitura guiada palavra a palavra, formas orbitando."
+        "value": "sem pin; título scrub (top 80% → top 30%); texto de uma vez 0.6s expo.out",
+        "purpose": "Nome chegando de longe, formas orbitando, parágrafos inteiros e legíveis."
       },
       {
         "name": "scene-tech-band",
@@ -679,9 +679,9 @@
         "purpose": "Palavra gigante atravessando o fundo; faixas entrando por lados opostos."
       },
       {
-        "name": "scene-projects-voyage",
-        "value": "pin + rolagem horizontal (containerAnimation)",
-        "purpose": "Viagem de estrela em estrela; foco com halo; linha SVG desenhada."
+        "name": "scene-projects-constellation",
+        "value": "pin +=160%, scrub 1",
+        "purpose": "Constelação estática montada estrela a estrela; ligações reais desenhadas; panorama final."
       },
       {
         "name": "scene-timeline",
@@ -690,13 +690,13 @@
       },
       {
         "name": "scene-contact-finale",
-        "value": "scrub 1, sem pin",
-        "purpose": "Estrelas convergindo; título vindo da profundidade; formas se encaixando."
+        "value": "scrub 1, sem pin; converge 0.4",
+        "purpose": "Estrelas se aproximando suavemente; título vindo da profundidade."
       },
       {
         "name": "space-camera",
-        "value": "warp / darkness / converge / scrollBoost",
-        "purpose": "Estado do céu único (SpaceCanvas) animado pelas cenas."
+        "value": "warp/darkness/converge/scrollBoost; warp e boost só no hero",
+        "purpose": "Céu único; calmo depois do hero (deriva lenta, brilho ~65%)."
       },
       {
         "name": "smooth-scroll",

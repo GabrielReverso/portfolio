@@ -343,9 +343,14 @@ body {
 		filter 0.3s ease-out;
 }
 
-/* Esmaecido por filtro (a opacidade é controlada pela cena) */
-.project-star.is-dimmed {
-	filter: brightness(0.45) saturate(0.6);
+/* Esmaecido por filtro no conteúdo interno: o botão recebe opacidade e
+   filtro da cena (GSAP), que anulariam um filtro aplicado nele */
+.project-star > span {
+	transition: filter 0.3s ease-out;
+}
+
+.project-star.is-dimmed > span {
+	filter: brightness(0.4) saturate(0.5);
 }
 
 .star-cutout {
@@ -356,87 +361,72 @@ body {
 }
 
 .project-star:hover .star-cutout,
-.project-star:focus-visible .star-cutout,
-.project-star.is-focused .star-cutout {
+.project-star:focus-visible .star-cutout {
 	transform: translateY(-14%) scale(1.12);
 	filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55));
 }
 
-/* A estrela em foco na viagem acende o halo (uma por vez) */
-.halo-dormant.is-focused::before,
-.halo-dormant.is-focused::after {
+
+/* Painel da stack da estrela compacta: aparece no hover/foco */
+.project-star--compact .star-stack {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(100% + 0.5rem);
+	padding: 0.625rem 0.75rem;
+	border-radius: 0.75rem;
+	border: 1px solid #302b63;
+	background: #0f0c29;
+	opacity: 0;
+	transform: translateY(-6px);
+	pointer-events: none;
+	transition:
+		opacity 0.25s ease-out,
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-star--compact:hover .star-stack,
+.project-star--compact:focus-visible .star-stack {
 	opacity: 1;
-	animation-play-state: running;
+	transform: translateY(0);
 }
 
-/* Layout base (celular, movimento reduzido, sem JS): trilha vertical */
-.voyage-track {
-	padding-block: 2.5rem;
-}
-
-.voyage-list {
+/* Constelação — celular e base: trilha vertical em zigue-zague */
+.constellation-list {
 	display: flex;
 	flex-direction: column;
 	gap: 4rem;
-	width: min(90%, 40rem);
+	width: min(90%, 36rem);
 	margin-inline: auto;
+	padding-block: 2.5rem;
 }
 
-.voyage-slot--up {
-	align-self: flex-start;
-}
 
-.voyage-slot--down {
-	align-self: flex-end;
-}
 
-.voyage-end {
-	display: flex;
-	justify-content: center;
-	margin-top: 3rem;
-	padding-inline: 5vw;
-}
+/* Desktop: constelação livre, posições de project-array */
+@media screen and (min-width: 1024px) {
+	.constellation-area {
+		height: 40rem;
+		width: min(86vw, 78rem);
+		margin-inline: auto;
+	}
 
-/* Desktop com movimento: trilho horizontal percorrido pela rolagem */
-.voyage--horizontal {
-	flex: 1;
-	display: flex;
-	align-items: center;
-}
+	.constellation-list {
+		display: block;
+		position: absolute;
+		inset: 0;
+		width: auto;
+		margin: 0;
+		padding: 0;
+	}
 
-.voyage--horizontal .voyage-track {
-	display: flex;
-	align-items: center;
-	width: max-content;
-	height: 100%;
-	padding-block: 0;
-	will-change: transform;
-}
+	.constellation-slot {
+		position: absolute;
+		left: var(--star-x);
+		top: var(--star-y);
+		transform: translate(-50%, -50%);
+	}
 
-.voyage--horizontal .voyage-list {
-	flex-direction: row;
-	align-items: center;
-	gap: 14vw;
-	width: auto;
-	margin: 0;
-	/* Primeira e última estrelas começam/terminam no centro da tela */
-	padding-inline: calc(50vw - 8rem);
-}
-
-.voyage--horizontal .voyage-slot--up {
-	align-self: center;
-	transform: translateY(-4vh);
-}
-
-.voyage--horizontal .voyage-slot--down {
-	align-self: center;
-	transform: translateY(4vh);
-}
-
-.voyage--horizontal .voyage-end {
-	margin: 0;
-	padding-inline: 0 20vw;
-	margin-left: -30vw;
 }
 
 /* ---------- Hero: céu estrelado ---------- */
@@ -479,14 +469,15 @@ body {
 
 .logo-link {
 	color: #cbd5e1;
-	opacity: 0.55;
+	/* Contraste AA mesmo em repouso (cinza, sem a cor da marca) */
+	opacity: 0.85;
 	transition:
 		opacity 0.25s ease-out,
 		color 0.25s ease-out;
 }
 
 .logo-link--muted {
-	opacity: 0.35;
+	opacity: 0.65;
 }
 
 .logo-link__mark {
@@ -808,7 +799,7 @@ body {
 
 /* Cenas fixas: só com a cena rodando (desktop + movimento) */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-	[data-voyage-stage],
+	[data-constellation-stage],
 	[data-timeline-stage] {
 		height: 100vh;
 		overflow: hidden;
@@ -822,6 +813,11 @@ body {
 	.timeline-root {
 		flex: 1;
 		display: flex;
+	}
+
+	.constellation-area {
+		height: auto;
+		flex: 1;
 	}
 
 	.timeline {

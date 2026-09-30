@@ -27,7 +27,7 @@ export interface Project {
 	imageBackground: string;
 	/** Arte com fundo transparente, que pode "sair" da moldura no hover */
 	cutout: boolean;
-	/** Centro da estrela na constelação desktop (xl+), em % do palco */
+	/** Centro da estrela na constelação desktop (lg+), em % da área da constelação */
 	position: { x: number; y: number };
 }
 
@@ -54,7 +54,7 @@ const projects: Project[] = [
 		image: require("../../assets/Cody.webp"),
 		imageBackground: "#141f29",
 		cutout: true,
-		position: { x: 15, y: 30 },
+		position: { x: 12, y: 27 },
 	},
 	{
 		type: "powerbeast",
@@ -91,7 +91,7 @@ const projects: Project[] = [
 		image: require("../../assets/Jira.webp"),
 		imageBackground: "#000000",
 		cutout: true,
-		position: { x: 85, y: 32 },
+		position: { x: 88, y: 30 },
 	},
 	{
 		type: "enciclopet",
@@ -110,7 +110,7 @@ const projects: Project[] = [
 		image: require("../../assets/Enciclopet.webp"),
 		imageBackground: "#e3dcd6",
 		cutout: false,
-		position: { x: 70, y: 76 },
+		position: { x: 69, y: 70 },
 	},
 	{
 		type: "cardapium",
@@ -128,7 +128,7 @@ const projects: Project[] = [
 		image: require("../../assets/Cardapium.webp"),
 		imageBackground: "#141f29",
 		cutout: false,
-		position: { x: 30, y: 76 },
+		position: { x: 31, y: 69 },
 	},
 ];
 

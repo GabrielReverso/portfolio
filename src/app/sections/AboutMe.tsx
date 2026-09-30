@@ -3,19 +3,19 @@ import ExternalLink from "../components/shared/ExternalLink";
 import BackgroundShape from "../components/shared/BackgroundShape";
 import FontelloIcon from "../components/shared/FontelloIcon";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
-import { gsap, SplitText, useGSAP } from "../utils/gsap";
+import { gsap, useGSAP } from "../utils/gsap";
 
 const LINK_CLASS =
 	"text-purple-400 font-bold underline-offset-4 hover:underline";
 
 export default function AboutMe() {
-	const aboutRef = useHeaderAnchor("about-me", { threshold: 0.01 });
+	const aboutRef = useHeaderAnchor("about-me");
 	const stageRef = useRef<HTMLDivElement>(null);
 
 	/**
-	 * Cena 2 — a chegada: o nome vem de longe, os parágrafos se iluminam
-	 * palavra a palavra com a rolagem (leitura guiada) e as formas chegam
-	 * orbitando. No desktop a seção fica fixa durante a cena.
+	 * Cena 2 — a chegada, sem fixar a seção: o nome vem de longe amarrado à
+	 * rolagem e as formas chegam orbitando; os parágrafos e botões entram
+	 * animados, um bloco por vez, e ficam legíveis ao fim da entrada.
 	 */
 	useGSAP(
 		() => {
@@ -23,75 +23,54 @@ export default function AboutMe() {
 			if (!stage) return;
 			const mm = gsap.matchMedia();
 
-			mm.add(
-				{
-					desktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-					mobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-				},
-				(context) => {
-					const { desktop } = context.conditions as { desktop: boolean };
-					const words = SplitText.create(".about-text", {
-						type: "words",
-						aria: "none",
-					}).words;
+			mm.add("(prefers-reduced-motion: no-preference)", () => {
+				gsap.timeline({
+					defaults: { ease: "none" },
+					scrollTrigger: {
+						trigger: stage,
+						// A chegada acontece com a seção já perto do centro da tela
+						start: "top 65%",
+						end: "top 15%",
+						scrub: 1,
+					},
+				})
+					.fromTo(
+						".about-name",
+						{ scale: 2.4, autoAlpha: 0, filter: "blur(14px)" },
+						{ scale: 1, autoAlpha: 1, filter: "blur(0px)", ease: "power2.out", duration: 0.6 },
+						0
+					)
+					.from(".about-eyebrow", { y: 30, autoAlpha: 0, duration: 0.3 }, 0.1)
+					.from(".about-location", { y: 30, autoAlpha: 0, duration: 0.3 }, 0.3)
+					// As formas chegam orbitando até a composição
+					.from(
+						".about-shapes > *",
+						{
+							x: () => gsap.utils.random(-420, 420),
+							y: () => gsap.utils.random(-320, 320),
+							rotation: () => gsap.utils.random(-120, 120),
+							scale: 0.3,
+							autoAlpha: 0,
+							ease: "power2.out",
+							duration: 0.9,
+							stagger: 0.05,
+						},
+						0
+					);
 
-					const scene = gsap.timeline({
-						defaults: { ease: "none" },
-						scrollTrigger: desktop
-							? {
-									trigger: stage,
-									start: "top top",
-									end: "+=120%",
-									pin: true,
-									scrub: 1,
-									anticipatePin: 1,
-							  }
-							: {
-									trigger: stage,
-									start: "top 80%",
-									end: "bottom 65%",
-									scrub: 1,
-							  },
-					});
-
-					scene
-						.fromTo(
-							".about-name",
-							{ scale: 2.4, autoAlpha: 0, filter: "blur(14px)" },
-							{ scale: 1, autoAlpha: 1, filter: "blur(0px)", ease: "power2.out", duration: 0.3 },
-							0
-						)
-						.from(".about-eyebrow", { y: 30, autoAlpha: 0, duration: 0.15 }, 0.05)
-						.from(".about-location", { y: 30, autoAlpha: 0, duration: 0.15 }, 0.2)
-						// Leitura guiada: cada palavra acende na sua vez
-						.fromTo(
-							words,
-							{ opacity: 0.12 },
-							{ opacity: 1, duration: 0.05, stagger: { amount: 0.5 } },
-							0.28
-						)
-						// As formas chegam orbitando até a composição
-						.from(
-							".about-shapes > *",
-							{
-								x: () => gsap.utils.random(-420, 420),
-								y: () => gsap.utils.random(-320, 320),
-								rotation: () => gsap.utils.random(-120, 120),
-								scale: 0.3,
-								autoAlpha: 0,
-								ease: "power2.out",
-								duration: 0.55,
-								stagger: 0.04,
-							},
-							0.05
-						)
-						.from(
-							".about-actions > *",
-							{ y: 40, autoAlpha: 0, duration: 0.12, stagger: 0.04 },
-							0.8
-						);
-				}
-			);
+				// Parágrafos e botões: cada bloco sobe e sai do desfoque, um por
+				// vez; entram inteiros (legíveis) e não dependem da rolagem
+				gsap.from([".about-text", ".about-actions"], {
+					y: 40,
+					autoAlpha: 0,
+					filter: "blur(8px)",
+					duration: 0.9,
+					ease: "expo.out",
+					stagger: 0.18,
+					clearProps: "filter",
+					scrollTrigger: { trigger: ".about-text", start: "top 75%", once: true },
+				});
+			});
 
 			return () => mm.revert();
 		},
@@ -103,7 +82,7 @@ export default function AboutMe() {
 			<section id="about-me" aria-labelledby="about-me-title">
 				<div
 					ref={stageRef}
-					className="wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] gap-12 items-center py-24 lg:min-h-screen"
+					className="wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] gap-12 items-center py-24 md:py-32"
 				>
 					<div className="flex flex-col max-w-3xl">
 						<p className="about-eyebrow text-2xl md:text-3xl mb-2 font-bold">

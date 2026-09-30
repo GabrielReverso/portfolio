@@ -170,7 +170,7 @@ A densidade é baixa e generosa. Cada seção ocupa a tela com tipografia grande
 - Formas decorativas flutuantes (8–20em, cantos de 1em, sólidas ou só contorno branco de 4px) em composições assimétricas nas laterais.
 - Borda de gradiente cônico animado ("halo") como assinatura de destaque máximo.
 - Geist para a voz principal e Geist Mono para a camada "código".
-- A página é um filme: um céu único em canvas atrás de tudo e cenas coreografadas com GSAP, amarradas à rolagem (zoom e saída de cena, dobra espacial, leitura guiada, viagem horizontal pelos projetos, linha do tempo com contador de ano, convergência final).
+- A página é um filme: um céu único em canvas atrás de tudo e cenas coreografadas com GSAP, amarradas à rolagem (zoom e saída de cena com dobra espacial na abertura, constelação de projetos montada estrela a estrela, linha do tempo com contador de ano). Depois do hero, o céu recua e o conteúdo tem o foco.
 
 ## Colors
 
@@ -297,18 +297,21 @@ Um único canvas fixo atrás de todo o site, com estrelas em 3D projetadas em pe
 - `warp`: dobra espacial, em que as estrelas viram riscos;
 - `darkness`: passa do gradiente índigo do hero para o Espaço Profundo;
 - `converge`: puxa as estrelas para o centro;
-- `scrollBoost`: um empurrão vindo da velocidade de rolagem.
+- `scrollBoost`: um empurrão vindo da velocidade de rolagem, **só no hero**.
+
+**A dobra espacial é exclusiva da abertura.** Depois do hero, a cena termina com `warp` em 0, o empurrão da rolagem some e o brilho das estrelas cai para cerca de 65%. As estrelas seguem vindo devagar em direção à tela, sempre como pontos, sem riscos: o fundo continua vivo, mas recua para o conteúdo ter o foco.
 
 Tem parallax pelo cursor, estrela cadente ocasional, DPR limitado a 1.5 e cerca de 600 estrelas no desktop e 260 no celular. As seções são transparentes, e o céu passa por trás de tudo.
 
-### Viagem pela constelação (`ProjectVoyage` + `ProjectStar`)
-Os projetos ficam num trilho em zigue-zague. No desktop, o palco da seção fica fixo e a rolagem vertical move a câmera **na horizontal**, de estrela em estrela.
-- **Foco:** cada projeto entra em foco ao cruzar o centro: escala 0.78 → 1.06, o halo acende (um por vez, `is-focused`) e o mascote sai da moldura.
-- **Linha de constelação:** em SVG gelo, se desenha entre as estrelas com a rolagem.
-- **Esmaecimento:** o hover ou foco esmaece por filtro as estrelas sem ligação real (`connections`).
-- **Fim do trilho:** "Todos no GitHub".
-- **Teclado:** focar uma estrela fora da tela rola a página até ela.
-- **Celular:** trilha vertical, com zoom de 0.85 → 1 ao cruzar o centro.
+### Constelação de projetos (`ProjectConstellation` + `ProjectStar compact`)
+Os 5 projetos formam **uma constelação estática**, sem ordem temporal. Cada estrela fica numa posição fixa (`project-array.ts`), e as linhas ligam só o que os projetos realmente compartilham (`connections`).
+- **Estrela compacta:** arte, nome, plataforma e prêmio em repouso. A stack aparece num painel abaixo, no hover ou foco (e segue no modal).
+- **Montagem (desktop):** o palco fica fixo por 160% de rolagem. Cada estrela surge na sua posição, uma a uma (escala 0.6 → 1, desfoque → nítido), e cada ligação se desenha quando as duas pontas já apareceram. No fim, o panorama completo fica parado.
+- **Hover/foco:** o halo acende, as ligações da estrela clareiam com o motivo em rótulo ("Desafio UNAERP", "React Native"...) e as estrelas sem ligação esmaecem por filtro.
+- **Teclado:** focar uma estrela ainda não revelada leva ao fim da cena, com todas visíveis. Enquanto uma estrela não surgiu, ela não recebe cliques.
+- **Celular:** trilha vertical, com as estrelas surgindo ao entrar na tela.
+- **Movimento reduzido:** constelação completa e estática.
+- **"Todos no GitHub":** fica na faixa do título, à direita.
 
 ### Background Shape (assinatura)
 Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos, com z-index escalonado. Sólidas na paleta de formas ou contornadas em branco de 4px. Nas cenas, **passam pela câmera** (no hero) ou **chegam orbitando** (em Sobre mim e Contato). Nunca se sobrepõem ao texto.
@@ -325,8 +328,8 @@ Trajetória acadêmica e profissional em ordem cronológica.
 
 ### Faixa de tecnologias (`TechMarquee` + `LogoLink`)
 Marquee minimalista em duas faixas que andam em sentidos opostos.
-- **"Principais":** logos de 40px com o nome em Geist Mono, a 55% de opacidade.
-- **"Outras":** 28px e 35% de opacidade.
+- **"Principais":** logos de 40px com o nome em Geist Mono, a 85% de opacidade.
+- **"Outras":** 28px e 65% de opacidade (contraste AA mesmo em repouso).
 - **Logos:** em **tons de cinza em repouso**, recuperam a cor no hover ou foco. O Next.js fica sempre invertido.
 - **Comportamento:** pausa no hover ou foco, acelera com a velocidade da rolagem e para fora da tela.
 - **Fundo:** atrás delas, a palavra "Tecnologias" gigante (só contorno violeta) atravessa a seção com a rolagem.
@@ -339,14 +342,14 @@ A página funciona como **um filme**: a rolagem é a barra de tempo, e cada seç
 
 | Cena | Desktop | O que acontece |
 |---|---|---|
-| 1. Hero | fixa, 140% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial. |
-| 2. Sobre mim | fixa, 120% | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0); **leitura guiada**: as palavras dos parágrafos acendem em sequência (0.12 → 1); as formas chegam orbitando; os botões entram por último. |
+| 1. Hero | fixa, 140% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial, que se desfaz até o fim da cena. |
+| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem; as formas chegam orbitando. Os parágrafos e botões entram **inteiros, de uma vez** (subida de 24px, 0.6s), sem depender da rolagem, e ficam legíveis imediatamente. |
 | 3. Tecnologias | sem pin | A palavra gigante atravessa o fundo; os títulos chegam desfocados; as faixas entram por lados opostos e continuam deslizando com a rolagem. |
-| 4. Projetos | fixa, rolagem horizontal | Viagem de estrela em estrela (ver acima). |
+| 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando, até o panorama completo (ver acima). |
 | 5. Currículo | fixa, rolagem horizontal | Linha do tempo com o contador de ano (ver acima). |
-| 6. Contato | sem pin | A câmera freia e as estrelas convergem para o centro; "Contato" vem da profundidade (escala 0.55 → 1); o convite e os botões sobem; as formas se encaixam. |
+| 6. Contato | sem pin | As estrelas se aproximam suavemente do centro (`converge` 0.4); "Contato" vem da profundidade (escala 0.55 → 1); o convite e os botões sobem; as formas se encaixam. |
 
-- **Celular:** só o hero fica fixo (a partir da base, com a foto visível). As outras cenas rodam sem pin, e a viagem e a linha do tempo ficam verticais. O céu tem menos estrelas.
+- **Celular:** só o hero fica fixo (a partir da base, com a foto visível). As outras cenas rodam sem pin, e a constelação e a linha do tempo ficam verticais. O céu tem menos estrelas.
 - **Regras:**
   - o conteúdo termina cada cena legível;
   - as transições são **reversíveis**: rolar para cima desfaz a cena;

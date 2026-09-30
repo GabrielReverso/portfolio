@@ -69,9 +69,10 @@ export default function SpaceCanvas() {
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
 			const mobile = width < 1024;
+			// Céu denso no hero; depois dele só uma parte é desenhada (ver draw)
 			const count = Math.min(
-				mobile ? 260 : 620,
-				Math.round((width * height) / (mobile ? 2600 : 2200))
+				mobile ? 400 : 1000,
+				Math.round((width * height) / (mobile ? 1700 : 1300))
 			);
 			stars = Array.from({ length: count }, () => {
 				const s = { x: 0, y: 0, z: 0, hue: "" };
@@ -103,10 +104,18 @@ export default function SpaceCanvas() {
 			ctx.fillStyle = bg;
 			ctx.fillRect(0, 0, width, height);
 
-			const warp = Math.min(space.warp + space.scrollBoost, 1.6);
-			const speed = reduceMotion ? 0 : 0.012 + warp * 0.55;
+			// Depois do hero (céu escuro) o empurrão da rolagem some: a dobra
+			// espacial é exclusiva da abertura e o fundo recua para o conteúdo
+			const warp = Math.min(space.warp + space.scrollBoost * (1 - d), 1.6);
+			// Deriva lenta: as estrelas seguem vindo devagar em direção à tela
+			const speed = reduceMotion ? 0 : 0.012 * (1 - d * 0.3) + warp * 0.55;
+			// Brilho cai para ~65% no espaço profundo
+			const dim = 1 - d * 0.35;
 
-			stars.forEach((s) => {
+			// Depois do hero, só ~55% das estrelas aparecem: o fundo recua
+			const visible = Math.round(stars.length * (1 - d * 0.45));
+			stars.forEach((s, index) => {
+				if (index >= visible) return;
 				const prevZ = s.z;
 				s.z -= speed * dt;
 				if (s.z <= 0.03) {
@@ -119,7 +128,7 @@ export default function SpaceCanvas() {
 					return;
 				}
 				const depth = 1 - s.z;
-				const alpha = gsap.utils.clamp(0.08, 1, depth * 1.2);
+				const alpha = gsap.utils.clamp(0.06, 1, depth * 1.2) * dim;
 				ctx.strokeStyle = ctx.fillStyle = `rgba(${s.hue},${alpha})`;
 
 				if (warp > 0.08) {
