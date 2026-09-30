@@ -8,7 +8,6 @@ export default function Footer() {
 			style={{ boxShadow: "inset 0 10px 10px 0 #00000060" }}
 		>
 			<div
-				data-aos="fade"
 				className="wrapper font-[family-name:var(--font-geist-mono)] pt-20 lg:pt-36 pb-20 flex flex-col lg:flex-row justify-between lg:items-center"
 			>
 				<div className="mb-10 lg:mb-0">

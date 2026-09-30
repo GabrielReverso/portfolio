@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { isMobile } from "react-device-detect";
 import FontelloIcon from "../components/shared/FontelloIcon";
 import useHeaderAnchorStore from "../stores/headerAnchorStore";
+import ScrollProgress from "../components/ScrollProgress";
 
 const NAV_ITEMS = [
 	{ anchor: "home", label: "Home" },
@@ -75,6 +76,7 @@ export default function Header() {
 						<span className="w-1/2 h-1 rounded-full bg-[#f0f0f0]"></span>
 					</button>
 				</div>
+				<ScrollProgress />
 			</header>
 			<div
 				id="menu-wrapper"

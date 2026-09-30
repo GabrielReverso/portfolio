@@ -38,12 +38,13 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 ### Estrutura de pastas (`src/app/`)
 
 - `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Technologies, Projects, Curriculum, Contact, Footer).
-- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `StarField`, `Experience`, `GoToStartShape`, constelação de projetos em `components/constellation/`, carrossel Embla em `components/carousel/`).
+- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `SpaceCanvas`, `SmoothScroll`, `ScrollProgress`, `TechMarquee`, `Timeline`, `GoToStartShape`, viagem pela constelação em `components/constellation/`, carrossel Embla em `components/carousel/`).
 - `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
 - `stores/` — stores Zustand.
 - `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).
 - `utils/functions/` — funções utilitárias puras, sem estado (ver padrão abaixo).
-- `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger` e `Flip` uma vez. Importe `gsap`/plugins sempre daqui.
+- `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger`, `ScrollSmoother`, `Flip` e `SplitText` uma vez. Importe `gsap`/plugins sempre daqui.
+- `utils/space.ts` — estado da "câmera" do céu (`warp`, `darkness`, `converge`, `scrollBoost`), animado pelas cenas e lido pelo `SpaceCanvas` a cada quadro.
 - `assets/` — imagens (`.webp`), SVGs de logos (`assets/logos/`), imagens de projetos (`assets/projects/`), certificados (`assets/certificates/`) e a fonte de ícones Fontello (`assets/fontello/`).
 
 ### Padrão das funções utilitárias (`utils/functions/`)
@@ -60,7 +61,7 @@ Como o build é `output: "export"` com `images.unoptimized: true`, imagens são 
 
 ### Modal de projetos
 
-Os dados factuais de cada projeto (plataforma, stack, equipe, prêmio, links, arte, posição na constelação) ficam em `components/constellation/project-array.ts`, junto com `connections` (ligações da constelação — só o que os projetos realmente compartilham). A seção `Projects` renderiza `ProjectConstellation` (canvas com céu e linhas + um `ProjectStar` acessível por projeto) e abre o `ProjectModal`, um `<dialog>` nativo (Esc, clique fora e retorno de foco nativos) que exibe a faixa de fatos e o texto de `XModal()` selecionado por `switch`. Ao adicionar um novo projeto: nova entrada em `project-array.ts` (e ligações reais em `connections`), nova função `XModal()` + `case` em `ProjectModal.tsx`.
+Os dados factuais de cada projeto (plataforma, stack, equipe, prêmio, links, arte, posição na constelação) ficam em `components/constellation/project-array.ts`, junto com `connections` (ligações da constelação — só o que os projetos realmente compartilham). A seção `Projects` renderiza `ProjectVoyage` (trilho de `ProjectStar` acessíveis, percorrido na horizontal pela rolagem no desktop, com linha de constelação em SVG) e abre o `ProjectModal`, um `<dialog>` nativo (Esc, clique fora e retorno de foco nativos) que exibe a faixa de fatos e o texto de `XModal()` selecionado por `switch`. Ao adicionar um novo projeto: nova entrada em `project-array.ts` (e ligações reais em `connections`), nova função `XModal()` + `case` em `ProjectModal.tsx`.
 
 ## Padrões de código
 
@@ -68,7 +69,7 @@ Os dados factuais de cada projeto (plataforma, stack, equipe, prêmio, links, ar
 - Componentes React: `export default function NomeDoComponente(...)`, sempre com PascalCase, um componente principal por arquivo.
 - Componentes com interatividade no browser (estado, hooks de efeito, listeners) começam com `"use client"`.
 - Estilização é feita quase exclusivamente com **classes utilitárias Tailwind** direto no JSX; CSS customizado (`globals.css`, `embla.css`, `scrollAnimation.css`) é reservado para efeitos que o Tailwind não cobre bem (ex.: `animated-shadow` com gradiente cônico animado via `@property --angle`).
-- Animações de entrada simples de seção usam **AOS** (`data-aos="fade"`), inicializado uma única vez em `page.tsx` com `once: true` e desligado em `prefers-reduced-motion`. Movimento mais rico (hero, constelação, modal) usa **GSAP** via `useGSAP` + `gsap.matchMedia()`. Toda animação precisa respeitar `prefers-reduced-motion` e partir de conteúdo já visível — só elementos decorativos podem começar ocultos.
+- Todo o movimento usa **GSAP** (o AOS foi removido). A página é um "filme" em cenas: cada seção monta a própria coreografia com `useGSAP` + `gsap.matchMedia()` em três perfis (desktop ≥1024px, celular, `prefers-reduced-motion`), com ScrollTrigger em `scrub` e `pin` nas cenas longas. O `SpaceCanvas` (céu fixo, único) fica fora do `SmoothScroll` (ScrollSmoother, só desktop), assim como o header. Regras: conteúdo sempre legível ao fim da cena e visível sem JS; só decoração pode começar oculta; não use `overwrite: true` em tweens do objeto `space` (mata as tweens das cenas — use `"auto"`); a ref de um elemento pai ainda não existe no efeito do filho — use `closest()` (ex.: `data-voyage-stage`, `data-timeline-stage`).
 - Paleta de cores é usada diretamente como valores hex/tailwind (`#0f0c29`, `text-cyan-500`, `text-violet-500`, etc.) — não há um design token/theme centralizado além das variáveis CSS `--background`/`--foreground`/`--gradient-shadow` em `globals.css`.
 - Textos de UI são em **português (pt-BR)**.
 - Componentes de UI reutilizável (botões, ícones, links de logo, formas de fundo) ficam em `components/shared/`, nunca duplicados dentro de uma seção.

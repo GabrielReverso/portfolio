@@ -1,0 +1,17 @@
+/**
+ * Estado da "câmera" do céu do site, compartilhado entre as cenas e o
+ * SpaceCanvas. As timelines das seções animam estes valores com GSAP e o
+ * canvas apenas os lê a cada quadro.
+ */
+export const space = {
+	/** Velocidade extra da câmera (0 = deriva, 1 = dobra espacial) */
+	warp: 0,
+	/** 0 = gradiente índigo do hero, 1 = espaço profundo (#020617) */
+	darkness: 0,
+	/** 0 = céu aberto, 1 = estrelas puxadas ao centro (chegada) */
+	converge: 0,
+	/** Empurrão momentâneo vindo da velocidade de rolagem */
+	scrollBoost: 0,
+};
+
+export type Space = typeof space;

@@ -5,6 +5,7 @@ interface Props {
 	children: ReactNode;
 	className?: string;
 	ariaLabel?: string;
+	tabIndex?: number;
 }
 
 /**
@@ -17,6 +18,7 @@ export default function ExternalLink({
 	children,
 	className,
 	ariaLabel,
+	tabIndex,
 }: Props) {
 	return (
 		<a
@@ -25,6 +27,7 @@ export default function ExternalLink({
 			rel="noopener noreferrer"
 			className={className}
 			aria-label={ariaLabel}
+			tabIndex={tabIndex}
 		>
 			{children}
 		</a>

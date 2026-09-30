@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import MainSection from "./sections/MainSection";
 import Header from "./sections/Header";
 import AboutMe from "./sections/AboutMe";
@@ -11,35 +8,29 @@ import Projects from "./sections/Projects";
 import Curriculum from "./sections/Curriculum";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
+import SpaceCanvas from "./components/SpaceCanvas";
+import SmoothScroll from "./components/SmoothScroll";
 
 export default function Home() {
-	useEffect(() => {
-		AOS.init({
-			duration: 800,
-			once: true,
-			easing: "ease-in-out",
-			disable: () =>
-				window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-		});
-	}, []);
 	return (
-		<div
-			className="flex flex-col w-screen font-[family-name:var(--font-geist-sans)]"
-			style={{ overflowX: "hidden" }}
-		>
+		<div className="w-full font-[family-name:var(--font-geist-sans)]">
 			<a href="#home" className="skip-link">
 				Pular para o conteúdo
 			</a>
+			{/* Elementos fixos ficam fora do conteúdo que o smoother move */}
+			<SpaceCanvas />
 			<Header />
-			<main>
-				<MainSection />
-				<AboutMe />
-				<Technologies />
-				<Projects />
-				<Curriculum />
-				<Contact />
-			</main>
-			<Footer />
+			<SmoothScroll>
+				<main className="relative z-10 overflow-x-clip">
+					<MainSection />
+					<AboutMe />
+					<Technologies />
+					<Projects />
+					<Curriculum />
+					<Contact />
+				</main>
+				<Footer />
+			</SmoothScroll>
 		</div>
 	);
 }

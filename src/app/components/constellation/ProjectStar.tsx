@@ -45,7 +45,7 @@ export default function ProjectStar({
 			onFocus={() => onActivate(project.type)}
 			onBlur={() => onActivate(null)}
 			className={`project-star animated-shadow halo-dormant group relative block w-64 text-left rounded-2xl ${
-				dimmed ? "opacity-50" : "opacity-100"
+				dimmed ? "is-dimmed" : ""
 			}`}
 		>
 			<span className="relative block rounded-2xl bg-[#0f0c29]">

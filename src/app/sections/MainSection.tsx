@@ -5,11 +5,11 @@ import FontelloIcon from "../components/shared/FontelloIcon";
 import ExternalLink from "../components/shared/ExternalLink";
 import ResponsiveIconScroll from "../components/IconScroll/ResponsiveIconScroll";
 import BackgroundShape from "../components/shared/BackgroundShape";
-import StarField from "../components/StarField";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import useReducedMotion from "../utils/hooks/UseReducedMotion";
 import withBasePath from "../utils/functions/WithBasePath";
-import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
+import { gsap, SplitText, useGSAP } from "../utils/gsap";
+import { space } from "../utils/space";
 
 const CV_FILE =
 	"/Gabriel_Reverso_Pereira_-_Desenvolvimento_de_Software_e_Web.pdf";
@@ -21,28 +21,33 @@ export default function MainSection() {
 
 	useGSAP(
 		() => {
+			const section = sectionRef.current;
+			if (!section) return;
 			const mm = gsap.matchMedia();
 
 			mm.add(
 				{
-					motion: "(prefers-reduced-motion: no-preference)",
+					desktop:
+						"(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+					mobile:
+						"(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
 					finePointer: "(pointer: fine)",
 				},
 				(context) => {
-					const { motion, finePointer } = context.conditions as {
-						motion: boolean;
+					const { desktop, mobile, finePointer } = context.conditions as {
+						desktop: boolean;
+						mobile: boolean;
 						finePointer: boolean;
 					};
 
-					if (!motion) {
-						// Sem animação: tudo já aparece no estado final
+					if (!desktop && !mobile) {
+						// Movimento reduzido: tudo no estado final, sem cena
 						gsap.set(".hero-deco", { autoAlpha: 1 });
 						return;
 					}
 
-					// Entrada: só as formas decorativas surgem; conteúdo já visível
-					const intro = gsap.timeline({ delay: 0.3 });
-					intro
+					// Chegada: as formas surgem; texto e foto já estão visíveis
+					gsap.timeline({ delay: 0.3 })
 						.to(".hero-deco", { autoAlpha: 1, duration: 0.01 })
 						.from("[data-depth]", {
 							scale: 0,
@@ -51,26 +56,18 @@ export default function MainSection() {
 							stagger: { each: 0.08, from: "random" },
 						});
 
-					// Formas (data-depth) e foto (data-parallax) se deslocam em camadas
-					const depthEls = gsap.utils.toArray<HTMLElement>(
-						"[data-depth], [data-parallax]"
-					);
-					const depthOf = (el: HTMLElement) =>
-						Number(el.dataset.depth ?? el.dataset.parallax);
-
+					// Parallax pelo cursor nas camadas internas (sem conflito com a
+					// cena, que anima os contêineres externos)
+					let cleanupPointer = () => {};
 					if (finePointer) {
-						// Parallax pelo cursor, suavizado com quickTo (sem re-render)
-						const movers = depthEls.map((el) => {
-							const depth = depthOf(el);
-							return {
-								depth,
+						const movers = gsap.utils
+							.toArray<HTMLElement>("[data-depth], [data-parallax]")
+							.map((el) => ({
+								depth: Number(el.dataset.depth ?? el.dataset.parallax),
 								x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3" }),
 								y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3" }),
-							};
-						});
-						const section = sectionRef.current;
+							}));
 						const onMove = (ev: PointerEvent) => {
-							if (!section) return;
 							const rect = section.getBoundingClientRect();
 							const nx = (ev.clientX - rect.left) / rect.width;
 							const ny = (ev.clientY - rect.top) / rect.height;
@@ -79,25 +76,76 @@ export default function MainSection() {
 								m.y(ny * -m.depth);
 							});
 						};
-						section?.addEventListener("pointermove", onMove);
-						return () =>
-							section?.removeEventListener("pointermove", onMove);
+						section.addEventListener("pointermove", onMove);
+						cleanupPointer = () =>
+							section.removeEventListener("pointermove", onMove);
 					}
 
-					// Toque: parallax guiado pela rolagem
-					depthEls.forEach((el) => {
-						gsap.to(el, {
-							y: () => depthOf(el) * -1.2,
-							ease: "none",
-							scrollTrigger: {
-								trigger: sectionRef.current,
-								start: "top top",
-								end: "bottom top",
-								scrub: true,
-							},
-						});
+					// Cena 1 — saída: a câmera avança, Gabriel sai de cena e o céu
+					// escurece em dobra espacial. Tudo amarrado à rolagem.
+					const name = SplitText.create(".hero-name", { type: "chars" });
+
+					const scene = gsap.timeline({
+						defaults: { ease: "none" },
+						scrollTrigger: {
+							trigger: section,
+							// No celular o hero é mais alto que a tela: fixa quando a base
+							// (com a foto) encosta no fim da tela
+							start: desktop ? "top top" : "bottom bottom",
+							end: desktop ? "+=140%" : "+=90%",
+							pin: true,
+							scrub: 1,
+							anticipatePin: 1,
+						},
 					});
-					ScrollTrigger.refresh();
+
+					scene
+						.to(space, { darkness: 1, duration: 1 }, 0)
+						.to(space, { warp: 1, ease: "power2.in", duration: 0.55 }, 0.1)
+						.to(space, { warp: 0.15, ease: "power2.out", duration: 0.35 }, 0.65)
+						// Zoom no rosto e saída da foto
+						.to(
+							".hero-photo",
+							{ scale: 1.5, yPercent: -6, ease: "power1.in", duration: 0.6 },
+							0
+						)
+						.to(".hero-photo", { autoAlpha: 0, duration: 0.3 }, 0.35)
+						// As formas passam pela câmera
+						.to(
+							".hero-shapes",
+							{ scale: 2.6, autoAlpha: 0, ease: "power2.in", duration: 0.55 },
+							0.05
+						)
+						// O nome vem na direção do espectador e se dissolve
+						.to(
+							name.chars,
+							{
+								scale: 3.4,
+								autoAlpha: 0,
+								filter: "blur(8px)",
+								ease: "power2.in",
+								duration: 0.4,
+								stagger: { each: 0.035, from: "center" },
+							},
+							0.08
+						)
+						.to(
+							".hero-fade",
+							{
+								y: -48,
+								autoAlpha: 0,
+								ease: "power1.in",
+								duration: 0.3,
+								stagger: 0.05,
+							},
+							0
+						);
+
+					return () => {
+						cleanupPointer();
+						space.darkness = 0;
+						space.warp = 0;
+					};
 				}
 			);
 
@@ -106,26 +154,24 @@ export default function MainSection() {
 		{ scope: sectionRef }
 	);
 
-
 	return (
 		<section
 			id="home"
 			ref={sectionRef}
 			aria-label="Apresentação"
-			className="relative w-full min-h-[800px] h-[calc(100vh-5rem)] gradient-background mt-20 overflow-hidden"
+			className="hero relative w-full min-h-[800px] h-screen pt-20 overflow-hidden"
 		>
-			<StarField />
 			<div className="hero-wrapper relative z-10">
-				<div id="main-section" className="pt-10 md:pt-32" ref={homeRef}>
+				<div id="main-section" className="pt-10 md:pt-24" ref={homeRef}>
 					<h1>
-						<span className="block text-2xl md:text-3xl font-normal">
+						<span className="hero-fade block text-2xl md:text-3xl font-normal">
 							Olá, eu sou o
 						</span>
-						<span className="block font-bold text-6xl md:text-7xl mt-4 text-cyan-400">
+						<span className="hero-name block font-bold text-6xl md:text-7xl mt-4 text-cyan-400">
 							Gabriel
 						</span>
 					</h1>
-					<div className="flex flex-row flex-wrap gap-x-3 mt-6 items-center font-[family-name:var(--font-geist-mono)]">
+					<div className="hero-fade flex flex-row flex-wrap gap-x-3 mt-6 items-center font-[family-name:var(--font-geist-mono)]">
 						<p className="text-3xl md:text-5xl">Desenvolvedor</p>
 						{reducedMotion ? (
 							<p className="text-3xl md:text-5xl text-violet-300">
@@ -156,12 +202,12 @@ export default function MainSection() {
 							/>
 						)}
 					</div>
-					<p className="mt-6 text-lg md:text-xl text-slate-300 max-w-xl">
+					<p className="hero-fade mt-6 text-lg md:text-xl text-slate-300 max-w-xl">
 						Apps mobile, desktop e web, com a ponte para o hardware.
 						Estudante de Engenharia da Computação na UNAERP ·
 						Ribeirão Preto, SP.
 					</p>
-					<div className="flex flex-col items-center md:flex-row gap-4 mt-10">
+					<div className="hero-fade flex flex-col items-center md:flex-row gap-4 mt-10">
 						{/* O fundo fica num span interno: o scale do hover cria um
 						    contexto de empilhamento e o halo (z-index -1) passaria
 						    a ser pintado por cima de um fundo no próprio <a> */}
@@ -198,30 +244,34 @@ export default function MainSection() {
 					</div>
 					<a
 						href="#about-me"
-						className="inline-flex flex-row mt-10 items-center gap-4 text-xl hover:text-cyan-400 transition-colors"
+						className="hero-fade inline-flex flex-row mt-10 items-center gap-4 text-xl hover:text-cyan-400 transition-colors"
 					>
 						Veja mais
 						<ResponsiveIconScroll />
 					</a>
 				</div>
 				<div className="hero-picture relative mt-10 text-[0.625rem] md:text-xs lg:text-base">
-					<div className="hero-deco">
+					<div className="hero-shapes absolute inset-0">
+						<div className="hero-deco absolute inset-0">
 						<BackgroundShape height="xl" width="lg" rounded color="#053eb0" left={"65%"} top={"40%"} zIndex={1} depth={50} />
 						<BackgroundShape height="md" width="md" rounded color="#016bd6" left={"10%"} top={"70%"} zIndex={1} depth={30} />
 						<BackgroundShape height="md" width="sm" rounded color="#9a01d6" left={"70%"} top={"10%"} zIndex={1} depth={25} />
 						<BackgroundShape height="sm" width="sm" rounded color="#5f0b81" left={"-10%"} top={"8%"} zIndex={1} depth={40} />
 						<BackgroundShape height="xl" width="xl" rounded color="#6037ad" left={"10%"} top={"2%"} zIndex={1} depth={25} />
 						<BackgroundShape height="xl" width="xl" rounded color="white" left={"18%"} top={"10%"} zIndex={1} solid={false} depth={20} />
+						</div>
 					</div>
-					<div className="relative z-10" data-parallax={10}>
-						<Image
-							className="relative block w-full h-auto"
-							src={require("../assets/gabriel.webp")}
-							alt="Foto de Gabriel Reverso Pereira"
-							unoptimized
-							priority
-						/>
-											</div>
+					<div className="hero-photo relative z-10">
+						<div data-parallax={10}>
+							<Image
+								className="relative block w-full h-auto"
+								src={require("../assets/gabriel.webp")}
+								alt="Foto de Gabriel Reverso Pereira"
+								unoptimized
+								priority
+							/>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>

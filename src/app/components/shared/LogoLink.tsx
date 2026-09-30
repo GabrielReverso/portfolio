@@ -3,6 +3,8 @@ import Image from "next/image";
 
 interface Props {
 	important?: boolean;
+	/** Cópia visual (ex.: segunda volta do marquee): fora da ordem de foco */
+	decorative?: boolean;
 	link: string;
 	logoName:
 		| "c"
@@ -52,6 +54,9 @@ const logoLabels: Record<Props["logoName"], string> = {
 	vue: "Vue.js",
 };
 
+/** Logos escuros sobre transparente: invertidos para aparecer no fundo escuro */
+const INVERTED_LOGOS = new Set<Props["logoName"]>(["next"]);
+
 const logoMap = {
 	c: require("../../assets/logos/c-1.svg"),
 	cpp: require("../../assets/logos/c.svg"),
@@ -61,7 +66,7 @@ const logoMap = {
 	golang: require("../../assets/logos/golang-1.svg"),
 	html: require("../../assets/logos/html-1.svg"),
 	java: require("../../assets/logos/java-4.svg"),
-	javascript: require("../../assets/logos/javascript-1.svg"),
+	javascript: require("../../assets/logos/javascript.svg"),
 	mysql: require("../../assets/logos/mysql-ar21.svg"),
 	php: require("../../assets/logos/new-php-logo.svg"),
 	next: require("../../assets/logos/nextjs.svg"),
@@ -76,20 +81,41 @@ const logoMap = {
 	vue: require("../../assets/logos/vue-9.svg"),
 };
 
-export default function LogoLink({ link, logoName, important = false }: Props) {
+/**
+ * Logo de tecnologia em estilo minimalista: marca em tons de cinza + nome,
+ * com opacidade baixa em repouso; no hover/foco a cor original volta. Abre o site da
+ * tecnologia em nova aba.
+ */
+export default function LogoLink({
+	link,
+	logoName,
+	important = false,
+	decorative = false,
+}: Props) {
 	return (
 		<ExternalLink
 			href={link}
-			ariaLabel={logoLabels[logoName]}
-			className="logo-link block hover:scale-110 transition-transform"
+			tabIndex={decorative ? -1 : undefined}
+			className={`logo-link flex shrink-0 items-center gap-3 ${
+				important ? "logo-link--main" : "logo-link--muted"
+			}`}
 		>
 			<Image
-				className={`w-fit ${important ? "h-16 md:h-24" : "h-12 md:h-16"}`}
+				className={`logo-link__mark w-auto ${
+					INVERTED_LOGOS.has(logoName) ? "logo-link__mark--invert" : ""
+				} ${important ? "h-8 md:h-10" : "h-6 md:h-7"}`}
 				src={logoMap[logoName]}
 				alt=""
 				loading="lazy"
 				unoptimized
 			/>
+			<span
+				className={`whitespace-nowrap font-[family-name:var(--font-geist-mono)] ${
+					important ? "text-lg md:text-xl" : "text-base md:text-lg"
+				}`}
+			>
+				{logoLabels[logoName]}
+			</span>
 		</ExternalLink>
 	);
 }

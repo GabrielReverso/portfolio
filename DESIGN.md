@@ -146,11 +146,6 @@ components:
     rounded: "{rounded.sm}"
   menu-button-hover:
     backgroundColor: "{colors.menu-indigo-deep}"
-  experience-badge:
-    backgroundColor: "{colors.comet-blue}"
-    textColor: "{colors.starlight}"
-    rounded: "{rounded.full}"
-    size: "4rem"
 ---
 
 # Design System: Gabriel Reverso — Portfólio
@@ -175,7 +170,7 @@ A densidade é baixa e generosa. Cada seção ocupa a tela com tipografia grande
 - Formas decorativas flutuantes (8–20em, cantos de 1em, sólidas ou só contorno branco de 4px) em composições assimétricas nas laterais.
 - Borda de gradiente cônico animado ("halo") como assinatura de destaque máximo.
 - Geist para a voz principal e Geist Mono para a camada "código".
-- Movimento constante e suave: AOS fade/fade-up, parallax, typewriter, hover com escala.
+- A página é um filme: um céu único em canvas atrás de tudo e cenas coreografadas com GSAP, amarradas à rolagem (zoom e saída de cena, dobra espacial, leitura guiada, viagem horizontal pelos projetos, linha do tempo com contador de ano, convergência final).
 
 ## Colors
 
@@ -247,9 +242,9 @@ LinkedIn Blue (#0e76a8 → #0f6086 no hover), GitHub Graphite (#24292e → #191d
   - **Texto:** largura natural, com min-width de 620px. **Compartilha o eixo esquerdo do header** (15vw).
   - **Foto:** ocupa o espaço restante, presa à direita e à base do hero, com até 720px (44vw) e as formas atrás. A coluna vai até um respiro de 5vw da viewport, e o conjunto tem no máximo 1480px para texto e foto não se separarem em telas muito largas.
   - **Abaixo de 1430px:** empilha, mantendo o eixo de 15vw (5vw abaixo de 768px, igual ao header).
-- **Seções editoriais (Sobre mim, Contato):** três colunas. As laterais (1/3 cada) guardam as composições de formas, e a coluna central (33%, depois 50% e 85%) guarda o conteúdo. As colunas de formas somem progressivamente: a direita abaixo de 1300px e a esquerda abaixo de 780px.
+- **Seções (todas):** alinhadas ao eixo do header (`.wrapper`, 70% da largura no desktop, 90% abaixo de 768px). Texto sempre à esquerda. Em Sobre mim e Contato, um grid de duas colunas (texto 1fr, composição de formas 0.75fr à direita), que vira uma coluna só abaixo de 1024px. Em Sobre mim, as formas somem no mobile; em Contato, elas ficam abaixo dos botões.
 - **Ritmo vertical:** seções com 5rem de padding vertical (10rem em Sobre mim no desktop). Títulos seguidos de 2.5rem de espaço.
-- **Grades de conteúdo:** flex-wrap centralizado para logos (2.5rem entre itens) e cards de projeto (2.5rem de margem em volta de cada card).
+- **Faixas de tecnologia:** o marquee ocupa a largura total da tela (fora do `.wrapper`), com as bordas esmaecidas por máscara; as legendas continuam no eixo.
 - **Breakpoints:** Tailwind `md` 768px e `lg` 1024px, mais cortes customizados em 1430px (hero empilha), 1300px (navegação vira gaveta, formas saem), 780px (Sobre mim vira coluna) e 350px (tipografia do hero reduz).
 - Botões de ação ficam em linha no desktop (11rem cada, 1rem de gap) e ocupam 100% da largura empilhados no mobile.
 
@@ -297,35 +292,66 @@ Táteis e confiantes: grandes, sólidos, nas cores reais das marcas.
 - **Estados:** o hover aplica scale 1.05. O item ativo (seção visível, via IntersectionObserver) fica em Roxo Órbita com scale 1.05.
 - **Mobile (<1300px):** um botão hambúrguer quadrado (menu-indigo, 60% da altura do header, cantos de 0.5rem, três barras arredondadas) abre uma gaveta lateral de 500px em menu-indigo que desliza da direita. A área escura restante fecha o menu ao toque.
 
-### Céu estrelado (`StarField`, assinatura)
-Canvas atrás do hero com estrelas em camadas de profundidade: as mais próximas são maiores, mais brilhantes e às vezes em Halo Gelo. Elas cintilam, deslocam-se em parallax suave seguindo o cursor e, a cada 6–11s, uma estrela cadente cruza o céu. O desenho pausa fora da tela, e com movimento reduzido é feito uma única vez.
+### Céu do site (`SpaceCanvas`, assinatura)
+Um único canvas fixo atrás de todo o site, com estrelas em 3D projetadas em perspectiva: a "câmera" avança pelo espaço durante toda a navegação. O estado vem de `utils/space.ts` e é animado pelas cenas:
+- `warp`: dobra espacial, em que as estrelas viram riscos;
+- `darkness`: passa do gradiente índigo do hero para o Espaço Profundo;
+- `converge`: puxa as estrelas para o centro;
+- `scrollBoost`: um empurrão vindo da velocidade de rolagem.
 
-### Constelação de projetos (`ProjectConstellation`)
-A seção Projetos é um céu próprio: um canvas com estrelas e linhas ligando projetos que **compartilham algo real** (desafio UNAERP, React Native/Expo, parceria). No hover ou foco de uma estrela, as ligações dela acendem em gelo e mostram o motivo num rótulo em Geist Mono. As demais ligações esmaecem.
-- **Desktop (≥1280px):** constelação livre num palco de 1000px de altura.
-- **Abaixo disso:** trilha vertical em zigue-zague.
+Tem parallax pelo cursor, estrela cadente ocasional, DPR limitado a 1.5 e cerca de 600 estrelas no desktop e 260 no celular. As seções são transparentes, e o céu passa por trás de tudo.
+
+### Viagem pela constelação (`ProjectVoyage` + `ProjectStar`)
+Os projetos ficam num trilho em zigue-zague. No desktop, o palco da seção fica fixo e a rolagem vertical move a câmera **na horizontal**, de estrela em estrela.
+- **Foco:** cada projeto entra em foco ao cruzar o centro: escala 0.78 → 1.06, o halo acende (um por vez, `is-focused`) e o mascote sai da moldura.
+- **Linha de constelação:** em SVG gelo, se desenha entre as estrelas com a rolagem.
+- **Esmaecimento:** o hover ou foco esmaece por filtro as estrelas sem ligação real (`connections`).
+- **Fim do trilho:** "Todos no GitHub".
+- **Teclado:** focar uma estrela fora da tela rola a página até ela.
+- **Celular:** trilha vertical, com zoom de 0.85 → 1 ao cruzar o centro.
 
 ### Background Shape (assinatura)
-Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos nas laterais de cada seção, com z-index escalonado. No hero, cada forma responde ao mouse com um fator de parallax próprio. Sólidas na paleta de formas ou contornadas em branco de 4px. Elas nunca se sobrepõem ao texto: ficam nas colunas laterais, que somem em telas menores.
+Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos, com z-index escalonado. Sólidas na paleta de formas ou contornadas em branco de 4px. Nas cenas, **passam pela câmera** (no hero) ou **chegam orbitando** (em Sobre mim e Contato). Nunca se sobrepõem ao texto.
 
-### Timeline Entry (Experience)
-Disco Azul Cometa de 4rem com ícone (capelo ou maleta), título em Ciano Profundo 1.5rem bold, subtítulo em 1.25rem bold, período em 0.875rem e instituição em 1.125rem, alinhada sob o texto.
+### Linha do tempo (`Timeline`, momento focal)
+Trajetória acadêmica e profissional em ordem cronológica.
+- **Desktop (cena fixa, horizontal):**
+  - um trilho de 150vw vai de 2018 a 2025 e é percorrido pela rolagem;
+  - um **contador de ano gigante** (Geist Mono em contorno gelo, canto superior direito) avança junto;
+  - a linha de progresso em gradiente gelo → violeta cresce;
+  - cada marco acende como estrela e o card dele sobe, alternando acima e abaixo do trilho.
+- **Celular:** trilho vertical que acompanha o centro da tela, com um marcador de ano na ponta.
+- **Cards:** Noite de Constelação com borda índigo (que clareia quando o marco está ativo), período em Geist Mono violeta, título em Ciano Profundo e chip de tipo.
 
-### Tech Logo
-Logos SVG oficiais com um leve brilho branco. Os principais têm 6rem (4rem no mobile) e os secundários 4rem (3rem). O hover aplica scale 1.1, e o clique abre o site da tecnologia.
+### Faixa de tecnologias (`TechMarquee` + `LogoLink`)
+Marquee minimalista em duas faixas que andam em sentidos opostos.
+- **"Principais":** logos de 40px com o nome em Geist Mono, a 55% de opacidade.
+- **"Outras":** 28px e 35% de opacidade.
+- **Logos:** em **tons de cinza em repouso**, recuperam a cor no hover ou foco. O Next.js fica sempre invertido.
+- **Comportamento:** pausa no hover ou foco, acelera com a velocidade da rolagem e para fora da tela.
+- **Fundo:** atrás delas, a palavra "Tecnologias" gigante (só contorno violeta) atravessa a seção com a rolagem.
 
 ### Go-to-Start Shape
-Uma forma decorativa em Roxo Real que também é botão: seta para cima + "Home", sombra `#0004` e scale 1.1 no hover. Fica ancorada no canto inferior direito da seção Contato.
+Uma forma decorativa em Roxo Real que também é link: seta para cima + "Home", sombra `#0004` e scale 1.1 no hover. Fica na composição de formas da seção Contato.
 
 ### Motion
-- **Entrada de seção:** AOS `fade` / `fade-up`, 800ms, ease-in-out, **uma vez só** (`once: true`). É desligado com `prefers-reduced-motion`.
-- **Hero (GSAP):**
-  - **Conteúdo:** texto, foto e botões aparecem visíveis desde o primeiro quadro. A entrada acontece só no céu: o canvas acende em 1.8s e as formas crescem em ordem aleatória (1.1s, expo.out).
-  - **Parallax:** com mouse, via `gsap.quickTo`; no toque, guiado pela rolagem (ScrollTrigger com scrub).
-  - **Typewriter:** loop Mobile → Desktop → Web, pausa de 2.5s.
-  - **Foto:** ancorada na base do hero (o corte na cintura encosta na borda inferior), nunca flutuando no meio do céu.
-- **Constelação de projetos (GSAP):** cada estrela aparece quando o próprio topo chega a 85% da tela (0.8s, expo.out), com um ponto de revelação previsível em qualquer largura. Uma linha se desenha (0.7s) quando as duas pontas já estão visíveis. O céu da seção é estático e redesenhado só quando algo muda (revelação, hover, resize), sem loop por quadro.
-- **Movimento reduzido:** tudo aparece no estado final, o céu fica parado e o typewriter vira o texto fixo "Mobile, Desktop e Web".
+A página funciona como **um filme**: a rolagem é a barra de tempo, e cada seção é uma cena coreografada com GSAP (ScrollTrigger com scrub; pin nas cenas longas). No desktop, o ScrollSmoother suaviza a rolagem, e uma barra de progresso em gradiente gelo → violeta, sob o header, mostra o avanço.
+
+| Cena | Desktop | O que acontece |
+|---|---|---|
+| 1. Hero | fixa, 140% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial. |
+| 2. Sobre mim | fixa, 120% | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0); **leitura guiada**: as palavras dos parágrafos acendem em sequência (0.12 → 1); as formas chegam orbitando; os botões entram por último. |
+| 3. Tecnologias | sem pin | A palavra gigante atravessa o fundo; os títulos chegam desfocados; as faixas entram por lados opostos e continuam deslizando com a rolagem. |
+| 4. Projetos | fixa, rolagem horizontal | Viagem de estrela em estrela (ver acima). |
+| 5. Currículo | fixa, rolagem horizontal | Linha do tempo com o contador de ano (ver acima). |
+| 6. Contato | sem pin | A câmera freia e as estrelas convergem para o centro; "Contato" vem da profundidade (escala 0.55 → 1); o convite e os botões sobem; as formas se encaixam. |
+
+- **Celular:** só o hero fica fixo (a partir da base, com a foto visível). As outras cenas rodam sem pin, e a viagem e a linha do tempo ficam verticais. O céu tem menos estrelas.
+- **Regras:**
+  - o conteúdo termina cada cena legível;
+  - as transições são **reversíveis**: rolar para cima desfaz a cena;
+  - toda cena usa `gsap.matchMedia()` com três perfis: desktop, celular e movimento reduzido.
+- **Movimento reduzido:** nenhuma cena, pin ou smoother. O céu fica parado e escuro, o hero mantém o gradiente por CSS, o typewriter vira o texto fixo "Mobile, Desktop e Web", o marquee vira uma lista e a linha do tempo fica vertical e completa.
 - **Indicador de scroll:** um mouse (desktop) ou um dedo (touch) animados em loop de 1.5–2s.
 
 ## Do's and Don'ts
