@@ -14,8 +14,8 @@ export default function AboutMe() {
 
 	/**
 	 * Cena 2 — a chegada, sem fixar a seção: o nome vem de longe amarrado à
-	 * rolagem e as formas chegam orbitando; depois, os parágrafos e botões
-	 * entram de forma sutil, um bloco por vez.
+	 * rolagem e as formas chegam orbitando; com o título quase chegado, os
+	 * parágrafos e botões entram de forma sutil, um bloco por vez.
 	 */
 	useGSAP(
 		() => {
@@ -24,8 +24,27 @@ export default function AboutMe() {
 			const mm = gsap.matchMedia();
 
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
-				gsap.timeline({
+				// Parágrafos e botões: entrada sutil, um bloco por vez (subida curta +
+				// opacidade). Ficam ocultos até o título estar quase chegado e então
+				// entram com tempo próprio (não ficam presos à rolagem)
+				const textIn = gsap.from([".about-text", ".about-actions"], {
+					y: 16,
+					autoAlpha: 0,
+					duration: 1.2,
+					ease: "power2.out",
+					stagger: 0.25,
+					paused: true,
+				});
+
+				const arrival = gsap.timeline({
 					defaults: { ease: "none" },
+					// O progresso da timeline já inclui a suavização do scrub, então
+					// acompanha o que está na tela: aos ~60% do título, o texto entra
+					onUpdate: () => {
+						if (arrival.progress() >= 0.6 && !textIn.isActive() && textIn.progress() === 0) {
+							textIn.play();
+						}
+					},
 					scrollTrigger: {
 						trigger: stage,
 						// A chegada começa com a seção a 55% da tela e se estende por um
@@ -58,17 +77,6 @@ export default function AboutMe() {
 						},
 						0
 					);
-
-				// Parágrafos e botões: entrada sutil depois do título, um bloco por
-				// vez (subida curta + opacidade); não dependem da rolagem
-				gsap.from([".about-text", ".about-actions"], {
-					y: 16,
-					autoAlpha: 0,
-					duration: 1.2,
-					ease: "power2.out",
-					stagger: 0.25,
-					scrollTrigger: { trigger: ".about-text", start: "top 70%", once: true },
-				});
 			});
 
 			return () => mm.revert();

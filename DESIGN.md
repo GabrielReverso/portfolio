@@ -342,8 +342,8 @@ A página funciona como **um filme**: a rolagem é a barra de tempo, e cada seç
 
 | Cena | Desktop | O que acontece |
 |---|---|---|
-| 1. Hero | fixa, 140% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial, que se desfaz até o fim da cena. |
-| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem entre 55% e o topo da tela, com scrub suave (2s); as formas chegam orbitando. **Depois do título**, os parágrafos e botões entram de forma sutil, um bloco por vez (subida de 16px, 1.2s, sem desfoque), sem depender da rolagem. |
+| 1. Hero | fixa, 200% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial, que sobe, **sustenta um patamar no máximo** (com densidade e brilho cheios) e desacelera devagar até o fim da cena. |
+| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem entre 55% e o topo da tela, com scrub suave (2s); as formas chegam orbitando. Os parágrafos e botões ficam ocultos até o título estar ~60% chegado (progresso já suavizado pelo scrub) e então entram de forma sutil, um bloco por vez (subida de 16px, 1.2s, sem desfoque), com tempo próprio. |
 | 3. Tecnologias | sem pin | A palavra gigante atravessa o fundo; os títulos chegam desfocados; as faixas entram por lados opostos e continuam deslizando com a rolagem. |
 | 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando, até o panorama completo (ver acima). |
 | 5. Currículo | fixa, rolagem horizontal | Linha do tempo com o contador de ano (ver acima). |

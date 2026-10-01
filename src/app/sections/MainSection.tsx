@@ -92,7 +92,8 @@ export default function MainSection() {
 							// No celular o hero é mais alto que a tela: fixa quando a base
 							// (com a foto) encosta no fim da tela
 							start: desktop ? "top top" : "bottom bottom",
-							end: desktop ? "+=140%" : "+=90%",
+							// Cena mais longa: a dobra espacial ganha um patamar sustentado
+							end: desktop ? "+=200%" : "+=130%",
 							pin: true,
 							// Mais inércia: a câmera segue a rolagem sem trancos
 							scrub: 1.5,
@@ -101,9 +102,12 @@ export default function MainSection() {
 					});
 
 					scene
-						.to(space, { darkness: 1, duration: 1 }, 0)
-						.to(space, { warp: 1, ease: "power2.in", duration: 0.55 }, 0.1)
-						.to(space, { warp: 0, ease: "power2.out", duration: 0.35 }, 0.65)
+						// Linha do tempo de 1.6: o conteúdo sai até ~0.65; a dobra espacial
+						// sobe, fica no máximo (patamar) e só então desacelera devagar
+						.to(space, { darkness: 1, duration: 0.9 }, 0)
+						.to(space, { warp: 1, ease: "power2.in", duration: 0.45 }, 0.15)
+						.to(space, { warp: 1, duration: 0.5 }, 0.6)
+						.to(space, { warp: 0, ease: "power2.inOut", duration: 0.5 }, 1.1)
 						// Zoom no rosto e saída da foto
 						.to(
 							".hero-photo",

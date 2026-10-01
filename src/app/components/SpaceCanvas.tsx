@@ -109,11 +109,14 @@ export default function SpaceCanvas() {
 			const warp = Math.min(space.warp + space.scrollBoost * (1 - d), 1.6);
 			// Deriva lenta: as estrelas seguem vindo devagar em direção à tela
 			const speed = reduceMotion ? 0 : 0.012 * (1 - d * 0.3) + warp * 0.55;
+			// Calmaria pós-hero: só quando a dobra para (durante o hiperespaço o
+			// céu fica com densidade e brilho cheios)
+			const calmness = d * (1 - Math.min(space.warp, 1));
 			// Brilho cai para ~65% no espaço profundo
-			const dim = 1 - d * 0.35;
+			const dim = 1 - calmness * 0.35;
 
 			// Depois do hero, só ~55% das estrelas aparecem: o fundo recua
-			const visible = Math.round(stars.length * (1 - d * 0.45));
+			const visible = Math.round(stars.length * (1 - calmness * 0.45));
 			stars.forEach((s, index) => {
 				if (index >= visible) return;
 				const prevZ = s.z;
