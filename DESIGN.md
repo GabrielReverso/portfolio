@@ -297,7 +297,7 @@ Um único canvas fixo atrás de todo o site, com estrelas em 3D projetadas em pe
 - `warp`: dobra espacial, em que as estrelas viram riscos;
 - `darkness`: passa do gradiente índigo do hero para o Espaço Profundo;
 - `converge`: puxa as estrelas para o centro;
-- `scrollBoost`: um empurrão vindo da velocidade de rolagem, **só no hero**.
+- `scrollBoost`: um empurrão vindo da velocidade de rolagem, **só no hero**. É suavizado: o céu persegue a velocidade (`quickTo` em 0.9s) com teto de 0.4, e só volta à calma depois de 0.18s sem rolagem, para que um toque rápido e curto na roda não gere um tranco de riscos.
 
 **A dobra espacial é exclusiva da abertura.** Depois do hero, a cena termina com `warp` em 0, o empurrão da rolagem some e o brilho das estrelas cai para cerca de 65%. As estrelas seguem vindo devagar em direção à tela, sempre como pontos, sem riscos: o fundo continua vivo, mas recua para o conteúdo ter o foco.
 
@@ -343,7 +343,7 @@ A página funciona como **um filme**: a rolagem é a barra de tempo, e cada seç
 | Cena | Desktop | O que acontece |
 |---|---|---|
 | 1. Hero | fixa, 140% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial, que se desfaz até o fim da cena. |
-| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem; as formas chegam orbitando. Os parágrafos e botões entram **inteiros, de uma vez** (subida de 24px, 0.6s), sem depender da rolagem, e ficam legíveis imediatamente. |
+| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem entre 55% e o topo da tela, com scrub suave (2s); as formas chegam orbitando. **Depois do título**, os parágrafos e botões entram de forma sutil, um bloco por vez (subida de 16px, 1.2s, sem desfoque), sem depender da rolagem. |
 | 3. Tecnologias | sem pin | A palavra gigante atravessa o fundo; os títulos chegam desfocados; as faixas entram por lados opostos e continuam deslizando com a rolagem. |
 | 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando, até o panorama completo (ver acima). |
 | 5. Currículo | fixa, rolagem horizontal | Linha do tempo com o contador de ano (ver acima). |

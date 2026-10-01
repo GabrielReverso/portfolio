@@ -187,21 +187,23 @@ export default function SpaceCanvas() {
 
 		gsap.ticker.add(draw);
 
-		// A velocidade da rolagem empurra a câmera, em qualquer ponto da página
+		// A velocidade da rolagem empurra a câmera (só no hero, ver draw).
+		// Suavizado: o céu persegue a velocidade em vez de saltar para ela, com
+		// teto baixo; um toque rápido e curto na roda gera só um empurrão leve.
+		// Debounce: a volta à calma começa quando a rolagem para.
+		const toBoost = gsap.quickTo(space, "scrollBoost", {
+			duration: 0.9,
+			ease: "power2.out",
+		});
+		let calm: gsap.core.Tween | null = null;
 		const velocity = ScrollTrigger.create({
 			start: 0,
 			end: "max",
 			onUpdate: (self) => {
-				const boost = gsap.utils.clamp(0, 0.9, Math.abs(self.getVelocity()) / 5000);
-				gsap.to(space, {
-					scrollBoost: boost,
-					duration: 0.3,
-					// "auto": só interrompe o scrollBoost; as cenas animam outras chaves de space
-					overwrite: "auto",
-					onComplete: () => {
-						gsap.to(space, { scrollBoost: 0, duration: 1.4, ease: "power2.out" });
-					},
-				});
+				const target = gsap.utils.clamp(0, 0.4, Math.abs(self.getVelocity()) / 9000);
+				if (target > space.scrollBoost) toBoost(target);
+				calm?.kill();
+				calm = gsap.delayedCall(0.18, () => toBoost(0));
 			},
 		});
 
@@ -243,6 +245,7 @@ export default function SpaceCanvas() {
 
 		return () => {
 			alive = false;
+			calm?.kill();
 			gsap.ticker.remove(draw);
 			velocity.kill();
 			window.removeEventListener("resize", onResize);

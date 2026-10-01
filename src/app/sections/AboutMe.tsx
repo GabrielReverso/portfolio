@@ -14,8 +14,8 @@ export default function AboutMe() {
 
 	/**
 	 * Cena 2 — a chegada, sem fixar a seção: o nome vem de longe amarrado à
-	 * rolagem e as formas chegam orbitando; os parágrafos e botões entram
-	 * animados, um bloco por vez, e ficam legíveis ao fim da entrada.
+	 * rolagem e as formas chegam orbitando; depois, os parágrafos e botões
+	 * entram de forma sutil, um bloco por vez.
 	 */
 	useGSAP(
 		() => {
@@ -28,16 +28,17 @@ export default function AboutMe() {
 					defaults: { ease: "none" },
 					scrollTrigger: {
 						trigger: stage,
-						// A chegada acontece com a seção já perto do centro da tela
-						start: "top 65%",
-						end: "top 15%",
-						scrub: 1,
+						// A chegada começa com a seção a 55% da tela e se estende por um
+						// trecho maior de rolagem, com mais inércia: entrada suave
+						start: "top 55%",
+						end: "top 0%",
+						scrub: 2,
 					},
 				})
 					.fromTo(
 						".about-name",
 						{ scale: 2.4, autoAlpha: 0, filter: "blur(14px)" },
-						{ scale: 1, autoAlpha: 1, filter: "blur(0px)", ease: "power2.out", duration: 0.6 },
+						{ scale: 1, autoAlpha: 1, filter: "blur(0px)", ease: "power3.out", duration: 0.7 },
 						0
 					)
 					.from(".about-eyebrow", { y: 30, autoAlpha: 0, duration: 0.3 }, 0.1)
@@ -58,17 +59,15 @@ export default function AboutMe() {
 						0
 					);
 
-				// Parágrafos e botões: cada bloco sobe e sai do desfoque, um por
-				// vez; entram inteiros (legíveis) e não dependem da rolagem
+				// Parágrafos e botões: entrada sutil depois do título, um bloco por
+				// vez (subida curta + opacidade); não dependem da rolagem
 				gsap.from([".about-text", ".about-actions"], {
-					y: 40,
+					y: 16,
 					autoAlpha: 0,
-					filter: "blur(8px)",
-					duration: 0.9,
-					ease: "expo.out",
-					stagger: 0.18,
-					clearProps: "filter",
-					scrollTrigger: { trigger: ".about-text", start: "top 75%", once: true },
+					duration: 1.2,
+					ease: "power2.out",
+					stagger: 0.25,
+					scrollTrigger: { trigger: ".about-text", start: "top 70%", once: true },
 				});
 			});
 

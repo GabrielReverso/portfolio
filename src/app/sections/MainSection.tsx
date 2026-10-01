@@ -94,7 +94,8 @@ export default function MainSection() {
 							start: desktop ? "top top" : "bottom bottom",
 							end: desktop ? "+=140%" : "+=90%",
 							pin: true,
-							scrub: 1,
+							// Mais inércia: a câmera segue a rolagem sem trancos
+							scrub: 1.5,
 							anticipatePin: 1,
 						},
 					});

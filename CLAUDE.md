@@ -82,3 +82,6 @@ Os dados factuais de cada projeto (plataforma, stack, equipe, prêmio, links, ar
 4. **Não edite, remova ou modifique código sem eu pedir explicitamente.** Se eu pedir para analisar, planejar ou avaliar, isso é literal — apenas leitura/diagnóstico, sem alterar nada.
 5. **Nunca faça commit automático.** Só commitar quando eu pedir explicitamente. Antes de enviar (`git push`), sempre confirme comigo se o título e a descrição do commit/PR estão bons. Títulos de commit devem ser claros, resumidos e diretos ao ponto; a descrição deve ser mais detalhada.
 6. **Sempre limpe artefatos temporários que não serão mais usados** ao terminar uma tarefa (ex.: `.playwright-mcp/`, capturas de tela, logs, arquivos de rascunho, servidores de dev iniciados só para validação). Código que ficar sem uso após uma mudança (componentes, hooks, classes CSS) também deve ser removido.
+7. **Servidores e navegador: só derrube o que você mesmo abriu.**
+   - **Servidor de dev:** antes de subir um, verifique se a porta já está em uso. Se estiver (servidor meu), **reutilize-o e nunca o derrube**. Ao encerrar, pare apenas o processo que você iniciou naquela sessão, identificado pelo PID ou pela tarefa em segundo plano, nunca "qualquer processo na porta 3000".
+   - **Playwright:** ao terminar uma validação, feche as abas **e o navegador do Playwright** (`browser_close`), não só as abas.
