@@ -314,7 +314,7 @@ Os 5 projetos formam **uma constelação estática**, sem ordem temporal. Cada e
 - **"Todos no GitHub":** fica na faixa do título, à direita.
 
 ### Background Shape (assinatura)
-Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos, com z-index escalonado. Sólidas na paleta de formas ou contornadas em branco de 4px. Nas cenas, **passam pela câmera** (no hero) ou **chegam orbitando** (em Sobre mim e Contato). Nunca se sobrepõem ao texto.
+Quadrados de cantos suaves posicionados em absoluto e compostos em aglomerados assimétricos, com z-index escalonado. Sólidas na paleta de formas ou contornadas em branco de 4px. Nas cenas, **passam pela câmera** (no hero) ou **surgem do fundo** (em Sobre mim) e **chegam orbitando** (em Contato). Nunca se sobrepõem ao texto.
 
 ### Linha do tempo (`Timeline`, momento focal)
 Trajetória acadêmica e profissional em ordem cronológica.
@@ -343,18 +343,20 @@ A página funciona como **um filme**: a rolagem é a barra de tempo, e cada seç
 | Cena | Desktop | O que acontece |
 |---|---|---|
 | 1. Hero | fixa, 200% | Zoom no rosto e a foto esmaece; as formas passam pela câmera; as letras de "Gabriel" vêm na direção do espectador e se dissolvem; o texto sai em cascata; o céu escurece e entra em dobra espacial, que sobe, **sustenta um patamar no máximo** (com densidade e brilho cheios) e desacelera devagar até o fim da cena. |
-| 2. Sobre mim | sem pin | O nome chega de longe (escala 2.4 → 1, desfoque 14px → 0), ligado à rolagem entre 55% e o topo da tela, com scrub suave (2s); as formas chegam orbitando. Os parágrafos e botões ficam ocultos até o título estar ~60% chegado (progresso já suavizado pelo scrub) e então entram de forma sutil, um bloco por vez (subida de 16px, 1.2s, sem desfoque), com tempo próprio. |
+| 2. Sobre mim | fixa por 110% (desktop) | Começa sobreposta ao fim do hero (`margin-top: -100vh`), então o pin do Sobre mim começa exatamente onde o do hero termina. Tudo surge **do fundo para a tela**, o oposto do hero (onde os elementos vêm na direção de quem vê e somem): escala pequena → 1, desfoque → nítido, opacidade 0 → 1, com scrub suave (1.5s). A ordem é formas (girando até a composição) → sobretítulo → nome → local, e só então parágrafos e botões, na mesma timeline, depois que o título já está nítido. No celular, a mesma chegada vem sem pin. |
 | 3. Tecnologias | sem pin | A palavra gigante atravessa o fundo; os títulos chegam desfocados; as faixas entram por lados opostos e continuam deslizando com a rolagem. |
 | 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando, até o panorama completo (ver acima). |
 | 5. Currículo | fixa, rolagem horizontal | Linha do tempo com o contador de ano (ver acima). |
 | 6. Contato | sem pin | As estrelas se aproximam suavemente do centro (`converge` 0.4); "Contato" vem da profundidade (escala 0.55 → 1); o convite e os botões sobem; as formas se encaixam. |
 
+- **Abertura (carregamento):** a página começa com opacidade 0 e aparece com um fade de 0.5s assim que as cenas montam e o céu desenha o primeiro quadro (classe `scenes-ready` no `<html>`). Isso esconde o HTML cru, em que o Sobre mim fica sobreposto ao hero. Sem JS, um `<noscript>` mostra a página na hora; se o JS falhar, uma animação de segurança a revela após 3s.
 - **Celular:** só o hero fica fixo (a partir da base, com a foto visível). As outras cenas rodam sem pin, e a constelação e a linha do tempo ficam verticais. O céu tem menos estrelas.
 - **Regras:**
   - o conteúdo termina cada cena legível;
   - as transições são **reversíveis**: rolar para cima desfaz a cena;
   - toda cena usa `gsap.matchMedia()` com três perfis: desktop, celular e movimento reduzido.
 - **Movimento reduzido:** nenhuma cena, pin ou smoother. O céu fica parado e escuro, o hero mantém o gradiente por CSS, o typewriter vira o texto fixo "Mobile, Desktop e Web", o marquee vira uma lista e a linha do tempo fica vertical e completa.
+- **Barra de rolagem:** a mesma em toda a página e no modal. Trilho invisível e polegar lavanda (`#c4b5fd`) em pílula, a 35% de opacidade, que vai a 70% no hover. A da página é nativa (pseudo-elementos `::-webkit-scrollbar`; no Firefox, `scrollbar-color` fino); a do modal usa o SimpleBar.
 - **Indicador de scroll:** um mouse (desktop) ou um dedo (touch) animados em loop de 1.5–2s.
 
 ## Do's and Don'ts

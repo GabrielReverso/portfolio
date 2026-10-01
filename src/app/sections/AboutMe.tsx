@@ -13,9 +13,11 @@ export default function AboutMe() {
 	const stageRef = useRef<HTMLDivElement>(null);
 
 	/**
-	 * Cena 2 — a chegada, sem fixar a seção: o nome vem de longe amarrado à
-	 * rolagem e as formas chegam orbitando; com o título quase chegado, os
-	 * parágrafos e botões entram de forma sutil, um bloco por vez.
+	 * Cena 2 — a chegada, o inverso do hero: lá os elementos vêm na direção do
+	 * espectador e somem; aqui eles emergem do fundo da tela (pequenos,
+	 * desfocados) até o lugar. Ordem: formas e título, depois localização e,
+	 * só então, os parágrafos e botões. No desktop a seção encosta no fim da
+	 * cena do hero e fica fixa durante a chegada; no celular, sem fixar.
 	 */
 	useGSAP(
 		() => {
@@ -23,61 +25,59 @@ export default function AboutMe() {
 			if (!stage) return;
 			const mm = gsap.matchMedia();
 
-			mm.add("(prefers-reduced-motion: no-preference)", () => {
-				// Parágrafos e botões: entrada sutil, um bloco por vez (subida curta +
-				// opacidade). Ficam ocultos até o título estar quase chegado e então
-				// entram com tempo próprio (não ficam presos à rolagem)
-				const textIn = gsap.from([".about-text", ".about-actions"], {
-					y: 16,
-					autoAlpha: 0,
-					duration: 1.2,
-					ease: "power2.out",
-					stagger: 0.25,
-					paused: true,
-				});
+			mm.add(
+				{
+					desktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+					mobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+				},
+				(context) => {
+					const { desktop } = context.conditions as { desktop: boolean };
+					const fromDepth = (scale: number, blur: number) => ({
+						scale,
+						autoAlpha: 0,
+						filter: `blur(${blur}px)`,
+					});
+					const settled = { scale: 1, autoAlpha: 1, filter: "blur(0px)" };
 
-				const arrival = gsap.timeline({
-					defaults: { ease: "none" },
-					// O progresso da timeline já inclui a suavização do scrub, então
-					// acompanha o que está na tela: aos ~60% do título, o texto entra
-					onUpdate: () => {
-						if (arrival.progress() >= 0.6 && !textIn.isActive() && textIn.progress() === 0) {
-							textIn.play();
-						}
-					},
-					scrollTrigger: {
-						trigger: stage,
-						// A chegada começa com a seção a 55% da tela e se estende por um
-						// trecho maior de rolagem, com mais inércia: entrada suave
-						start: "top 55%",
-						end: "top 0%",
-						scrub: 2,
-					},
-				})
-					.fromTo(
-						".about-name",
-						{ scale: 2.4, autoAlpha: 0, filter: "blur(14px)" },
-						{ scale: 1, autoAlpha: 1, filter: "blur(0px)", ease: "power3.out", duration: 0.7 },
-						0
-					)
-					.from(".about-eyebrow", { y: 30, autoAlpha: 0, duration: 0.3 }, 0.1)
-					.from(".about-location", { y: 30, autoAlpha: 0, duration: 0.3 }, 0.3)
-					// As formas chegam orbitando até a composição
-					.from(
-						".about-shapes > *",
-						{
-							x: () => gsap.utils.random(-420, 420),
-							y: () => gsap.utils.random(-320, 320),
-							rotation: () => gsap.utils.random(-120, 120),
-							scale: 0.3,
-							autoAlpha: 0,
-							ease: "power2.out",
-							duration: 0.9,
-							stagger: 0.05,
-						},
-						0
-					);
-			});
+					gsap.timeline({
+						defaults: { ease: "power2.out" },
+						scrollTrigger: desktop
+							? {
+									trigger: stage,
+									start: "top top",
+									end: "+=110%",
+									pin: true,
+									scrub: 1.5,
+									anticipatePin: 1,
+							  }
+							: {
+									trigger: stage,
+									start: "top 75%",
+									end: "top 10%",
+									scrub: 1.5,
+							  },
+					})
+						// As formas emergem do fundo, de perto do centro da composição
+						.fromTo(
+							".about-shapes > *",
+							{ ...fromDepth(0.15, 6), rotation: () => gsap.utils.random(-45, 45) },
+							{ ...settled, rotation: 0, duration: 0.6, stagger: 0.05 },
+							0
+						)
+						.fromTo(".about-eyebrow", fromDepth(0.5, 8), { ...settled, duration: 0.3 }, 0.05)
+						.fromTo(".about-name", fromDepth(0.25, 14), { ...settled, duration: 0.45 }, 0.1)
+						.fromTo(".about-location", fromDepth(0.5, 8), { ...settled, duration: 0.3 }, 0.35)
+						// Só depois do título: parágrafos e botões, mais sutis
+						.fromTo(
+							[".about-text", ".about-actions"],
+							{ ...fromDepth(0.9, 4), y: 12 },
+							{ ...settled, y: 0, duration: 0.3, stagger: 0.1 },
+							0.55
+						)
+						// Respiro no fim da cena: tudo legível e parado
+						.to({}, { duration: 0.25 });
+				}
+			);
 
 			return () => mm.revert();
 		},
@@ -85,7 +85,7 @@ export default function AboutMe() {
 	);
 
 	return (
-		<div className="relative overflow-hidden" ref={aboutRef}>
+		<div className="about-root relative" ref={aboutRef}>
 			<section id="about-me" aria-labelledby="about-me-title">
 				<div
 					ref={stageRef}

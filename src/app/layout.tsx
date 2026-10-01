@@ -71,6 +71,10 @@ export default function RootLayout({
 		<html lang="pt-BR">
 			<head>
 				<link rel="icon" href="/portfolio/favicon.ico" sizes="any" />
+				{/* Sem JS, as cenas não montam: mostra a página de imediato */}
+				<noscript>
+					<style>{`.page-root { opacity: 1 !important; animation: none !important; }`}</style>
+				</noscript>
 			</head>
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}

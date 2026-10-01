@@ -41,6 +41,65 @@ body {
 	overflow-x: hidden;
 }
 
+/*
+ * A página só aparece depois que as cenas montaram (page.tsx adiciona
+ * .scenes-ready). Sem JS, o <noscript> do layout a mostra; se o JS falhar,
+ * a animação de segurança a revela sozinha.
+ */
+html:not(.scenes-ready) .page-root {
+	opacity: 0;
+	animation: page-fallback-reveal 0.4s 3s forwards;
+}
+
+@keyframes page-fallback-reveal {
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.page-root {
+		transition: opacity 0.5s ease-out;
+	}
+}
+
+/*
+ * Barra de rolagem nativa no mesmo tom da do modal (SimpleBar): trilho
+ * invisível e um polegar lavanda fino, em pílula, que acende no hover.
+ * Chromium/Safari usam os pseudo-elementos; o Firefox, o padrão abaixo.
+ */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(196, 181, 253, 0.35);
+	background-clip: padding-box;
+	border: 3px solid transparent;
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(196, 181, 253, 0.7);
+}
+
+::-webkit-scrollbar-thumb:active {
+	background-color: rgba(196, 181, 253, 0.85);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: rgba(196, 181, 253, 0.45) transparent;
+	}
+}
+
 @property --angle {
 	syntax: "<angle>";
 	initial-value: 0deg;
@@ -813,6 +872,16 @@ body {
 	.timeline-root {
 		flex: 1;
 		display: flex;
+	}
+
+	/* Sobre mim encosta no fim da cena do hero: sem tela vazia entre elas */
+	.about-root {
+		margin-top: -100vh;
+	}
+
+	/* Durante a chegada fixa, o conteúdo fica na altura da tela */
+	.about-root .wrapper {
+		min-height: 100vh;
 	}
 
 	.constellation-area {
