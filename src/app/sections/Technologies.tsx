@@ -38,8 +38,9 @@ export default function Technologies() {
 	const revealRef = useRef<HTMLElement>(null);
 
 	/**
-	 * Cena da faixa: o título chega desfocado e a esteira de blocos entra uma
-	 * única vez (faixas deslizando de lados opostos até o lugar). Depois disso
+	 * Cena da faixa: o título chega desfocado (amarrado à rolagem) e a esteira
+	 * de blocos entra uma única vez, em tempo fixo (faixas deslizando de lados
+	 * opostos até o lugar), não importa a velocidade da rolagem. Depois disso
 	 * a rolagem não mexe mais nas faixas: só o loop constante do marquee.
 	 */
 	useGSAP(
@@ -56,12 +57,15 @@ export default function Technologies() {
 					ease: "none",
 					scrollTrigger: { trigger: section, start: "top 85%", end: "top 35%", scrub: 1 },
 				});
+				// As faixas entram uma vez, com duração fixa: amarradas à rolagem, elas
+				// chegavam de uma vez quando se descia rápido
 				gsap.from(".tech-row", {
 					autoAlpha: 0,
 					x: (i: number) => (i % 2 === 0 ? "-8vw" : "8vw"),
+					duration: 1.4,
 					ease: "power2.out",
-					stagger: 0.12,
-					scrollTrigger: { trigger: ".tech-band", start: "top 90%", end: "top 45%", scrub: 1 },
+					stagger: 0.18,
+					scrollTrigger: { trigger: ".tech-band", start: "top 85%", once: true },
 				});
 			});
 			return () => mm.revert();
