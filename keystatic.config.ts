@@ -1,4 +1,4 @@
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, singleton } from "@keystatic/core";
 
 /** "AAAA" ou "AAAA-MM" (mês de 01 a 12) */
 const DATE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
@@ -7,6 +7,11 @@ const DATE_OR_EMPTY = /^(\d{4}(-(0[1-9]|1[0-2]))?)?$/;
 const DATE_MESSAGE = "Use AAAA (ex.: 2025) ou AAAA-MM (ex.: 2025-07)";
 /** Links do site só podem ser https ou e-mail */
 const SAFE_LINK = /^(https:\/\/\S+|mailto:\S+)$/;
+/** Perfis (LinkedIn, GitHub): só https */
+const HTTPS_LINK = /^https:\/\/\S+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Caminho público de um PDF na pasta `public/` */
+const PDF_PATH = /^\/[^\s]+\.pdf$/;
 
 /**
  * Admin do conteúdo (Keystatic). Em desenvolvimento grava direto nos arquivos
@@ -18,6 +23,36 @@ export default config({
 		process.env.NODE_ENV === "development"
 			? { kind: "local" }
 			: { kind: "github", repo: "GabrielReverso/portfolio" },
+	singletons: {
+		contact: singleton({
+			label: "Contato e links",
+			path: "content/contact",
+			schema: {
+				email: fields.text({
+					label: "E-mail",
+					validation: { isRequired: true, pattern: { regex: EMAIL, message: "Use um e-mail válido" } },
+				}),
+				linkedin: fields.text({
+					label: "LinkedIn",
+					description: "Endereço completo, começando com https://",
+					validation: { isRequired: true, pattern: { regex: HTTPS_LINK, message: "Use um endereço https://" } },
+				}),
+				github: fields.text({
+					label: "GitHub",
+					description: "Endereço completo, começando com https://",
+					validation: { isRequired: true, pattern: { regex: HTTPS_LINK, message: "Use um endereço https://" } },
+				}),
+				resume: fields.text({
+					label: "Currículo (caminho do PDF)",
+					description: "Caminho do arquivo na pasta public, ex.: /curriculo.pdf",
+					validation: {
+						isRequired: true,
+						pattern: { regex: PDF_PATH, message: "Comece com / e termine em .pdf" },
+					},
+				}),
+			},
+		}),
+	},
 	collections: {
 		journey: collection({
 			label: "Jornada",

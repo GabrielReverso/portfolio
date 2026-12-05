@@ -3,6 +3,7 @@ import keystaticConfig from "../../../keystatic.config";
 import { safeUrl } from "@/app/utils/safeUrl";
 import { dateValue, sortJourney } from "./journey";
 import type { JourneyEntry } from "./journey/types";
+import type { SiteContact } from "./contact";
 
 /**
  * Leitura do conteúdo editado no Keystatic (`content/`), no servidor e no
@@ -59,6 +60,31 @@ function toJourneyEntry(slug: string, raw: RawJourneyEntry): JourneyEntry {
 		highlights: raw.highlights.length ? [...raw.highlights] : undefined,
 		stack: raw.stack.length ? [...raw.stack] : undefined,
 		links: links.length ? links : undefined,
+	};
+}
+
+/** Contato e links do site; lança se algum valor não for seguro ou válido */
+export async function loadContact(): Promise<SiteContact> {
+	const reader = createReader(process.cwd(), keystaticConfig);
+	const raw = await reader.singletons.contact.read();
+	if (!raw) throw new Error('Contato: o arquivo "content/contact.yaml" não pôde ser lido');
+	const fail = (message: string): never => {
+		throw new Error(`Contato: ${message}`);
+	};
+	const profile = (label: string, value: string) => {
+		const url = safeUrl(value);
+		return url && url.startsWith("https://") ? url : fail(`${label} "${value}" deve ser um endereço https://`);
+	};
+	const email = raw.email.trim();
+	if (!safeUrl(`mailto:${email}`) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+		fail(`e-mail "${raw.email}" inválido`);
+	}
+	if (!/^\/[^\s]+\.pdf$/.test(raw.resume)) fail(`currículo "${raw.resume}" deve começar com / e terminar em .pdf`);
+	return {
+		email,
+		linkedin: profile("LinkedIn", raw.linkedin),
+		github: profile("GitHub", raw.github),
+		resume: raw.resume,
 	};
 }
 

@@ -6,11 +6,16 @@ import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 import softPin from "../utils/softPin";
 import HomeSystem from "../components/system/HomeSystem";
 import { homeDive, SWAP_POINT } from "../components/system/orbits";
+import type { SiteContact } from "../content/contact";
 
 const LINK_CLASS =
 	"text-cyan-300 font-semibold underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300";
 
-export default function AboutMe() {
+interface Props {
+	contact: SiteContact;
+}
+
+export default function AboutMe({ contact }: Props) {
 	const aboutRef = useHeaderAnchor("about-me");
 	const stageRef = useRef<HTMLDivElement>(null);
 
@@ -195,14 +200,14 @@ export default function AboutMe() {
 							paixão por plantas carnívoras. Se quiser saber mais ou
 							colaborar comigo, entre em contato pelo{" "}
 							<ExternalLink
-								href="https://www.linkedin.com/in/gabriel-reverso-pereira"
+								href={contact.linkedin}
 								className={LINK_CLASS}
 							>
 								LinkedIn
 							</ExternalLink>{" "}
 							ou{" "}
 							<span className="whitespace-nowrap">
-								<a href="mailto:reversogabrielpereira@gmail.com" className={LINK_CLASS}>
+								<a href={`mailto:${contact.email}`} className={LINK_CLASS}>
 									e-mail
 								</a>
 								!
@@ -210,10 +215,10 @@ export default function AboutMe() {
 						</p>
 
 						<div className="about-actions flex flex-col sm:flex-row gap-4 mt-10 max-w-xl">
-							<ActionLink href="mailto:reversogabrielpereira@gmail.com" icon="icon-mail-alt" variant="primary" className="sm:flex-1">
+							<ActionLink href={`mailto:${contact.email}`} icon="icon-mail-alt" variant="primary" className="sm:flex-1">
 								E-mail
 							</ActionLink>
-							<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin" className="sm:flex-1">
+							<ActionLink href={contact.linkedin} external icon="icon-linkedin" className="sm:flex-1">
 								LinkedIn
 							</ActionLink>
 						</div>

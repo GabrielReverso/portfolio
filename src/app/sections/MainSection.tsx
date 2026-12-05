@@ -8,11 +8,13 @@ import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import useReducedMotion from "../utils/hooks/UseReducedMotion";
 import { gsap, SplitText, useGSAP } from "../utils/gsap";
 import { space } from "../utils/space";
+import type { SiteContact } from "../content/contact";
 
-const CV_FILE =
-	"/Gabriel_Reverso_Pereira_-_Desenvolvimento_de_Software_e_Web.pdf";
+interface Props {
+	contact: SiteContact;
+}
 
-export default function MainSection() {
+export default function MainSection({ contact }: Props) {
 	const homeRef = useHeaderAnchor("home");
 	const sectionRef = useRef<HTMLElement>(null);
 	const reducedMotion = useReducedMotion();
@@ -218,13 +220,13 @@ export default function MainSection() {
 						Ribeirão Preto, SP.
 					</p>
 					<div className="hero-fade flex flex-col items-stretch md:flex-row md:items-center gap-4 mt-10">
-						<ActionLink href={CV_FILE} download icon="icon-download" variant="primary" glow>
+						<ActionLink href={contact.resume} download icon="icon-download" variant="primary" glow>
 							Baixar currículo
 						</ActionLink>
-						<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin">
+						<ActionLink href={contact.linkedin} external icon="icon-linkedin">
 							LinkedIn
 						</ActionLink>
-						<ActionLink href="https://github.com/GabrielReverso" external icon="icon-github-circled">
+						<ActionLink href={contact.github} external icon="icon-github-circled">
 							GitHub
 						</ActionLink>
 					</div>
