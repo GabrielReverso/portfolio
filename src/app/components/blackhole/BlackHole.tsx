@@ -72,13 +72,13 @@ export default function BlackHole({ className = "" }: Props) {
 				<g transform="rotate(11.5)">
 					<circle r="150" fill="url(#bh-halo)" />
 					{/* Lado de trás do disco, curvado por cima do horizonte */}
-					<path d="M-57 0 A57 57 0 0 1 57 0" fill="none" stroke="url(#bh-disk)" strokeWidth="6" strokeOpacity="0.6" />
+					<path d="M-65 0 A65 65 0 0 1 65 0" fill="none" stroke="url(#bh-disk)" strokeWidth="6" strokeOpacity="0.6" />
 					{/* Metade distante do disco */}
-					<path d="M-150 0 A150 30 0 0 1 150 0" fill="none" stroke="url(#bh-disk)" strokeWidth="8" strokeOpacity="0.35" />
-					<circle r="44" fill="#000" />
-					<circle r="45" fill="none" stroke="#ecfeff" strokeWidth="1.5" strokeOpacity="0.9" />
+					<path d="M-155 0 A155 31 0 0 1 155 0" fill="none" stroke="url(#bh-disk)" strokeWidth="8" strokeOpacity="0.35" />
+					<circle r="50" fill="#000" />
+					<circle r="51" fill="none" stroke="#ecfeff" strokeWidth="1.5" strokeOpacity="0.9" />
 					{/* Metade próxima do disco, por cima do horizonte */}
-					<path d="M-150 0 A150 30 0 0 0 150 0" fill="none" stroke="url(#bh-disk)" strokeWidth="9" strokeOpacity="0.85" />
+					<path d="M-155 0 A155 31 0 0 0 155 0" fill="none" stroke="url(#bh-disk)" strokeWidth="9" strokeOpacity="0.85" />
 				</g>
 			</svg>
 			{animated && <BlackHoleCanvas onReady={onReady} onFail={onFail} />}

@@ -96,7 +96,6 @@ export default function MainSection() {
 							pin: true,
 							// Mais inércia: a câmera segue a rolagem sem trancos
 							scrub: 1.5,
-							anticipatePin: 1,
 						},
 					});
 

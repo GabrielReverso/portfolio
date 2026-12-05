@@ -279,7 +279,7 @@ Um único canvas fixo atrás de tudo, com estrelas em perspectiva. O estado vem 
 Núcleo branco com halo ciano/violeta, raios de difração finos e um planetinha violeta numa órbita lenta (90s por volta). Só luz, sem formas. Some no mobile.
 
 ### Planeta (`ServicePlanet`, O que eu faço)
-Esfera em SVG: base índigo com luz do alto à esquerda, borda escurecida, terminador de luz, paralelos fixos, atmosfera ciano e um anel violeta/ciano que passa por trás e pela frente. Os continentes têm contorno e linhas de relevo. A rotação é uma ilusão: a faixa de superfície (`.planet-surface`) desliza dentro do recorte circular, e cada serviço é uma estação que chega ao centro. Ao lado, o painel do serviço: ícone (`ServiceGlyph`, linha fina com um acento em gradiente), "01 / 04", título, descrição, chips de stack e "Em projetos como…".
+Esfera em SVG com projeção ortográfica de verdade: continentes, meridianos e estações ficam em longitude/latitude e são reprojetados a cada quadro, vistos um pouco de cima e com o eixo inclinado como o anel. Ao girar, os traços se comprimem na borda e passam para o outro lado. Base índigo com luz do alto à esquerda, terminador e borda escurecida leves (o contorno aceso e o anel duplo violeta/ciano continuam legíveis), atmosfera ciano. Cada serviço é uma estação que chega ao centro e acende junto com o painel dele. Ao lado, o painel do serviço: ícone (`ServiceGlyph`, linha fina com um acento em gradiente), "01 / 04", título, descrição, chips de stack e "Em projetos como…".
 
 ### Esteira de tecnologias (`TechMarquee` + `LogoLink`)
 Três faixas de blocos ("teclas") numa esteira inclinada (−5°) em perspectiva (rotação de 16° no eixo X).
@@ -288,12 +288,12 @@ Três faixas de blocos ("teclas") numa esteira inclinada (−5°) em perspectiva
 - **Movimento:** velocidade constante, faixas em sentidos alternados, pausa no hover/foco e fora da tela. A rolagem não interfere.
 
 ### Linha do tempo (`Timeline`)
-- **Desktop:** cena fixa e horizontal; um trilho de 150vw percorrido pela rolagem, contador de ano gigante em contorno gelo e cartões que acendem alternando acima e abaixo do trilho.
+- **Desktop:** cena fixa e horizontal; um trilho de 150vw percorrido pela rolagem, contador de ano gigante em Geist 800 com contorno gelo e cartões que acendem alternando acima e abaixo do trilho. O contorno vem de um filtro SVG (dilatação menos a forma), não de `text-stroke`, que mostraria as sobreposições dos traços da fonte variável.
 - **Celular:** trilho vertical.
 - Os **certificados** vêm logo depois, fora da cena fixa, num carrossel Embla (dois lado a lado no desktop, um por vez no celular, sem autoplay, controles só quando há o que rolar).
 
 ### Buraco negro (`BlackHole`, Contato)
-Shader WebGL de tela cheia: horizonte de eventos preto, anel de fótons, disco de acreção inclinado e girando (mais quente no centro, mais claro do lado que se aproxima), o lado de trás do disco curvado por cima do horizonte e as estrelas em volta deformadas pela lente gravitacional. Carregado sob demanda; sem WebGL, com GPU lenta ou com movimento reduzido, fica uma ilustração SVG equivalente.
+Shader WebGL de tela cheia: horizonte de eventos preto, anel de fótons, disco de acreção inclinado e girando (mais quente no centro, mais claro do lado que se aproxima), o lado de trás do disco curvado por cima do horizonte e as estrelas em volta deformadas pela lente gravitacional. No desktop passa da própria coluna (a borda é só céu esmaecido). Com mouse, o conjunto acompanha o ponteiro em paralaxe: o disco abre ou fecha, o eixo gira um pouco e o brilho cresce com o cursor perto. Carregado sob demanda; sem WebGL, com GPU lenta ou com movimento reduzido, fica uma ilustração SVG equivalente.
 
 ### Buraco de minhoca (`WormholeLink`)
 O "Voltar ao início" do Contato. Com movimento: a escuridão se expande do buraco negro, a página salta para o topo no escuro e a escuridão se abre do centro, revelando o hero em hiperespaço. Sem movimento: âncora comum.
@@ -304,13 +304,14 @@ A página é **um filme**: a rolagem é a barra de tempo e cada seção é uma c
 | Cena | Desktop | O que acontece |
 |---|---|---|
 | 1. Hero | fixa, 200% | Zoom no rosto, as formas passam pela câmera, as letras de "Gabriel" vêm na direção de quem vê e se dissolvem, e o céu entra em dobra espacial, sustenta o máximo e desacelera. |
-| 2. Sobre mim | revelação + fixa 45% | Começa sobreposta ao fim do hero; a estrela e o texto emergem do fundo **durante** a desaceleração e a seção fica parada para leitura. |
+| 2. Sobre mim | revelação + fixa 55% | Começa sobreposta ao fim do hero; a estrela e o texto emergem do fundo **durante** a desaceleração e a seção fica parada para leitura. |
 | 3. O que eu faço | chegada + fixa ~320% | O planeta, o título e o primeiro serviço chegam enquanto a seção sobe; preso, o planeta gira parada a parada e o painel troca. |
 | 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando. |
 | 5. Tecnologias | sem pin | O título chega desfocado e as faixas da esteira entram uma vez, de lados opostos. |
 | 6. Currículo | fixa, horizontal | Linha do tempo com o contador de ano; os certificados vêm depois. |
 | 7. Contato | sem pin | As estrelas são puxadas ao centro e o buraco negro cresce do fundo até o tamanho final. |
 
+- **Cenas fixas suaves:** nenhuma cena trava ou solta de uma vez. Ao entrar no pin o conteúdo desacelera até parar, e ao sair acelera até a velocidade da rolagem (`softPin`).
 - **Regras:** o conteúdo termina cada cena legível; nenhum trecho de rolagem fica vazio entre cenas (a cena seguinte começa a chegar enquanto a anterior sai); as transições são reversíveis; toda cena usa `gsap.matchMedia()` com três perfis (desktop, celular, movimento reduzido).
 - **Movimento reduzido:** nenhuma cena, pin ou smoother; o céu fica parado e escuro, o typewriter vira texto fixo, a esteira fica reta e parada, o planeta e o buraco negro ficam estáticos.
 

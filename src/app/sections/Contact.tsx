@@ -69,8 +69,9 @@ export default function Contact() {
 					className="wrapper grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] gap-8 lg:gap-12 items-center pt-20 md:pt-32 pb-24 md:pb-32"
 				>
 					{/* No celular o buraco negro vem antes do texto, menor */}
-					<BlackHole className="contact-hole order-first lg:order-last w-full max-w-[20rem] sm:max-w-sm lg:max-w-[36rem] mx-auto" />
-					<div className="contact-copy flex flex-col max-w-3xl">
+					{/* No desktop ele passa da própria coluna: a borda é só céu esmaecido */}
+					<BlackHole className="contact-hole order-first lg:order-last w-full max-w-[22rem] sm:max-w-md mx-auto lg:mx-0 lg:w-[135%] lg:max-w-[46rem] lg:justify-self-center pointer-events-none" />
+					<div className="contact-copy relative z-10 flex flex-col max-w-3xl">
 						<h2
 							id="contact-title"
 							className="contact-title origin-left text-5xl md:text-6xl text-cyan-500 font-bold mb-8"

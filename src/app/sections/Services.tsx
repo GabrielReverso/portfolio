@@ -1,9 +1,10 @@
 import { useRef } from "react";
-import ServicePlanet, { PLANET_STOP_SPACING } from "../components/planet/ServicePlanet";
+import ServicePlanet, { createPlanetRotator, PLANET_STOP_ANGLE } from "../components/planet/ServicePlanet";
 import ServiceGlyph from "../components/planet/ServiceGlyph";
 import { services } from "../components/planet/services";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
+import softPin from "../utils/softPin";
 
 export default function Services() {
 	const servicesRef = useHeaderAnchor("services");
@@ -12,9 +13,11 @@ export default function Services() {
 	/**
 	 * Cena do planeta. Desktop: o palco fica fixo e a rolagem gira o planeta,
 	 * parada a parada; a cada estação que chega ao centro, o painel do serviço
-	 * correspondente troca (os painéis se empilham só durante a cena, via
-	 * classe `is-orbiting`). Celular: lista normal, com o planeta girando
-	 * enquanto a seção passa. Sem movimento: lista estática.
+	 * e a estação correspondente acendem juntos (os painéis se empilham só
+	 * durante a cena, via classe `is-orbiting`). Celular: lista normal, com o
+	 * planeta girando enquanto a seção passa. Sem movimento: lista estática.
+	 * A rotação é um número animado (`globe.rot`, em graus); a cada quadro o
+	 * `createPlanetRotator` reprojeta a superfície na esfera.
 	 */
 	useGSAP(
 		() => {
@@ -22,54 +25,70 @@ export default function Services() {
 			if (!stage) return;
 			const mm = gsap.matchMedia();
 			const last = services.length - 1;
+			// Medidas na <section>, que não se desloca (o palco recebe o softPin)
+			const section = stage.parentElement ?? stage;
+			const svg = stage.querySelector(".services-planet svg");
+			if (!svg) return;
+			const rotate = createPlanetRotator(svg);
+			const globe = { rot: 0 };
+			const spin = { onUpdate: () => rotate(globe.rot) };
 
 			mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
 				stage.classList.add("is-orbiting");
 				const panels = gsap.utils.toArray<HTMLElement>(".service-panel");
 				const ticks = gsap.utils.toArray<HTMLElement>(".service-tick");
+				const beacons = gsap.utils.toArray<SVGGElement>(".planet-beacon");
 				gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
+				gsap.set(beacons.slice(1), { autoAlpha: 0 });
 
 				// Chegada, enquanto a seção sobe: o planeta vem do fundo, depois o
 				// título e o primeiro serviço. Ao encostar no topo, já está tudo lá.
 				gsap.timeline({
 					defaults: { ease: "power2.out" },
-					scrollTrigger: { trigger: stage, start: "top 80%", end: "top top", scrub: 1 },
+					scrollTrigger: { trigger: section, start: "top 80%", end: "top top", scrub: 1 },
 				})
 					.from(".services-planet", { scale: 0.6, autoAlpha: 0, filter: "blur(12px)", duration: 0.6 }, 0)
 					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0.15)
-					.from(panels[0], { y: 40, autoAlpha: 0, duration: 0.4 }, 0.35);
+					.from(panels[0], { y: 40, autoAlpha: 0, duration: 0.4 }, 0.35)
+					.from(beacons[0], { autoAlpha: 0, duration: 0.4 }, 0.35);
 
 				const tl = gsap.timeline({
 					defaults: { ease: "power2.inOut" },
 					scrollTrigger: {
-						trigger: stage,
+						trigger: section,
+						pin: stage,
 						start: "top top",
 						end: `+=${services.length * 80}%`,
-						pin: true,
 						scrub: 1,
-						anticipatePin: 1,
 					},
 				});
+				if (tl.scrollTrigger) softPin(tl.scrollTrigger, stage);
 
 				// Pausa curta na primeira parada antes de girar
 				tl.to({}, { duration: 0.4 });
 
 				for (let i = 1; i <= last; i++) {
-					tl.to(".planet-surface", { x: -i * PLANET_STOP_SPACING, duration: 1 })
+					tl.to(globe, { rot: i * PLANET_STOP_ANGLE, duration: 1, ...spin })
 						.to(panels[i - 1], { autoAlpha: 0, y: -40, duration: 0.35 }, "<")
+						.to(beacons[i - 1], { autoAlpha: 0, duration: 0.3 }, "<")
 						.to(panels[i], { autoAlpha: 1, y: 0, duration: 0.45 }, "<0.5")
+						.to(beacons[i], { autoAlpha: 1, duration: 0.4 }, "<")
 						.to(ticks[i], { scaleX: 1, duration: 0.5 }, "<-0.3")
 						// Pausa em cada parada: o serviço fica legível e parado
 						.to({}, { duration: 0.5 });
 				}
 
-				return () => stage.classList.remove("is-orbiting");
+				return () => {
+					stage.classList.remove("is-orbiting");
+					rotate(0);
+				};
 			});
 
 			mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-				gsap.to(".planet-surface", {
-					x: -last * PLANET_STOP_SPACING,
+				gsap.to(globe, {
+					rot: last * PLANET_STOP_ANGLE,
 					ease: "none",
+					...spin,
 					scrollTrigger: { trigger: stage, start: "top 60%", end: "bottom 60%", scrub: 1 },
 				});
 				gsap.from(".service-panel", {

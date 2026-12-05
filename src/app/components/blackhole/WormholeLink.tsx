@@ -36,9 +36,9 @@ export default function WormholeLink({
 
 	const onClick = (ev: MouseEvent<HTMLAnchorElement>) => {
 		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		// Impede o salto nativo e o atalho de âncoras do ScrollSmoother
+		// Impede o salto nativo; o atalho de âncoras do SmoothScroll ignora
+		// cliques com defaultPrevented, então nada rola antes do mergulho
 		ev.preventDefault();
-		ev.stopPropagation();
 		if (travelling.current) return;
 		travelling.current = true;
 

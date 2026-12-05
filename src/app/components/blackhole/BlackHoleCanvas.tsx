@@ -32,7 +32,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
  * Buraco negro em WebGL puro (sem three.js): um shader de tela cheia
  * (ver `shader.ts`). Carregado sob demanda pelo `BlackHole`. Resolução
  * limitada (DPR ≤ 1,5), laço de quadros só enquanto está na tela e
- * desistência automática se a GPU não acompanhar.
+ * desistência automática se a GPU não acompanhar. Com mouse, o conjunto
+ * acompanha o ponteiro em paralaxe suave.
  */
 export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -78,6 +79,28 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 		const uResolution = gl.getUniformLocation(program, "uResolution");
 		const uTime = gl.getUniformLocation(program, "uTime");
 		const uApproach = gl.getUniformLocation(program, "uApproach");
+		const uPointer = gl.getUniformLocation(program, "uPointer");
+
+		// Ponteiro: só com mouse/caneta. O alvo é a posição relativa ao centro
+		// do canvas; o valor enviado ao shader persegue o alvo devagar.
+		const target = { x: 0, y: 0 };
+		const pointer = { x: 0, y: 0 };
+		const finePointer = window.matchMedia("(pointer: fine)").matches;
+		const onPointerMove = (ev: PointerEvent) => {
+			const rect = canvas.getBoundingClientRect();
+			const half = Math.min(rect.width, rect.height) / 2 || 1;
+			const clamp = (v: number) => Math.max(-1.5, Math.min(1.5, v));
+			target.x = clamp((ev.clientX - (rect.left + rect.width / 2)) / half);
+			target.y = clamp(-(ev.clientY - (rect.top + rect.height / 2)) / half);
+		};
+		const onPointerLeave = () => {
+			target.x = 0;
+			target.y = 0;
+		};
+		if (finePointer) {
+			window.addEventListener("pointermove", onPointerMove, { passive: true });
+			document.documentElement.addEventListener("pointerleave", onPointerLeave);
+		}
 
 		const resize = () => {
 			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -123,6 +146,9 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 			gl.uniform2f(uResolution, canvas.width, canvas.height);
 			gl.uniform1f(uTime, (now - start) / 1000);
 			gl.uniform1f(uApproach, space.singularity);
+			pointer.x += (target.x - pointer.x) * 0.05;
+			pointer.y += (target.y - pointer.y) * 0.05;
+			gl.uniform2f(uPointer, pointer.x, pointer.y);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 
 			if (!ready) {
@@ -149,6 +175,8 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 			running = false;
 			cancelAnimationFrame(frame);
 			visibility.disconnect();
+			window.removeEventListener("pointermove", onPointerMove);
+			document.documentElement.removeEventListener("pointerleave", onPointerLeave);
 			resizeObserver.disconnect();
 			gl.deleteProgram(program);
 			gl.deleteShader(vs);

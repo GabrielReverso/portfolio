@@ -837,12 +837,17 @@ html:not(.scenes-ready) .page-root {
 	top: 5rem;
 	z-index: 0;
 	pointer-events: none;
-	font-family: var(--font-geist-mono);
+	/* Geist, não a Mono: o zero da Mono é cortado por uma barra */
+	font-family: var(--font-geist-sans);
 	font-weight: 800;
 	font-size: clamp(6rem, 11vw, 11rem);
 	line-height: 1;
-	color: rgba(153, 246, 255, 0.05);
-	-webkit-text-stroke: 1.5px rgba(153, 246, 255, 0.35);
+	/* Contorno pelo filtro #htl-year-outline (Timeline.tsx), não por
+	   text-stroke: o text-stroke contorna cada traço da fonte variável e
+	   mostra onde eles se sobrepõem (base do 1, cauda do 9). O filtro só
+	   contorna a borda externa da forma; a cor do texto vira o preenchimento */
+	color: #99f6ff;
+	filter: url(#htl-year-outline);
 	animation: year-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

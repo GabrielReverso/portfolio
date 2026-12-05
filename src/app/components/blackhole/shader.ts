@@ -12,6 +12,10 @@
  * - o lado de trás do disco, curvado pela gravidade, aparecendo como um arco
  *   por cima do horizonte.
  *
+ * O ponteiro (`uPointer`, já suavizado) inclina o conjunto como uma
+ * câmera em paralaxe: o disco abre ou fecha, o eixo gira um pouco e o
+ * brilho aumenta quando o cursor chega perto.
+ *
  * A cor sai pré-multiplicada; valores acima do alfa somam luz ao céu de trás
  * (brilho aditivo). Tudo some suavemente na borda do canvas.
  */
@@ -29,6 +33,8 @@ uniform vec2 uResolution;
 uniform float uTime;
 /** 0 = longe (menor e mais discreto), 1 = chegada (tamanho final) */
 uniform float uApproach;
+/** Posição suavizada do ponteiro em relação ao centro (≈ −1..1; 0 sem mouse) */
+uniform vec2 uPointer;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -67,12 +73,15 @@ float peak(float x, float center, float width) {
 void main() {
 	float scale = 0.5 * min(uResolution.x, uResolution.y);
 	vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / scale;
+	// O conjunto se desloca um pouco na direção do ponteiro
+	p -= uPointer * 0.035;
+	float hover = 1.0 - smoothstep(0.0, 1.2, length(uPointer));
 
 	// Leve inclinação do conjunto para não ficar "de frente" demais
-	float tilt = -0.2;
+	float tilt = -0.2 + uPointer.x * 0.09;
 	p = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt)) * p;
 
-	float rh = mix(0.15, 0.22, uApproach);
+	float rh = mix(0.16, 0.25, uApproach);
 	float r = length(p);
 	float edge = smoothstep(1.0, 0.72, r);
 
@@ -87,12 +96,12 @@ void main() {
 	float doppler = 1.0 - 0.6 * p.x / (r + 1e-3);
 
 	// Disco de acreção visto quase de lado
-	float incline = 0.2;
+	float incline = 0.2 + uPointer.y * 0.07;
 	vec2 d = vec2(p.x, p.y / incline);
 	float dr = length(d);
 	float ang = atan(d.y, d.x);
 	float rin = rh * 1.4;
-	float rout = rh * 3.4;
+	float rout = rh * 3.1;
 	float band = smoothstep(rin, rin * 1.2, dr) * smoothstep(rout, rout * 0.5, dr);
 	float flow = uTime * 0.55 / (dr + 0.15);
 	float texture = 0.45
@@ -102,7 +111,7 @@ void main() {
 	vec3 diskColor = mix(vec3(0.42, 0.28, 0.95), vec3(0.35, 0.88, 1.0), heat);
 	diskColor = mix(diskColor, vec3(1.0), heat * heat * 0.75);
 	float diskDoppler = 1.0 - 0.65 * d.x / (dr + 1e-3);
-	vec3 disk = diskColor * band * texture * diskDoppler * (0.35 + heat * 1.3);
+	vec3 disk = diskColor * band * texture * diskDoppler * (0.35 + heat * 1.3) * (1.0 + hover * 0.3);
 
 	// Lado de trás do disco, curvado por cima do horizonte, e um eco fino embaixo
 	float sAng = atan(p.y, p.x);

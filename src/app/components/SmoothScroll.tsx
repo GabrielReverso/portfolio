@@ -30,8 +30,12 @@ function SmootherInit() {
 					smoothTouch: false,
 				});
 
-				// Links internos (#secao) passam pelo smoother, que conhece os pins
+				// Links internos (#secao) passam pelo smoother, que conhece os pins.
+				// Cliques já tratados por outro handler (ex.: o buraco de minhoca, que
+				// chama preventDefault) ficam de fora: o React também escuta no
+				// document, então stopPropagation não impediria este listener.
 				const onClick = (ev: MouseEvent) => {
+					if (ev.defaultPrevented) return;
 					const link = (ev.target as HTMLElement).closest<HTMLAnchorElement>(
 						'a[href^="#"]'
 					);

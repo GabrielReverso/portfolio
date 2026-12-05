@@ -4,6 +4,7 @@ import { CSSProperties, useMemo, useRef, useState } from "react";
 import ProjectStar from "./ProjectStar";
 import projects, { connections, Project, ProjectType } from "./project-array";
 import { gsap, ScrollSmoother, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
+import softPin from "@/app/utils/softPin";
 
 interface Props {
 	onOpen: (project: Project, origin: HTMLElement) => void;
@@ -219,12 +220,12 @@ export default function ProjectConstellation({ onOpen }: Props) {
 									scene.time() >= i * STEP + 0.5 ? show(star) : hide(star)
 								),
 							scrollTrigger: {
-								trigger: stage,
+								// Medida na <section>, que não se desloca (o palco recebe o softPin)
+								trigger: stage.parentElement ?? stage,
+								pin: stage,
 								start: "top top",
 								end: "+=160%",
-								pin: true,
 								scrub: 1,
-								anticipatePin: 1,
 								onRefresh: () => {
 									measure();
 									draw();
@@ -257,6 +258,7 @@ export default function ProjectConstellation({ onOpen }: Props) {
 						});
 						// Panorama completo parado no fim da cena
 						scene.to({}, { duration: 1.6 });
+						if (scene.scrollTrigger) softPin(scene.scrollTrigger, stage);
 
 						// Teclado: focar uma estrela ainda oculta leva ao fim da cena
 						const onFocusIn = (ev: FocusEvent) => {

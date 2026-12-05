@@ -118,9 +118,7 @@ export default function Technologies() {
 					))}
 				</div>
 
-				<p className="tech-heading wrapper relative !h-auto mt-12 md:mt-16 text-sm md:text-base text-slate-400 font-[family-name:var(--font-geist-mono)]">
-					Em destaque, a stack principal · abaixo, outras tecnologias e linguagens que conheço
-				</p>
+
 			</section>
 		</div>
 	);

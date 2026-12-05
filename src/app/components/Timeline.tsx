@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import FontelloIcon from "./shared/FontelloIcon";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
+import softPin from "@/app/utils/softPin";
 
 export interface Milestone {
 	type: "academic" | "job";
@@ -96,13 +97,14 @@ export default function Timeline({ milestones }: Props) {
 						if (!stage) return;
 						const railWidth = () => rail.offsetWidth;
 
-						gsap.timeline({
+						const scene = gsap.timeline({
 							defaults: { ease: "none" },
 							scrollTrigger: {
-								trigger: stage,
+								// Medida na <section>, que não se desloca (o palco recebe o softPin)
+								trigger: stage.parentElement ?? stage,
+								pin: stage,
 								start: "top top",
 								end: () => `+=${railWidth() * 1.1}`,
-								pin: true,
 								scrub: 1,
 								invalidateOnRefresh: true,
 								onUpdate: (self) => {
@@ -123,6 +125,7 @@ export default function Timeline({ milestones }: Props) {
 						})
 							.to(track, { x: () => -railWidth() }, 0)
 							.fromTo(".htl-progress", { scaleX: 0 }, { scaleX: 1 }, 0);
+						if (scene.scrollTrigger) softPin(scene.scrollTrigger, stage);
 						return;
 					}
 
@@ -210,6 +213,21 @@ export default function Timeline({ milestones }: Props) {
 
 			{/* Desktop com movimento: trilho horizontal percorrido pela rolagem */}
 			<div className="htl">
+				{/* Contorno do ano: borda externa (dilatação − forma) + preenchimento tênue */}
+				<svg aria-hidden="true" className="absolute size-0">
+					<filter id="htl-year-outline" colorInterpolationFilters="sRGB">
+						<feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="grown" />
+						<feComposite in="grown" in2="SourceAlpha" operator="out" result="edge" />
+						<feFlood floodColor="#99f6ff" floodOpacity="0.35" />
+						<feComposite in2="edge" operator="in" result="line" />
+						<feFlood floodColor="#99f6ff" floodOpacity="0.05" />
+						<feComposite in2="SourceAlpha" operator="in" result="fill" />
+						<feMerge>
+							<feMergeNode in="fill" />
+							<feMergeNode in="line" />
+						</feMerge>
+					</filter>
+				</svg>
 				<p key={bigYear} aria-hidden="true" className="htl-year">
 					{bigYear}
 				</p>

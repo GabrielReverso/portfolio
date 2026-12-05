@@ -3,6 +3,7 @@ import ExternalLink from "../components/shared/ExternalLink";
 import ActionLink from "../components/shared/ActionLink";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
+import softPin from "../utils/softPin";
 
 const LINK_CLASS =
 	"text-cyan-300 font-semibold underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300";
@@ -24,6 +25,8 @@ export default function AboutMe() {
 		() => {
 			const stage = stageRef.current;
 			if (!stage) return;
+			// Medidas na <section>, que não se desloca (o palco recebe o softPin)
+			const section = stage.parentElement ?? stage;
 			const mm = gsap.matchMedia();
 
 			mm.add(
@@ -44,7 +47,7 @@ export default function AboutMe() {
 						defaults: { ease: "power2.out" },
 						scrollTrigger: desktop
 							? {
-									trigger: stage,
+									trigger: section,
 									start: "top 85%",
 									end: "top top",
 									scrub: 1,
@@ -78,13 +81,13 @@ export default function AboutMe() {
 
 					// Desktop: pausa de leitura, com tudo já no lugar
 					if (desktop) {
-						ScrollTrigger.create({
-							trigger: stage,
+						const pin = ScrollTrigger.create({
+							trigger: section,
+							pin: stage,
 							start: "top top",
-							end: "+=45%",
-							pin: true,
-							anticipatePin: 1,
+							end: "+=55%",
 						});
+						softPin(pin, stage, 0.06);
 					}
 
 					// Órbita lenta e contínua, independente da rolagem
