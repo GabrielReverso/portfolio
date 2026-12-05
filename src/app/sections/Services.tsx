@@ -78,19 +78,20 @@ export default function Services() {
 					});
 				}
 
-				// Chegada, enquanto a seção sobe: título e primeiro serviço. Ao
-				// encostar no topo, já está tudo lá.
+				// Chegada, enquanto a seção sobe: título e primeiro serviço. Termina
+				// com a seção a ~40% da tela (o texto acaba de entrar por baixo),
+				// para o planeta não ficar sozinho esperando o título.
 				gsap.timeline({
 					defaults: { ease: "power2.out" },
-					scrollTrigger: { trigger: section, start: "top 80%", end: "top top", scrub: 1 },
+					scrollTrigger: { trigger: section, start: "top 80%", end: "top 40%", scrub: 1 },
 				})
-					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0.15)
+					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0)
 					// A chegada anima o conteúdo do primeiro painel e o grupo das
 					// estações, nunca o próprio painel/estação: esses são da cena fixa.
 					// Duas tweens em scrub no mesmo elemento disputam o valor quando a
 					// rolagem vai e volta rápido, e o painel 01 ficava preso na tela.
-					.from(panels[0].children, { y: 40, autoAlpha: 0, stagger: 0.04, duration: 0.4 }, 0.35)
-					.from(".planet-beacons", { autoAlpha: 0, duration: 0.4 }, 0.35);
+					.from(panels[0].children, { y: 40, autoAlpha: 0, stagger: 0.04, duration: 0.4 }, 0.2)
+					.from(".planet-beacons", { autoAlpha: 0, duration: 0.4 }, 0.2);
 
 				const tl = gsap.timeline({
 					defaults: { ease: "power2.inOut" },
