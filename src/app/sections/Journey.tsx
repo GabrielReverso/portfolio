@@ -1,46 +1,27 @@
-import { useRef } from "react";
-import Timeline, { Milestone } from "../components/Timeline";
+import { useRef, useState } from "react";
+import Timeline from "../components/Timeline";
+import JourneyModal from "../components/JourneyModal";
 import Carousel from "../components/carousel/Carousel";
+import journey, { JourneyEntry } from "../content/journey";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
-/** Trajetória acadêmica e profissional, em ordem cronológica */
-const MILESTONES: Milestone[] = [
-	{
-		type: "academic",
-		title: "Técnico em automação industrial",
-		description: "Ensino técnico integrado ao médio",
-		start: 2018,
-		end: 2020,
-		local: "ETEC José Martimiano da Silva",
-	},
-	{
-		type: "academic",
-		title: "Engenharia da computação",
-		description: "Bacharel",
-		start: 2022,
-		end: 2026,
-		local: "Universidade de Ribeirão Preto - UNAERP",
-	},
-	{
-		type: "job",
-		title: "Desenvolvimento do site JAL Corp",
-		description: "Freelancer",
-		start: 2025,
-		end: 2025,
-	},
-];
-
-export default function Curriculum() {
-	const curriculumRef = useHeaderAnchor("curriculum");
+/**
+ * Minha jornada: formação e experiência profissional numa trajetória de
+ * missão (dados em `content/journey`), com o painel "Ver mais" de cada item,
+ * e os certificados logo depois.
+ */
+export default function Journey() {
+	const journeyRef = useHeaderAnchor("journey");
 	const stageRef = useRef<HTMLDivElement>(null);
+	const [open, setOpen] = useState<{ entry: JourneyEntry; origin: HTMLElement } | null>(null);
 
 	// O título chega de baixo, desfocado, amarrado à rolagem
 	useGSAP(
 		() => {
 			const mm = gsap.matchMedia();
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
-				gsap.from(".curriculum-heading > *", {
+				gsap.from(".journey-heading > *", {
 					y: 80,
 					autoAlpha: 0,
 					filter: "blur(10px)",
@@ -69,30 +50,30 @@ export default function Curriculum() {
 			});
 			return () => mm.revert();
 		},
-		{ scope: stageRef }
+		// Escopo na seção inteira: os certificados ficam fora do palco
+		{ scope: journeyRef }
 	);
 
 	return (
-		<div id="curriculum" className="relative" ref={curriculumRef}>
-			<section aria-labelledby="curriculum-title">
+		<div id="journey" className="relative" ref={journeyRef}>
+			<section aria-labelledby="journey-title">
 				<div
 					ref={stageRef}
 					data-timeline-stage
 					className="timeline-stage flex flex-col py-20 md:py-28"
 				>
-					<div className="curriculum-heading wrapper w-full !h-auto">
-						<p className="text-2xl lg:text-3xl mb-2 font-bold">Saiba mais</p>
+					<div className="journey-heading wrapper w-full !h-auto">
 						<h2
-							id="curriculum-title"
+							id="journey-title"
 							className="text-5xl lg:text-6xl mb-3 font-bold text-cyan-400"
 						>
-							Meu Currículo
+							Minha jornada
 						</h2>
 						<p className="text-lg lg:text-xl my-1.5">
-							Veja minha experiência acadêmica e profissional
+							Minha formação e meus trabalhos, do começo até hoje
 						</p>
 					</div>
-					<Timeline milestones={MILESTONES} />
+					<Timeline entries={journey} onOpen={(entry, origin) => setOpen({ entry, origin })} />
 				</div>
 
 				{/* Fora do palco: a linha do tempo prende o palco no desktop, e o
@@ -107,6 +88,7 @@ export default function Curriculum() {
 						<Carousel />
 				</div>
 			</section>
+			<JourneyModal entry={open?.entry ?? null} origin={open?.origin ?? null} onClose={() => setOpen(null)} />
 		</div>
 	);
 }

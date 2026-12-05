@@ -818,7 +818,7 @@ html:not(.scenes-ready) .page-root {
 	}
 }
 
-/* ---------- Currículo: linha do tempo ---------- */
+/* ---------- Jornada: linha do tempo ---------- */
 
 .timeline {
 	--rail-x: 1.25rem;
@@ -927,7 +927,31 @@ html:not(.scenes-ready) .page-root {
 }
 
 .timeline-card__type {
-	@apply mt-4 inline-flex items-center gap-1.5 rounded-md border border-[#302b63] bg-[#191442] px-2 py-0.5 text-xs text-slate-200;
+	@apply inline-flex items-center gap-1.5 rounded-md border border-[#302b63] bg-[#191442] px-2 py-0.5 text-xs text-slate-200;
+}
+
+/* Em andamento: etiqueta ao lado do período */
+.timeline-card__now {
+	@apply ml-2 inline-flex items-center gap-1 rounded-full border border-cyan-300/40 px-2 py-px align-middle text-[0.6875rem] font-bold normal-case tracking-normal text-cyan-200;
+}
+
+.timeline-card__now::before {
+	content: "";
+	@apply size-1.5 rounded-full bg-cyan-300;
+	box-shadow: 0 0 6px rgba(103, 232, 249, 0.8);
+}
+
+/* "Ver mais": abre o painel do item (o card inteiro é a origem) */
+.timeline-card__more {
+	@apply inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-bold text-cyan-300 transition-colors;
+}
+
+.timeline-card__more:hover {
+	@apply bg-cyan-400/10 text-cyan-200;
+}
+
+.journey-modal__label {
+	@apply mb-3 text-sm uppercase tracking-wider text-slate-400 font-[family-name:var(--font-geist-mono)];
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -962,15 +986,16 @@ html:not(.scenes-ready) .page-root {
 	}
 }
 
-/* ---------- Currículo: trajetória de missão (desktop com movimento) ---------- */
+/* ---------- Jornada: trajetória de missão (desktop com movimento) ---------- */
 
 .htl {
 	display: none;
 }
 
 /* Relógio de missão, na faixa do título: a base encosta no topo da linha do
-   tempo (.timeline-root, a referência do absolute). Fica acima do ponto mais alto da trajetória; os cards ficam
-   abaixo dela */
+   tempo (.timeline-root, a referência do absolute: o softPin o transforma).
+   "Ano" fica ao lado do número, não em cima, para o relógio ter a altura do
+   título e não subir até o header */
 .htl-clock {
 	position: absolute;
 	right: 5vw;
@@ -978,9 +1003,8 @@ html:not(.scenes-ready) .page-root {
 	z-index: 0;
 	pointer-events: none;
 	display: flex;
-	flex-direction: column;
 	align-items: flex-end;
-	gap: 0.25rem;
+	gap: 0.875rem;
 }
 
 .htl-clock__label {
@@ -990,14 +1014,18 @@ html:not(.scenes-ready) .page-root {
 	letter-spacing: 0.3em;
 	text-transform: uppercase;
 	color: rgba(153, 246, 255, 0.6);
+	/* Na linha de base do número */
+	padding-bottom: 0.6em;
 }
 
 .htl-year {
 	/* Geist, não a Mono: o zero da Mono é cortado por uma barra */
 	font-family: var(--font-geist-sans);
 	font-weight: 800;
-	font-size: clamp(4.5rem, 8vw, 8rem);
+	font-size: clamp(4.5rem, 7vw, 7rem);
 	line-height: 0.9;
+	/* Algarismos de largura fixa: o ano não pula para os lados ao mudar */
+	font-variant-numeric: tabular-nums;
 	/* Contorno pelo filtro #htl-year-outline (Timeline.tsx), não por
 	   text-stroke: o text-stroke contorna cada traço da fonte variável e
 	   mostra onde eles se sobrepõem (base do 1, cauda do 9). O filtro só
@@ -1031,12 +1059,122 @@ html:not(.scenes-ready) .page-root {
 
 .htl-rail {
 	position: relative;
-	width: 150vw;
+	/* Proporcional ao eixo (timeline/axis.ts): uma unidade por ano, com o
+	   mínimo para duas estações vizinhas não sobreporem os cards (24rem) */
+	width: calc(var(--rail-units, 8) * max(20vw, 17rem));
 	height: 100%;
+}
+
+/* Faixas dos períodos longos: desvios da curva (timeline/band.ts), em px do
+   trilho. Saem da estação, correm abaixo e voltam à curva no fim */
+.htl-bands {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	/* Só o traço de hover recebe o ponteiro */
+	pointer-events: none;
+}
+
+.htl-band--academic {
+	color: #a78bfa;
+}
+
+.htl-band--job {
+	color: #22d3ee;
+}
+
+.htl-band path {
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 3.5;
+	transition: stroke-width 0.25s ease-out;
+}
+
+.htl-band circle {
+	fill: currentColor;
+}
+
+.htl-band__dim,
+.htl-band__lit {
+	transition: opacity 0.25s ease-out;
+}
+
+.htl-band__dim {
+	opacity: 0.3;
+}
+
+.htl-band__lit {
+	opacity: 0.85;
+}
+
+.htl-band path.htl-band__hit {
+	stroke: transparent;
+	stroke-width: 22;
+	pointer-events: stroke;
+	cursor: default;
+}
+
+.htl-band.is-hover .htl-band__dim,
+.htl-band.is-hover .htl-band__lit {
+	opacity: 1;
+}
+
+.htl-band.is-hover path:not(.htl-band__hit) {
+	stroke-width: 5.5;
+}
+
+/* Rótulo do item ao passar o mouse na faixa: acima do ponteiro */
+.htl-band-label {
+	position: absolute;
+	z-index: 3;
+	transform: translate(-50%, calc(-100% - 0.875rem));
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 0.5rem 0.875rem;
+	border-radius: 0.75rem;
+	border: 1px solid currentColor;
+	background: #0f0c29;
+	white-space: nowrap;
+	pointer-events: none;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+	animation: band-label-in 0.2s ease-out;
+}
+
+.htl-band-label strong {
+	font-size: 1rem;
+	color: #f8fafc;
+}
+
+.htl-band-label span {
+	font-family: var(--font-geist-mono);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.htl-band-label--academic {
+	color: #a78bfa;
+}
+
+.htl-band-label--job {
+	color: #22d3ee;
+}
+
+@keyframes band-label-in {
+	from {
+		opacity: 0;
+		margin-top: 0.375rem;
+	}
 }
 
 .htl-path {
 	position: absolute;
+	/* Por cima das faixas: deixa o ponteiro chegar a elas */
+	pointer-events: none;
 	inset: 0;
 	width: 100%;
 	height: 100%;
@@ -1154,7 +1292,8 @@ html:not(.scenes-ready) .page-root {
 .htl-item .timeline-card {
 	position: absolute;
 	left: 0;
-	top: 2.25rem;
+	/* Abaixo das faixas (até duas raias) */
+	top: 3.5rem;
 	width: 24rem;
 	opacity: 0.3;
 	transform: translate(-50%, 1.5rem);
@@ -1162,6 +1301,17 @@ html:not(.scenes-ready) .page-root {
 		opacity 0.6s ease-out,
 		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
 		border-color 0.4s ease-out;
+}
+
+/* Passar o mouse na faixa: a estação e o card do item se destacam */
+.htl-item[data-band-hover] .htl-dot {
+	border-color: #f8fafc;
+	box-shadow: 0 0 0 5px rgba(248, 250, 252, 0.12), 0 0 14px 2px rgba(153, 246, 255, 0.5);
+}
+
+.htl-item[data-band-hover] .timeline-card {
+	opacity: 1;
+	border-color: #6d62e8;
 }
 
 .htl-item.is-active .timeline-card {

@@ -181,7 +181,7 @@ A densidade é baixa e generosa: tipografia grande, muito respiro e um objeto ce
 Paleta noturna: fundos índigo quase pretos, ciano como luz principal, violeta como segunda voz, e superfícies índigo profundas para blocos e cartões.
 
 ### Primary
-- **Ciano Sinal** (signal-cyan, #22d3ee): o nome "Gabriel", títulos de seção (Sobre mim, O que eu faço, Projetos, Tecnologias, Meu Currículo, Contato), os tracinhos de progresso do planeta e os pontos do carrossel.
+- **Ciano Sinal** (signal-cyan, #22d3ee): o nome "Gabriel", títulos de seção (Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato), os tracinhos de progresso do planeta e os pontos do carrossel.
 - **Ciano Suave** (signal-cyan-soft, #67e8f9): links dentro do texto (sublinhados em ciano a 40%, sublinhado pleno no hover), o e-mail do Contato e o hover de links discretos.
 - **Gelo** (ice-glow, #a5f3fc / halo-ice, #99f6ff): contornos e brilhos frios — borda do planeta, foco dos blocos, anel de fótons, contador de ano da linha do tempo.
 
@@ -242,7 +242,7 @@ Cobalto (#053eb0), Azure (#016bd6), Violeta Elétrico (#9a01d6), Ameixa (#5f0b81
 - **Seções com objeto celeste** (Sobre mim, O que eu faço, Contato): grid de duas colunas no desktop — texto e objeto. No celular vira uma coluna; no Sobre mim a estrela some, no planeta e no buraco negro o objeto vem **antes** do texto, menor.
 - **Esteira de tecnologias:** sai do `.wrapper` e ocupa 118vw, inclinada, com as bordas esmaecidas.
 - **Ritmo vertical:** 6–8rem de padding por seção no desktop, 5rem no mobile.
-- **Ordem das seções:** Home → Sobre mim → O que eu faço → Projetos → Tecnologias → Currículo (linha do tempo + certificados) → Contato → rodapé.
+- **Ordem das seções:** Home → Sobre mim → O que eu faço → Projetos → Tecnologias → Minha jornada (trajetória + certificados) → Contato → rodapé.
 - **Breakpoints:** Tailwind `sm` 640px, `md` 768px e `lg` 1024px (onde as cenas fixas passam a existir), mais 1430px (hero empilha) e 1300px (navegação vira gaveta).
 - **Botões:** em linha no desktop, largura pelo conteúdo; empilhados com 100% de largura no mobile.
 
@@ -287,7 +287,7 @@ Táteis e confiantes, sempre um `<a>` real (nova aba, `mailto:` ou `download`).
 - **Certificado:** moldura índigo de 0.75rem de padding e 1rem de raio; a imagem fica escurecida em repouso (brilho 72%) para o papel claro não ofuscar o céu e acende no hover/foco, que também levanta a moldura 4px.
 
 ### Navigation
-- **Header:** barra fixa de 5rem em Noite de Constelação, nome à esquerda e links em linha à direita (Home, Sobre mim, O que faço, Projetos, Tecnologias, Currículo, Contato). Item ativo em Roxo Órbita com scale 1.05. Barra de progresso em gradiente sob o header.
+- **Header:** barra fixa de 5rem em Noite de Constelação, nome à esquerda e links em linha à direita (Home, Sobre mim, O que faço, Projetos, Tecnologias, Jornada, Contato). Item ativo em Roxo Órbita com scale 1.05. Barra de progresso em gradiente sob o header.
 - **Mobile (<1300px):** botão hambúrguer em menu-indigo abre uma gaveta lateral.
 
 ### Céu do site (`SpaceCanvas`, assinatura)
@@ -305,8 +305,8 @@ Três faixas de blocos ("teclas") numa esteira inclinada (−5°) em perspectiva
 - **Faixas secundárias:** as demais tecnologias em blocos menores (4rem), logos em cinza a 75% e nome em Geist Mono apagado; a cor volta no hover/foco.
 - **Movimento:** velocidade constante, faixas em sentidos alternados, pausa no hover/foco e fora da tela. A rolagem não interfere.
 
-### Trajetória de missão (`Timeline`, Currículo)
-- **Desktop:** cena fixa; uma sonda com rastro percorre uma curva de missão (sobe até um apogeu e desce), com a rota planejada tracejada e o trecho percorrido aceso. Cada ano é uma estação na curva, com o cartão embaixo; a estação ativa ganha anel e núcleo. O relógio "Ano" fica acima, em Geist 800 com contorno gelo (`clamp(4.5rem, 8vw, 8rem)`); o contorno vem de um filtro SVG (dilatação menos a forma), não de `text-stroke`, que mostraria as sobreposições dos traços da fonte variável.
+### Trajetória de missão (`Timeline`, Minha jornada)
+- **Desktop:** cena fixa; uma sonda com rastro percorre uma curva de missão (sobe até um apogeu e desce), com a rota planejada tracejada e o trecho percorrido aceso. Cada item da jornada é uma estação na curva (posição pela data, com espaço mínimo entre estações), com o cartão embaixo; a estação ativa ganha anel e núcleo. Períodos longos ou em andamento ganham uma faixa que é um desvio da curva: sai da estação de início numa rampa suave, corre paralela abaixo dela (violeta para formação, ciano para trabalho, em raias quando se sobrepõem) e volta à curva na data final, onde fica um ponto; a em andamento não volta e esmaece na ponta. Acende no trecho já percorrido. Ao passar o mouse, a faixa engrossa, um rótulo com o título e o período segue o ponteiro e o card do item se destaca. O relógio "Ano" fica na linha do título, com o rótulo ao lado do número. O cartão mostra período (com a etiqueta "atual" quando em andamento), título, papel, local, resumo, tipo e, quando há detalhes, um "Ver mais" que abre um painel de leitura crescendo a partir do cartão. O relógio "Ano" fica acima, em Geist 800 com contorno gelo (`clamp(4.5rem, 7vw, 7rem)`); o contorno vem de um filtro SVG (dilatação menos a forma), não de `text-stroke`, que mostraria as sobreposições dos traços da fonte variável.
 - **Celular:** trilho vertical tracejado.
 - Os **certificados** vêm logo depois, fora da cena fixa, num carrossel Embla (dois lado a lado no desktop, um por vez no celular, sem autoplay, controles só quando há o que rolar).
 
@@ -329,7 +329,7 @@ A página é **um filme**: a rolagem é a barra de tempo e cada seção é uma c
 | 3. O que eu faço | chegada + fixa ~320% | O planeta (o mesmo de casa), o título e o primeiro serviço chegam enquanto a seção sobe; preso, o planeta gira parada a parada e o painel troca. |
 | 4. Projetos | fixa, 30% por projeto + 10% | O céu escurece, a lente vai de astro em astro descobrindo cada um, e no fim se afasta para o panorama. |
 | 5. Tecnologias | sem pin | O título chega desfocado e as faixas da esteira entram uma vez, de lados opostos. |
-| 6. Currículo | fixa | A sonda percorre a trajetória e o relógio marca o ano de cada estação; os certificados vêm depois. |
+| 6. Minha jornada | fixa | A sonda percorre a trajetória e o relógio marca o ano de cada estação; os certificados vêm depois. |
 | 7. Contato | sem pin | As estrelas são puxadas ao centro e o buraco negro cresce do fundo até o tamanho final. |
 
 - **Cenas fixas suaves:** nenhuma cena trava ou solta de uma vez. Ao entrar no pin o conteúdo desacelera até parar, e ao sair acelera até a velocidade da rolagem (`softPin`).

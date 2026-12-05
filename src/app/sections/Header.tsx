@@ -10,7 +10,7 @@ const NAV_ITEMS = [
 	{ anchor: "services", label: "O que faço" },
 	{ anchor: "projects", label: "Projetos" },
 	{ anchor: "technologies", label: "Tecnologias" },
-	{ anchor: "curriculum", label: "Currículo" },
+	{ anchor: "journey", label: "Jornada" },
 	{ anchor: "contact", label: "Contato" },
 ];
 

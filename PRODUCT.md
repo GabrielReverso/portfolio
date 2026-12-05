@@ -27,7 +27,7 @@ Desenvolvedor que atua nas três frentes — mobile (React Native), web (React /
 
 ## Operating Context
 
-- Página única (single-page) com navegação por âncoras: Home, Sobre mim, Tecnologias, Projetos, Currículo, Contato.
+- Página única (single-page) com navegação por âncoras: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Jornada, Contato.
 - Os detalhes de cada projeto abrem em modal a partir de cards expansíveis.
 - Ações de conversão existentes: abrir LinkedIn, abrir GitHub, baixar currículo em PDF, abrir e-mail.
 - Visitado tanto em desktop quanto em celular (recrutadores e clientes abrem links pelo LinkedIn no telefone).

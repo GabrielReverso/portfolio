@@ -1,27 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import FontelloIcon from "./shared/FontelloIcon";
+import { dateValue, formatPeriod, JourneyEntry } from "@/app/content/journey";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
 import softPin from "@/app/utils/softPin";
+import { buildAxis } from "./timeline/axis";
+import { bandPath, bandY } from "./timeline/band";
 import { trajectoryPath, trajectoryPoint, trajectoryY } from "./timeline/trajectory";
 
-export interface Milestone {
-	type: "academic" | "job";
-	title: string;
-	description: string;
-	start: number;
-	end: number;
-	local?: string;
-}
-
 interface Props {
-	milestones: Milestone[];
+	/** Itens em ordem de início (como vem de `content/journey`) */
+	entries: JourneyEntry[];
+	/** "Ver mais": abre o painel do item a partir do card */
+	onOpen: (entry: JourneyEntry, origin: HTMLElement) => void;
 }
 
-/** Ano no início e no fim do trilho horizontal (margem de meio ano) */
-const RAIL_FROM = 2017.5;
-const RAIL_TO = 2025.5;
+/** Ano (inteiro) de uma data da jornada */
+const yearOf = (date: string, edge: "start" | "end") => Math.floor(dateValue(date, edge));
 
 /**
  * A trajetória é desenhada num viewBox fixo esticado sobre o trilho
@@ -31,27 +27,44 @@ const RAIL_TO = 2025.5;
 const VIEW = 1000;
 const PATH = trajectoryPath(VIEW, VIEW);
 
-function MilestoneCard({ m }: { m: Milestone }) {
+/** O painel só existe quando há o que mostrar além do card */
+export function hasDetails(entry: JourneyEntry) {
+	return Boolean(entry.details?.length || entry.highlights?.length || entry.stack?.length || entry.links?.length);
+}
+
+function JourneyCard({ entry, onOpen }: { entry: JourneyEntry; onOpen: Props["onOpen"] }) {
 	return (
 		<article className="timeline-card">
 			<p className="timeline-card__period">
-				<time>{m.start}</time>
-				{m.end !== m.start && (
-					<>
-						{" – "}
-						<time>{m.end}</time>
-					</>
+				{formatPeriod(entry)}
+				{!entry.end && <span className="timeline-card__now">atual</span>}
+			</p>
+			<h3 className="text-2xl font-bold text-cyan-500">{entry.title}</h3>
+			<p className="text-lg font-bold mt-1">{entry.role}</p>
+			{entry.place && <p className="text-base text-slate-300">{entry.place}</p>}
+			<p className="text-base text-slate-300 mt-3">{entry.summary}</p>
+			<div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+				<p className="timeline-card__type">
+					<FontelloIcon name={entry.kind === "academic" ? "icon-graduation-cap" : "icon-briefcase"} />
+					{entry.kind === "academic" ? "Acadêmico" : "Profissional"}
+				</p>
+				{hasDetails(entry) && (
+					<button
+						type="button"
+						aria-haspopup="dialog"
+						className="timeline-card__more"
+						onClick={(ev) => {
+							const card = ev.currentTarget.closest<HTMLElement>(".timeline-card");
+							if (card) onOpen(entry, card);
+						}}
+					>
+						Ver mais<span className="sr-only">: {entry.title}</span>
+						<svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+							<path d="M6 3.5 10.5 8 6 12.5" />
+						</svg>
+					</button>
 				)}
-			</p>
-			<h3 className="text-2xl font-bold text-cyan-600">{m.title}</h3>
-			<p className="text-lg font-bold mt-1">{m.description}</p>
-			{m.local && <p className="text-base text-slate-300 mt-2">{m.local}</p>}
-			<p className="timeline-card__type">
-				<FontelloIcon
-					name={m.type === "academic" ? "icon-graduation-cap" : "icon-briefcase"}
-				/>
-				{m.type === "academic" ? "Acadêmico" : "Profissional"}
-			</p>
+			</div>
 		</article>
 	);
 }
@@ -59,18 +72,78 @@ function MilestoneCard({ m }: { m: Milestone }) {
 /**
  * Linha do tempo guiada pela rolagem, em dois modos:
  * - desktop (com movimento): o palco ancestral `data-timeline-stage` fica
- *   fixo e a rolagem percorre uma trajetória de missão de 2018 a 2025 (um
- *   arco, `timeline/trajectory.ts`): uma sonda vai na ponta do trecho
- *   percorrido, sempre no centro da tela, o relógio de missão no alto conta
- *   o ano e cada marco acende quando a sonda passa pela estação dele;
+ *   fixo e a rolagem percorre uma trajetória de missão (um arco,
+ *   `timeline/trajectory.ts`) do primeiro ao último item: uma sonda vai na
+ *   ponta do trecho percorrido, sempre no centro da tela, o relógio de missão
+ *   no alto conta o ano e cada marco acende quando a sonda passa pela estação
+ *   dele. Períodos longos (cursos, estágio) são faixas ao longo da curva; o
+ *   eixo (`timeline/axis.ts`) vem dos dados, para qualquer quantidade de itens;
  * - celular: trilho vertical que acompanha o centro da tela;
  * - movimento reduzido: trilho vertical completo, todos os marcos acesos.
  * O modo exibido é decidido por CSS com as mesmas media queries.
  */
-export default function Timeline({ milestones }: Props) {
+export default function Timeline({ entries, onOpen }: Props) {
 	const rootRef = useRef<HTMLDivElement>(null);
-	const [year, setYear] = useState(milestones[0]?.start ?? 0);
-	const [bigYear, setBigYear] = useState(milestones[0]?.start ?? 0);
+	const axis = useMemo(() => buildAxis(entries), [entries]);
+	const firstYear = entries.length ? yearOf(entries[0].start, "start") : 0;
+	const lastYear = Math.max(firstYear, ...entries.map((e) => yearOf(e.end ?? e.start, e.end ? "end" : "start")));
+	const [year, setYear] = useState(firstYear);
+	const [bigYear, setBigYear] = useState(firstYear);
+	// Tamanho do trilho (px): as faixas são desenhadas em pixels, para as
+	// rampas e a distância da curva não esticarem com o trilho
+	const [rail, setRail] = useState<{ w: number; h: number } | null>(null);
+	const progress = useRef(0);
+	const [hover, setHover] = useState<string | null>(null);
+	const labelRef = useRef<HTMLParagraphElement>(null);
+	const labelPos = useRef({ x: 0, y: 0 });
+
+	useEffect(() => {
+		const el = rootRef.current?.querySelector<HTMLElement>(".htl-rail");
+		if (!el) return;
+		const measure = () =>
+			setRail(el.offsetWidth && el.offsetHeight ? { w: el.offsetWidth, h: el.offsetHeight } : null);
+		const observer = new ResizeObserver(measure);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
+	const bands = useMemo(
+		() =>
+			rail
+				? axis.items.flatMap(({ entry, band }) =>
+						band
+							? [
+									{
+										entry,
+										band,
+										d: bandPath(band, rail.w, rail.h),
+										end: band.ongoing
+											? null
+											: { x: band.to * rail.w, y: bandY(band, band.to * rail.w, rail.w, rail.h) },
+									},
+								]
+							: []
+					)
+				: [],
+		[axis, rail]
+	);
+	const hoverBand = bands.find((b) => b.entry.slug === hover);
+
+	/** Passar o mouse numa faixa: o rótulo do item segue o ponteiro sobre ela */
+	const showBand = (slug: string, clientX: number) => {
+		const el = rootRef.current?.querySelector<HTMLElement>(".htl-rail");
+		const item = bands.find((b) => b.entry.slug === slug);
+		if (!el || !item || !rail) return;
+		const from = item.band.from * rail.w;
+		const to = item.band.to * rail.w;
+		const x = gsap.utils.clamp(from, to, clientX - el.getBoundingClientRect().left);
+		labelPos.current = { x, y: bandY(item.band, x, rail.w, rail.h) };
+		if (labelRef.current) {
+			labelRef.current.style.left = `${labelPos.current.x}px`;
+			labelRef.current.style.top = `${labelPos.current.y}px`;
+		}
+		if (hover !== slug) setHover(slug);
+	};
 
 	useGSAP(
 		() => {
@@ -112,6 +185,8 @@ export default function Timeline({ milestones }: Props) {
 						// Sonda na ponta do percorrido; os marcos já passados acendem
 						const travel = (p: number) => {
 							const tip = trajectoryPoint(p, rail.offsetWidth, rail.offsetHeight);
+								progress.current = p;
+								root.querySelector(".htl-bands-clip")?.setAttribute("width", (p * rail.offsetWidth).toFixed(1));
 							gsap.set(probe, { x: tip.x, y: tip.y, rotation: tip.angle });
 							traveled.setAttribute("width", (p * VIEW).toFixed(1));
 							railItems.forEach((el) => {
@@ -132,13 +207,7 @@ export default function Timeline({ milestones }: Props) {
 								invalidateOnRefresh: true,
 								onUpdate: (self) => {
 									const p = self.progress;
-									const current = gsap.utils.clamp(
-										milestones[0].start,
-										RAIL_TO - 0.5,
-										// floor: o ano vira junto com o marco que acende
-										Math.floor(RAIL_FROM + p * (RAIL_TO - RAIL_FROM))
-									);
-									setBigYear(current);
+									setBigYear(gsap.utils.clamp(firstYear, lastYear, axis.yearAt(p)));
 									travel(p);
 								},
 								// Recarregar no meio da cena: a sonda já nasce no lugar
@@ -168,11 +237,11 @@ export default function Timeline({ milestones }: Props) {
 									scrub: true,
 									onUpdate: (self) => {
 										const reached = self.progress * vertical.offsetHeight;
-										let current = milestones[0].start;
+										let current = firstYear;
 										verticalItems.forEach((el, i) => {
 											const passed = dotOffset(el) <= reached;
 											el.classList.toggle("is-active", passed);
-											if (passed) current = milestones[i].start;
+											if (passed) current = yearOf(entries[i].start, "start");
 										});
 										setYear(current);
 									},
@@ -224,10 +293,10 @@ export default function Timeline({ milestones }: Props) {
 				<span aria-hidden="true" className="timeline-tip">
 					<span className="timeline-tip__year">{year}</span>
 				</span>
-				{milestones.map((m) => (
-					<li key={m.title} data-milestone className="timeline-item">
+				{entries.map((entry) => (
+					<li key={entry.slug} data-milestone className="timeline-item">
 						<span aria-hidden="true" className="timeline-dot" />
-						<MilestoneCard m={m} />
+						<JourneyCard entry={entry} onOpen={onOpen} />
 					</li>
 				))}
 			</ol>
@@ -258,7 +327,73 @@ export default function Timeline({ milestones }: Props) {
 				</div>
 				<div className="htl-viewport">
 					<div className="htl-track">
-						<div className="htl-rail">
+						<div className="htl-rail" style={{ "--rail-units": axis.units.toFixed(3) } as CSSProperties}>
+							{/* Faixas dos períodos longos: desvios abaixo da curva (uma raia
+							    por sobreposição no tempo), acesos junto com o percorrido */}
+							{rail && (
+								<svg
+									aria-hidden="true"
+									className="htl-bands"
+									viewBox={`0 0 ${rail.w} ${rail.h}`}
+								>
+									<defs>
+										<clipPath id="htl-bands-traveled">
+											<rect className="htl-bands-clip" x="0" y={-rail.h} width={progress.current * rail.w} height={rail.h * 3} />
+										</clipPath>
+									</defs>
+									{bands.map(({ entry, band, d, end }) => (
+										<g
+											key={entry.slug}
+											className={`htl-band htl-band--${entry.kind}${hover === entry.slug ? " is-hover" : ""}`}
+										>
+											{band.ongoing && (
+												// Em andamento: a faixa some aos poucos no fim do trilho
+												<linearGradient
+													id={`htl-band-fade-${entry.slug}`}
+													gradientUnits="userSpaceOnUse"
+													x1={Math.max(band.from, band.to - 0.06) * rail.w}
+													x2={band.to * rail.w}
+													y1="0"
+													y2="0"
+												>
+													<stop offset="0" stopColor="currentColor" />
+													<stop offset="1" stopColor="currentColor" stopOpacity="0" />
+												</linearGradient>
+											)}
+											{(["dim", "lit"] as const).map((layer) => (
+												<g
+													key={layer}
+													className={`htl-band__${layer}`}
+													clipPath={layer === "lit" ? "url(#htl-bands-traveled)" : undefined}
+												>
+													<path d={d} stroke={band.ongoing ? `url(#htl-band-fade-${entry.slug})` : "currentColor"} />
+													{/* Fim do período: o ponto onde a faixa volta à curva */}
+													{end && <circle cx={end.x} cy={end.y} r="4.5" />}
+												</g>
+											))}
+											{/* Área de passar o mouse, mais larga que o traço */}
+											<path
+												d={d}
+												className="htl-band__hit"
+												onPointerEnter={(ev) => showBand(entry.slug, ev.clientX)}
+												onPointerMove={(ev) => showBand(entry.slug, ev.clientX)}
+												onPointerLeave={() => setHover(null)}
+											/>
+										</g>
+									))}
+								</svg>
+							)}
+							{hoverBand && (
+								<p
+									ref={labelRef}
+									aria-hidden="true"
+									className={`htl-band-label htl-band-label--${hoverBand.entry.kind}`}
+									style={{ left: labelPos.current.x, top: labelPos.current.y }}
+								>
+									<strong>{hoverBand.entry.title}</strong>
+									<span>{formatPeriod(hoverBand.entry)}</span>
+								</p>
+							)}
 							<svg
 								aria-hidden="true"
 								className="htl-path"
@@ -286,21 +421,19 @@ export default function Timeline({ milestones }: Props) {
 								<span className="htl-probe__core" />
 							</span>
 							<ol className="htl-list">
-								{milestones.map((m) => {
-									const at = (m.start - RAIL_FROM) / (RAIL_TO - RAIL_FROM);
-									return (
-										<li
-											key={m.title}
-											data-milestone
-											data-at={at}
-											className="htl-item"
-											style={{ left: `${at * 100}%`, top: `${trajectoryY(at) * 100}%` }}
-										>
-											<span aria-hidden="true" className="htl-dot" />
-											<MilestoneCard m={m} />
-										</li>
-									);
-								})}
+								{axis.items.map(({ entry, u }) => (
+									<li
+										key={entry.slug}
+										data-milestone
+										data-at={u}
+										className="htl-item"
+										data-band-hover={hover === entry.slug || undefined}
+										style={{ left: `${(u * 100).toFixed(3)}%`, top: `${(trajectoryY(u) * 100).toFixed(3)}%` }}
+									>
+										<span aria-hidden="true" className="htl-dot" />
+										<JourneyCard entry={entry} onOpen={onOpen} />
+									</li>
+								))}
 							</ol>
 						</div>
 					</div>

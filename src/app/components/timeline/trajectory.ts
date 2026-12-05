@@ -1,5 +1,5 @@
 /**
- * Trajetória da linha do tempo do Currículo (desktop): um arco de lançamento,
+ * Trajetória da linha do tempo da jornada (desktop): um arco de lançamento,
  * sem React e sem DOM. `u` vai de 0 (início do trilho, à esquerda) a 1 (fim,
  * à direita); alturas são frações da altura do trilho (0 = topo).
  *
@@ -9,7 +9,7 @@
  */
 
 /** Altura no início (sobe já inclinada, como num lançamento) */
-const START = 0.5;
+const START = 0.4;
 /** Altura do ápice e onde ele fica */
 const APEX = 0.12;
 const APEX_AT = 0.55;

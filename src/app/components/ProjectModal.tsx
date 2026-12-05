@@ -1,15 +1,12 @@
 "use client";
 
 import { YouTubeEmbed } from "@next/third-parties/google";
-import SimpleBar from "simplebar-react";
-import "simplebar-react/dist/simplebar.min.css";
 import Image from "next/image";
-import { Fragment, ReactNode, useEffect, useRef } from "react";
-import FontelloIcon from "./shared/FontelloIcon";
+import { ReactNode } from "react";
 import ExternalLink from "./shared/ExternalLink";
+import MorphDialog from "./shared/MorphDialog";
+import RichText from "./shared/RichText";
 import { Project, ProjectBlock } from "@/app/content/projects";
-import { gsap, Flip } from "@/app/utils/gsap";
-import useReducedMotion from "@/app/utils/hooks/UseReducedMotion";
 
 interface ModalProps {
 	project: Project | null;
@@ -19,109 +16,19 @@ interface ModalProps {
 }
 
 export default function ProjectModal({ project, origin, onClose }: ModalProps) {
-	const dialogRef = useRef<HTMLDialogElement>(null);
-	const morphRef = useRef<HTMLDivElement>(null);
-	const contentRef = useRef<HTMLDivElement>(null);
-	const reducedMotion = useReducedMotion();
-
-	useEffect(() => {
-		const dialog = dialogRef.current;
-		if (!dialog) return;
-
-		if (project && !dialog.open) {
-			dialog.showModal();
-			// O painel é o mesmo para todos os projetos: cada um abre do topo
-			// (depois de aberto; fechado, o dialog não tem caixa para rolar)
-			contentRef.current?.closest(".simplebar-content-wrapper")?.scrollTo(0, 0);
-			document.body.style.overflowY = "hidden";
-
-			if (!reducedMotion && morphRef.current) {
-				const tl = gsap.timeline();
-				if (origin) {
-					// Painel parte do tamanho/posição da estrela clicada
-					const fromVars = Flip.fit(morphRef.current, origin, {
-						scale: true,
-						getVars: true,
-					}) as gsap.TweenVars;
-					tl.from(morphRef.current, {
-						...fromVars,
-						duration: 0.7,
-						ease: "expo.out",
-						clearProps: "transform",
-					});
-				}
-				tl.from(
-					contentRef.current,
-					{ autoAlpha: 0, y: 16, duration: 0.4, ease: "power2.out" },
-					origin ? "-=0.35" : 0
-				);
-			}
-		} else if (!project && dialog.open) {
-			dialog.close();
-		}
-	}, [project, origin, reducedMotion]);
-
-	const handleClose = () => {
-		document.body.style.overflowY = "auto";
-		onClose();
-	};
-
 	return (
-		<dialog
-			ref={dialogRef}
-			aria-labelledby="project-modal-title"
-			onClose={handleClose}
-			onClick={(ev) => {
-				// Clique fora do painel (na área do próprio dialog) fecha o modal
-				if (ev.target === ev.currentTarget) dialogRef.current?.close();
-			}}
-			className="project-dialog"
+		<MorphDialog
+			open={project !== null}
+			origin={origin}
+			title={project?.name}
+			titleId="project-modal-title"
+			closeLabel="Fechar projeto"
+			onClose={onClose}
+			contentClassName="flex flex-col px-5 md:px-10 lg:px-24 pb-10"
 		>
-			<div
-				ref={morphRef}
-				className="w-[94%] h-[92%] md:w-[80%] md:h-[85%] max-w-6xl"
-			>
-				<div className="relative minimalistic animated-shadow flex flex-col w-full h-full rounded-2xl bg-[#0f0c29]">
-					<header className="flex items-center justify-between gap-4 px-5 md:px-10 pt-4 pb-3">
-						<h2
-							id="project-modal-title"
-							className="font-bold text-3xl md:text-5xl text-cyan-400"
-						>
-							{project?.name}
-						</h2>
-						<button
-							type="button"
-							onClick={() => dialogRef.current?.close()}
-							aria-label="Fechar projeto"
-							className="flex items-center justify-center size-12 shrink-0 rounded-xl hover:bg-[#251f57] transition-colors"
-						>
-							<FontelloIcon
-								name={"icon-cancel"}
-								classStyling="text-3xl"
-							/>
-						</button>
-					</header>
-					<SimpleBar className="project-scroll flex-1 min-h-0">
-						<div
-							ref={contentRef}
-							className="flex flex-col px-5 md:px-10 lg:px-24 pb-10 modal"
-						>
-							{project && <ProjectFacts project={project} />}
-							{project?.body.map((block, i) => <Block key={i} block={block} />)}
-						</div>
-					</SimpleBar>
-					<div className="md:hidden p-3 border-t border-[#251f57]">
-						<button
-							type="button"
-							onClick={() => dialogRef.current?.close()}
-							className="h-12 w-full rounded-xl text-lg font-bold bg-[#251f57] hover:bg-[#191442] transition-colors"
-						>
-							Fechar
-						</button>
-					</div>
-				</div>
-			</div>
-		</dialog>
+			{project && <ProjectFacts project={project} />}
+			{project?.body.map((block, i) => <Block key={i} block={block} />)}
+		</MorphDialog>
 	);
 }
 
@@ -158,34 +65,6 @@ function ProjectFacts({ project }: { project: Project }) {
 				</dd>
 			</div>
 		</dl>
-	);
-}
-
-/** Texto com as marcações do conteúdo: `*Nome*` (destaque) e `[texto](url)` (link) */
-function RichText({ text }: { text: string }) {
-	const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*)/g);
-	return (
-		<>
-			{parts.map((part, i) => {
-				const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
-				if (link) {
-					return (
-						<ExternalLink key={i} href={link[2]}>
-							{link[1]}
-						</ExternalLink>
-					);
-				}
-				const strong = /^\*([^*]+)\*$/.exec(part);
-				if (strong) {
-					return (
-						<span key={i} className="project">
-							{strong[1]}
-						</span>
-					);
-				}
-				return <Fragment key={i}>{part}</Fragment>;
-			})}
-		</>
 	);
 }
 

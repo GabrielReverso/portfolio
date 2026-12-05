@@ -6,7 +6,7 @@ import AboutMe from "./sections/AboutMe";
 import Services from "./sections/Services";
 import Technologies from "./sections/Technologies";
 import Projects from "./sections/Projects";
-import Curriculum from "./sections/Curriculum";
+import Journey from "./sections/Journey";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import SpaceCanvas from "./components/SpaceCanvas";
@@ -41,7 +41,7 @@ export default function Home() {
 					<Services />
 					<Projects />
 					<Technologies />
-					<Curriculum />
+					<Journey />
 					<Contact />
 				</main>
 				<Footer />
