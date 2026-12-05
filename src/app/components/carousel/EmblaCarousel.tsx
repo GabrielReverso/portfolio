@@ -9,7 +9,7 @@ import {
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import ExternalLink from "../shared/ExternalLink";
-import { Certificate } from "./certificate-array";
+import type { Certificate } from "../../content/certificates";
 
 type PropType = {
 	slides: Certificate[];

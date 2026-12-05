@@ -10,6 +10,6 @@ export interface SiteContact {
 	linkedin: string;
 	/** Perfil do GitHub, `https://…` */
 	github: string;
-	/** Caminho público do currículo em PDF (ex.: `/curriculo.pdf`) */
+	/** Caminho público do currículo em PDF (`public/`, conferido no build) */
 	resume: string;
 }

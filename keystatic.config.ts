@@ -11,8 +11,6 @@ const SAFE_LINK = /^(https:\/\/\S+|mailto:\S+)$/;
 /** Perfis (LinkedIn, GitHub): só https */
 const HTTPS_LINK = /^https:\/\/\S+$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-/** Caminho público de um PDF na pasta `public/` */
-const PDF_PATH = /^\/[^\s]+\.pdf$/;
 
 /** Logo de tecnologia (escolhido entre os que existem no código) e link do site dela */
 const techItem = fields.object({
@@ -57,14 +55,40 @@ export default config({
 					description: "Endereço completo, começando com https://",
 					validation: { isRequired: true, pattern: { regex: HTTPS_LINK, message: "Use um endereço https://" } },
 				}),
-				resume: fields.text({
-					label: "Currículo (caminho do PDF)",
-					description: "Caminho do arquivo na pasta public, ex.: /curriculo.pdf",
-					validation: {
-						isRequired: true,
-						pattern: { regex: PDF_PATH, message: "Comece com / e termine em .pdf" },
-					},
+				resume: fields.file({
+					label: "Currículo (PDF)",
+					description: "Envie o PDF (até 5 MB). Um novo envio substitui o anterior.",
+					directory: "public",
+					publicPath: "/",
+					validation: { isRequired: true },
 				}),
+			},
+		}),
+		certificates: singleton({
+			label: "Certificados",
+			path: "content/certificates",
+			schema: {
+				items: fields.array(
+					fields.object({
+						image: fields.image({
+							label: "Imagem do certificado",
+							description: "PNG, JPEG ou WebP, até 2 MB",
+							directory: "public/content/certificates",
+							publicPath: "/content/certificates/",
+							validation: { isRequired: true },
+						}),
+						description: fields.text({
+							label: "Descrição",
+							description: 'Ex.: "Curso introdutório de React 18"',
+							validation: { isRequired: true },
+						}),
+					}),
+					{
+						label: "Certificados",
+						description: "A ordem daqui é a ordem no carrossel.",
+						itemLabel: (props) => props.fields.description.value,
+					}
+				),
 			},
 		}),
 		services: singleton({

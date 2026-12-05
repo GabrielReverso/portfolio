@@ -4,6 +4,7 @@ import {
 	MAX_IMAGE_BYTES,
 	MAX_PDF_BYTES,
 	assertPdf,
+	assertSafeRelativePath,
 	assertSimpleFilename,
 	inspectImage,
 } from "../src/app/content/files/index.ts";
@@ -26,6 +27,17 @@ test("nomes que escapam da pasta ou são estranhos são recusados", () => {
 	for (const bad of ["", "../x", "a/b", "a\\b", ".env", "x\0.png", "..", "/etc/passwd", "C:\\x.png", "a/../b"]) {
 		assert.throws(() => assertSimpleFilename(bad), undefined, JSON.stringify(bad));
 	}
+});
+
+test("caminhos relativos do Keystatic (com subpastas) passam", () => {
+	for (const ok of ["a.webp", "items/0/image.webp", "blocks/0/value/images/1.webp", "codap/capa.webp"]) {
+		assert.equal(assertSafeRelativePath(ok), ok);
+	}
+});
+
+test("caminhos que escapam da pasta são recusados", () => {
+	const bad = ["", "/abs.png", "../x.png", "a/../b.png", "a//b.png", "a/./b.png", "a/.env", ".env", "a\\b.png", "a/b\u0000.png", "a/"];
+	for (const path of bad) assert.throws(() => assertSafeRelativePath(path), undefined, JSON.stringify(path));
 });
 
 test("imagens reais são aceitas, com as dimensões do arquivo", () => {

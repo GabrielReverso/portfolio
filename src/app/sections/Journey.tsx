@@ -3,12 +3,15 @@ import Timeline from "../components/Timeline";
 import JourneyModal from "../components/JourneyModal";
 import Carousel from "../components/carousel/Carousel";
 import { JourneyEntry } from "../content/journey";
+import type { Certificate } from "../content/certificates";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
 interface Props {
 	/** Itens em ordem de início (vêm de `content/journey`) */
 	entries: JourneyEntry[];
+	/** Certificados do carrossel (vêm de `content/certificates`); vazio esconde o bloco */
+	certificates: Certificate[];
 }
 
 /**
@@ -16,7 +19,7 @@ interface Props {
  * missão (dados em `content/journey`, editados no Keystatic), com o painel "Ver mais" de cada item,
  * e os certificados logo depois.
  */
-export default function Journey({ entries }: Props) {
+export default function Journey({ entries, certificates }: Props) {
 	const journeyRef = useHeaderAnchor("journey");
 	const stageRef = useRef<HTMLDivElement>(null);
 	const [open, setOpen] = useState<{ entry: JourneyEntry; origin: HTMLElement } | null>(null);
@@ -83,15 +86,17 @@ export default function Journey({ entries }: Props) {
 
 				{/* Fora do palco: a linha do tempo prende o palco no desktop, e o
 				    bloco ficaria grudado na base da tela durante a cena */}
-				<div className="certificates wrapper w-full !h-auto pt-8 md:pt-12 pb-20 md:pb-28">
-						<h3 className="text-3xl md:text-4xl font-bold text-slate-50 mb-2">
-							Certificados
-						</h3>
-						<p className="text-lg md:text-xl text-slate-300 mb-10">
-							Cursos que complementam a formação
-						</p>
-						<Carousel />
-				</div>
+				{certificates.length > 0 && (
+					<div className="certificates wrapper w-full !h-auto pt-8 md:pt-12 pb-20 md:pb-28">
+							<h3 className="text-3xl md:text-4xl font-bold text-slate-50 mb-2">
+								Certificados
+							</h3>
+							<p className="text-lg md:text-xl text-slate-300 mb-10">
+								Cursos que complementam a formação
+							</p>
+							<Carousel slides={certificates} />
+					</div>
+				)}
 			</section>
 			<JourneyModal entry={open?.entry ?? null} origin={open?.origin ?? null} onClose={() => setOpen(null)} />
 		</div>

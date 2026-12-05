@@ -12,6 +12,7 @@ import Footer from "./sections/Footer";
 import type { JourneyEntry } from "./content/journey";
 import type { SiteContact } from "./content/contact";
 import type { Service } from "./components/planet/services";
+import type { Certificate } from "./content/certificates";
 import type { TechItem } from "./content/technologies";
 import SpaceCanvas from "./components/SpaceCanvas";
 import SmoothScroll from "./components/SmoothScroll";
@@ -27,9 +28,11 @@ interface Props {
 	services: Service[];
 	/** Tecnologias da faixa, lidas do CMS no servidor (`content/technologies`) */
 	technologies: { main: TechItem[]; rows: TechItem[][] };
+	/** Certificados do carrossel, lidos do CMS no servidor (`content/certificates`) */
+	certificates: Certificate[];
 }
 
-export default function HomePage({ journey, contact, services, technologies }: Props) {
+export default function HomePage({ journey, contact, services, technologies, certificates }: Props) {
 	// Os efeitos das seções rodam antes deste: com as cenas montadas e o céu
 	// já desenhado (um quadro depois), a página pode aparecer sem o "flash"
 	// do HTML cru (Sobre mim sobreposto ao hero, fundo sem estrelas)
@@ -56,7 +59,7 @@ export default function HomePage({ journey, contact, services, technologies }: P
 					<Services services={services} />
 					<Projects contact={contact} />
 					<Technologies main={technologies.main} rows={technologies.rows} />
-					<Journey entries={journey} />
+					<Journey entries={journey} certificates={certificates} />
 					<Contact contact={contact} />
 				</main>
 				<Footer />

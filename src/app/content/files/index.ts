@@ -29,6 +29,18 @@ export function assertSimpleFilename(name: string): string {
 	return name;
 }
 
+/**
+ * Caminho relativo com subpastas (como o Keystatic grava, ex.: `items/0/image.webp`):
+ * cada trecho é um nome simples, então nada escapa da pasta do campo.
+ */
+export function assertSafeRelativePath(relative: string): string {
+	if (!relative || relative.startsWith("/") || relative.endsWith("/")) {
+		throw new Error(`caminho de arquivo inválido "${relative}"`);
+	}
+	for (const part of relative.split("/")) assertSimpleFilename(part);
+	return relative;
+}
+
 /** Confere o formato (PNG, JPEG ou WebP) pelo conteúdo e devolve as dimensões */
 export function inspectImage(data: Uint8Array): ImageInfo {
 	if (data.byteLength > MAX_IMAGE_BYTES) {

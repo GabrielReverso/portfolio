@@ -1,0 +1,5 @@
+items:
+  - image: /content/certificates/items/0/image.jpg
+    description: "Curso introdutório de React 18"
+  - image: /content/certificates/items/1/image.jpg
+    description: "Curso introdutório de React Native"

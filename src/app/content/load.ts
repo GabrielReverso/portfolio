@@ -4,6 +4,8 @@ import { safeUrl } from "@/app/utils/safeUrl";
 import { dateValue, sortJourney } from "./journey";
 import type { JourneyEntry } from "./journey/types";
 import type { SiteContact } from "./contact";
+import type { Certificate } from "./certificates";
+import { readCmsImage, readCmsPdf } from "./files/disk";
 import { stationFor } from "./services";
 import { splitRows, type TechItem } from "./technologies";
 import { LOGO_NAMES, type LogoName } from "./technologies/logos";
@@ -83,12 +85,12 @@ export async function loadContact(): Promise<SiteContact> {
 	if (!safeUrl(`mailto:${email}`) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 		fail(`e-mail "${raw.email}" inválido`);
 	}
-	if (!/^\/[^\s]+\.pdf$/.test(raw.resume)) fail(`currículo "${raw.resume}" deve começar com / e terminar em .pdf`);
+	const resume = await readCmsPdf("public", "/", raw.resume, "Contato, currículo");
 	return {
 		email,
 		linkedin: profile("LinkedIn", raw.linkedin),
 		github: profile("GitHub", raw.github),
-		resume: raw.resume,
+		resume,
 	};
 }
 
@@ -160,4 +162,19 @@ export async function loadTechnologies(): Promise<{ main: TechItem[]; rows: Tech
 	const main = convert("main", raw.main);
 	const others = convert("others", raw.others);
 	return { main, rows: splitRows(others) };
+}
+
+/** Certificados do carrossel, na ordem do admin; sem certificados, a lista é vazia */
+export async function loadCertificates(): Promise<Certificate[]> {
+	const reader = createReader(process.cwd(), keystaticConfig);
+	const raw = await reader.singletons.certificates.read();
+	if (!raw) throw new Error('Certificados: o arquivo "content/certificates.yaml" não pôde ser lido');
+	return Promise.all(
+		raw.items.map(async (item, i) => {
+			const where = `Certificados, item ${i + 1} "${item.description}"`;
+			if (!item.description.trim()) throw new Error(`${where}: a descrição está vazia`);
+			const image = await readCmsImage("public/content/certificates", "/content/certificates/", item.image, where);
+			return { image, description: item.description };
+		})
+	);
 }
