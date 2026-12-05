@@ -1,6 +1,6 @@
 ---
 name: Gabriel Reverso — Portfólio
-description: Uma jornada pelo espaço — hiperespaço, estrela, planeta, constelação e buraco negro — com ciano como luz de navegação.
+description: Uma jornada pelo espaço — hiperespaço, sistema solar, planeta, observatório, trajetória e buraco negro — com ciano como luz de navegação.
 colors:
   constellation-night: "#0f0c29"
   indigo-dusk: "#302b63"
@@ -16,7 +16,7 @@ colors:
   signal-cyan-soft: "#67e8f9"
   ice-glow: "#a5f3fc"
   halo-ice: "#99f6ff"
-  action-cyan: "#0891b2"
+  action-cyan: "#0e7490"
   action-violet: "#7c3aed"
   nebula-violet: "#8b5cf6"
   lavender-glow: "#c4b5fd"
@@ -29,6 +29,7 @@ colors:
   tile-base: "#0c0b22"
   planet-indigo: "#4338ca"
   planet-deep: "#1e1b4b"
+  probe-core: "#ecfeff"
   shape-cobalt: "#053eb0"
   shape-azure: "#016bd6"
   shape-electric-violet: "#9a01d6"
@@ -71,6 +72,21 @@ typography:
     fontWeight: 400
     lineHeight: 1.25rem
     letterSpacing: "0.2em"
+  catalog-tag:
+    fontFamily: "Geist Mono, monospace"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  instrument-readout:
+    fontFamily: "Geist Mono, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  year-clock:
+    fontFamily: "Geist, sans-serif"
+    fontSize: "clamp(4.5rem, 8vw, 8rem)"
+    fontWeight: 800
+    lineHeight: 1
 rounded:
   sm: "0.5rem"
   md: "0.75rem"
@@ -142,7 +158,7 @@ components:
 
 **Creative North Star: "Jornada Espacial"**
 
-O portfólio é uma viagem pelo espaço, e a rolagem é o piloto. A página abre num céu índigo com a foto de Gabriel emoldurada por formas flutuantes e, ao primeiro movimento, mergulha em dobra espacial. Do outro lado, cada seção é uma parada da viagem: uma **estrela distante** acende no Sobre mim, um **planeta** gira mostrando o que ele faz, os projetos formam uma **constelação**, as tecnologias passam numa **esteira** de blocos, a trajetória é uma **rota** percorrida ano a ano, e o fim é um **buraco negro** — de onde um buraco de minhoca devolve o visitante ao hiperespaço do começo.
+O portfólio é uma viagem pelo espaço, e a rolagem é o piloto. A página abre num céu índigo com a foto de Gabriel emoldurada por formas flutuantes e, ao primeiro movimento, mergulha em dobra espacial. Do outro lado, cada seção é uma parada da viagem: um **sistema solar** surge no Sobre mim, e o planeta de casa vira o **planeta** que gira mostrando o que ele faz; os projetos são astros descobertos um a um pela lente de um **observatório**, as tecnologias passam numa **esteira** de blocos, a trajetória é uma **missão** que uma sonda percorre ano a ano, e o fim é um **buraco negro** — de onde um buraco de minhoca devolve o visitante ao hiperespaço do começo.
 
 O clima é **tecnológico, vibrante, acolhedor e lúdico**, cada um na sua camada: **o conteúdo é acolhedor, a moldura é tecnológica, o fundo é vibrante e o movimento é lúdico.** Texto e ações ficam sempre calmos e legíveis; a energia vive nos objetos celestes em volta deles, nunca em cima. O currículo em PDF é a versão séria e plana; o site é a de impacto.
 
@@ -170,7 +186,7 @@ Paleta noturna: fundos índigo quase pretos, ciano como luz principal, violeta c
 - **Gelo** (ice-glow, #a5f3fc / halo-ice, #99f6ff): contornos e brilhos frios — borda do planeta, foco dos blocos, anel de fótons, contador de ano da linha do tempo.
 
 ### Secondary
-- **Ciano de Ação → Violeta de Ação** (action-cyan #0891b2 → action-violet #7c3aed): o gradiente do botão principal. É a única superfície preenchida em gradiente.
+- **Ciano de Ação → Violeta de Ação** (action-cyan #0e7490 → action-violet #7c3aed): o gradiente do botão principal. É a única superfície preenchida em gradiente.
 - **Violeta Nebulosa** (nebula-violet, #8b5cf6) e **Lavanda** (lavender-glow, #c4b5fd): halos, o anel do planeta, o disco do buraco negro, o planetinha em órbita no Sobre mim e o polegar da barra de rolagem.
 - **Roxo Órbita** (orbit-purple, #c084fc): o item ativo da navegação.
 
@@ -185,6 +201,7 @@ Paleta noturna: fundos índigo quase pretos, ciano como luz principal, violeta c
 - **Luz Estelar** (starlight): texto padrão. **Névoa** (slate-mist, #cbd5e1): parágrafos de apoio. **Névoa Apagada** (slate-dim, #94a3b8): rótulos mono, legendas e o texto dos blocos secundários.
 - **Superfícies de bloco** (tile-main-top/base, tile-top/base): gradientes verticais índigo dos blocos da esteira e da moldura dos certificados.
 - **Planeta** (planet-indigo → planet-deep): a esfera da seção O que eu faço.
+- **Núcleo da sonda** (probe-core, #ecfeff): o núcleo e o rastro da sonda da trajetória.
 
 ### Formas do hero
 Cobalto (#053eb0), Azure (#016bd6), Violeta Elétrico (#9a01d6), Ameixa (#5f0b81) e Ametista (#6037ad). Usadas **somente** nas formas do hero, nunca em texto ou superfícies.
@@ -211,7 +228,8 @@ Cobalto (#053eb0), Azure (#016bd6), Violeta Elétrico (#9a01d6), Ameixa (#5f0b81
 - **Title** (700, 2.25rem desktop / 1.875rem mobile): título de cada serviço, "Certificados", títulos de cartão.
 - **Lead** (400, 1.875rem): frases de apoio sob os títulos.
 - **Body** (400, 1.25rem desktop / 1.125rem mobile): parágrafos.
-- **Label** (Geist Mono 400, 0.875–1.125rem, caixa alta com 0.2em de tracking quando é sobretítulo): "Ribeirão Preto, SP", "Rota de serviços", "01 / 04", "Em projetos como…", rodapé, "Voltar ao início".
+- **Label** (Geist Mono 400, 0.875–1.125rem, caixa alta com 0.2em de tracking quando é sobretítulo): "Ribeirão Preto, SP", "Rota de serviços", "01 / 04", "Em projetos como…", rodapé, "Voltar ao início". Nos instrumentos: a etiqueta de catálogo dos astros (0.9375rem) e a leitura RA/DEC da lente (0.8125rem).
+- **Relógio do ano** (Geist 800, `clamp(4.5rem, 8vw, 8rem)`, só contorno): o ano da estação ativa na trajetória.
 
 ### Named Rules
 **The Mono Is A Label Rule.** Geist Mono só aparece em textos curtos — rótulos, datas, contadores, legendas e o typewriter. Nunca em parágrafos, títulos de seção ou botões.
@@ -243,7 +261,7 @@ A profundidade vem de **luz, camadas e perspectiva**, não de uma escala de somb
 ### Named Rules
 **The Light Is Earned Rule.** Brilho colorido só onde algo emite luz (estrela, planeta, buraco negro, halo do CTA) ou onde há foco/hover. Superfícies em repouso usam sombras pretas e translúcidas.
 
-**The Halo Is Earned Rule.** Só um halo gira em repouso: o botão "Baixar currículo" do hero. As estrelas de projeto têm halo adormecido, que acende no hover ou foco.
+**The Halo Is Earned Rule.** Só um halo gira em repouso: o botão "Baixar currículo" do hero. Os astros de projeto têm halo adormecido, que acende no hover ou foco.
 
 ## Shapes
 
@@ -254,18 +272,18 @@ Cantos suaves em tudo que é superfície: 0.75rem em botões e blocos da esteira
 ### Buttons (`ActionLink`)
 Táteis e confiantes, sempre um `<a>` real (nova aba, `mailto:` ou `download`).
 - **Shape:** 0.75rem de raio, 3.5rem de altura no mobile e 4rem no desktop, padding horizontal de 1.25rem, texto bold de 1.125–1.25rem sem quebra, ícone Fontello à esquerda.
-- **Primary:** gradiente ciano de ação → violeta de ação, texto branco; no hover os dois tons clareiam um passo. **Um por bloco.**
+- **Primary:** gradiente ciano de ação → violeta de ação, texto branco (5,4:1 no ponto mais claro); no hover os dois tons escurecem um passo (ciano-800 → violeta-700), porque branco sobre um ciano mais claro cairia abaixo de 4,5:1. **Um por bloco.**
 - **Secondary:** vidro escuro (`rgba(255,255,255,.06)`, blur leve) com contorno branco a 15%; no hover o fundo vai a 12% e o contorno a 30%.
 - **Glow:** a variante com halo cônico é exclusiva do "Baixar currículo" do hero.
 - **Foco:** contorno ciano de 2px com 4px de afastamento.
 
 ### Chips
 - **Stack de serviço:** pílula com ciano a 10%, contorno ciano a 25% e texto ciano claríssimo (#cffafe), 0.875rem.
-- **Plataforma (projetos):** chip ciano escuro nas estrelas de projeto.
+- **Etiqueta de catálogo (projetos):** linha em Geist Mono de 0.9375rem sob cada astro — `GR-0n · Nome · Plataforma` em ciano claro e, quando há, o prêmio em rosa.
 
 ### Cards / Containers
-- **Estrela de projeto (`ProjectStar`):** botão de 16rem com cantos de 1rem sobre Noite de Constelação, arte no topo, nome em Geist Mono, chip de plataforma e selo de prêmio em rosa. O halo adormecido acende no hover/foco.
-- **Modal de projeto:** `<dialog>` nativo, 80% × 85% da tela, halo minimalista, abre crescendo da estrela clicada (`Flip.fit`).
+- **Astro de projeto (`ProjectAstro`):** botão circular com a arte do projeto recortada sobre o fundo dela e a etiqueta de catálogo embaixo. Fica invisível até ser descoberto pela lente (só no desktop com movimento); sem JS, no celular e com movimento reduzido, aparece de início.
+- **Modal de projeto:** `<dialog>` nativo, 80% × 85% da tela, halo minimalista, abre crescendo do astro clicado (`Flip.fit`) e sempre do topo. O corpo vem dos dados (`content/projects/`) em blocos de texto, galeria e vídeo.
 - **Certificado:** moldura índigo de 0.75rem de padding e 1rem de raio; a imagem fica escurecida em repouso (brilho 72%) para o papel claro não ofuscar o céu e acende no hover/foco, que também levanta a moldura 4px.
 
 ### Navigation
@@ -273,10 +291,10 @@ Táteis e confiantes, sempre um `<a>` real (nova aba, `mailto:` ou `download`).
 - **Mobile (<1300px):** botão hambúrguer em menu-indigo abre uma gaveta lateral.
 
 ### Céu do site (`SpaceCanvas`, assinatura)
-Um único canvas fixo atrás de tudo, com estrelas em perspectiva. O estado vem de `utils/space.ts` e é animado pelas cenas: `warp` (dobra espacial, só no hero), `darkness` (índigo → espaço profundo), `converge` (estrelas puxadas ao centro), `scrollBoost` (empurrão da rolagem, só no hero) e `singularity` (aproximação do buraco negro, lida pelo shader). Depois do hero o céu fica calmo: deriva lenta, estrelas como pontos.
+Um único canvas fixo atrás de tudo, com estrelas em perspectiva. O estado vem de `utils/space.ts` e é animado pelas cenas: `warp` (dobra espacial, só no hero), `darkness` (índigo → espaço profundo), `converge` (estrelas puxadas ao centro), `scrollBoost` (empurrão da rolagem, só no hero), `singularity` (aproximação do buraco negro, lida pelo shader), `observe` (o céu escurece e as estrelas apagam durante o observatório) e `swirl` (as estrelas giram em espiral ao centro, mais rápido perto dele, no buraco de minhoca). Depois do hero o céu fica calmo: deriva lenta, estrelas como pontos.
 
-### Estrela distante (Sobre mim)
-Núcleo branco com halo ciano/violeta, raios de difração finos e um planetinha violeta numa órbita lenta (90s por volta). Só luz, sem formas. Some no mobile.
+### Sistema solar (`HomeSystem`, Sobre mim)
+Uma estrela contida (núcleo branco → ciano → violeta, halo e raios de difração discretos) com planetas em órbitas elípticas inclinadas, vistos de lado: cada um passa à frente e atrás da estrela, desenhados em ordem de profundidade. O planeta de casa é o mesmo que vira o planeta do O que eu faço; a troca acontece num único ponto da rolagem (`SWAP_POINT`), nunca com os dois visíveis. Some no mobile.
 
 ### Planeta (`ServicePlanet`, O que eu faço)
 Esfera em SVG com projeção ortográfica de verdade: continentes, meridianos e estações ficam em longitude/latitude e são reprojetados a cada quadro, vistos um pouco de cima e com o eixo inclinado como o anel. Ao girar, os traços se comprimem na borda e passam para o outro lado. Base índigo com luz do alto à esquerda, terminador e borda escurecida leves (o contorno aceso e o anel duplo violeta/ciano continuam legíveis), atmosfera ciano. Cada serviço é uma estação que chega ao centro e acende junto com o painel dele. Ao lado, o painel do serviço: ícone (`ServiceGlyph`, linha fina com um acento em gradiente), "01 / 04", título, descrição, chips de stack e "Em projetos como…".
@@ -287,16 +305,19 @@ Três faixas de blocos ("teclas") numa esteira inclinada (−5°) em perspectiva
 - **Faixas secundárias:** as demais tecnologias em blocos menores (4rem), logos em cinza a 75% e nome em Geist Mono apagado; a cor volta no hover/foco.
 - **Movimento:** velocidade constante, faixas em sentidos alternados, pausa no hover/foco e fora da tela. A rolagem não interfere.
 
-### Linha do tempo (`Timeline`)
-- **Desktop:** cena fixa e horizontal; um trilho de 150vw percorrido pela rolagem, contador de ano gigante em Geist 800 com contorno gelo e cartões que acendem alternando acima e abaixo do trilho. O contorno vem de um filtro SVG (dilatação menos a forma), não de `text-stroke`, que mostraria as sobreposições dos traços da fonte variável.
-- **Celular:** trilho vertical.
+### Trajetória de missão (`Timeline`, Currículo)
+- **Desktop:** cena fixa; uma sonda com rastro percorre uma curva de missão (sobe até um apogeu e desce), com a rota planejada tracejada e o trecho percorrido aceso. Cada ano é uma estação na curva, com o cartão embaixo; a estação ativa ganha anel e núcleo. O relógio "Ano" fica acima, em Geist 800 com contorno gelo (`clamp(4.5rem, 8vw, 8rem)`); o contorno vem de um filtro SVG (dilatação menos a forma), não de `text-stroke`, que mostraria as sobreposições dos traços da fonte variável.
+- **Celular:** trilho vertical tracejado.
 - Os **certificados** vêm logo depois, fora da cena fixa, num carrossel Embla (dois lado a lado no desktop, um por vez no celular, sem autoplay, controles só quando há o que rolar).
 
 ### Buraco negro (`BlackHole`, Contato)
 Shader WebGL de tela cheia: horizonte de eventos preto, anel de fótons, disco de acreção inclinado e girando (mais quente no centro, mais claro do lado que se aproxima), o lado de trás do disco curvado por cima do horizonte e as estrelas em volta deformadas pela lente gravitacional. No desktop passa da própria coluna (a borda é só céu esmaecido). Com mouse, o conjunto acompanha o ponteiro em paralaxe: o disco abre ou fecha, o eixo gira um pouco e o brilho cresce com o cursor perto. Carregado sob demanda; sem WebGL, com GPU lenta ou com movimento reduzido, fica uma ilustração SVG equivalente.
 
+### Observatório (`ProjectObservatory` + `TelescopeLens`, Projetos)
+No desktop, ao chegar a seção o céu inteiro escurece e uma lente de telescópio de 26rem (anel duplo com marcas a cada 10°, retícula com o centro vazado e uma leitura RA/DEC decorativa) percorre os astros em onda, da esquerda para a direita. Fora da lente a tela fica escura; cada astro é descoberto quando a lente chega. No fim a lente se afasta, o céu clareia e fica o panorama com todos descobertos. No celular cada astro tem a própria mini-lente e é descoberto ao entrar na tela. Focar pelo teclado um astro ainda não descoberto leva ao panorama.
+
 ### Buraco de minhoca (`WormholeLink`)
-O "Voltar ao início" do Contato. Com movimento: a escuridão se expande do buraco negro, a página salta para o topo no escuro e a escuridão se abre do centro, revelando o hero em hiperespaço. Sem movimento: âncora comum.
+O "Voltar ao início" do Contato. Com movimento: as estrelas giram em espiral para o buraco negro e o disco acelera enquanto a escuridão se expande dele; no escuro, anéis finos ciano/violeta passam na direção da câmera (túnel), a página salta para o topo, e a escuridão se abre do centro revelando o hero em hiperespaço, que desacelera até o repouso. Sem movimento: âncora comum.
 
 ### Motion
 A página é **um filme**: a rolagem é a barra de tempo e cada seção é uma cena GSAP (ScrollTrigger com scrub; pin nas cenas longas). No desktop o ScrollSmoother suaviza a rolagem.
@@ -304,21 +325,21 @@ A página é **um filme**: a rolagem é a barra de tempo e cada seção é uma c
 | Cena | Desktop | O que acontece |
 |---|---|---|
 | 1. Hero | fixa, 200% | Zoom no rosto, as formas passam pela câmera, as letras de "Gabriel" vêm na direção de quem vê e se dissolvem, e o céu entra em dobra espacial, sustenta o máximo e desacelera. |
-| 2. Sobre mim | revelação + fixa 55% | Começa sobreposta ao fim do hero; a estrela e o texto emergem do fundo **durante** a desaceleração e a seção fica parada para leitura. |
-| 3. O que eu faço | chegada + fixa ~320% | O planeta, o título e o primeiro serviço chegam enquanto a seção sobe; preso, o planeta gira parada a parada e o painel troca. |
-| 4. Projetos | fixa, 160% | A constelação se monta estrela a estrela, com as ligações se desenhando. |
+| 2. Sobre mim | revelação + fixa 55% | Começa sobreposta ao fim do hero; o sistema solar e o texto emergem do fundo **durante** a desaceleração; na saída, a câmera mergulha no planeta de casa. |
+| 3. O que eu faço | chegada + fixa ~320% | O planeta (o mesmo de casa), o título e o primeiro serviço chegam enquanto a seção sobe; preso, o planeta gira parada a parada e o painel troca. |
+| 4. Projetos | fixa, 30% por projeto + 10% | O céu escurece, a lente vai de astro em astro descobrindo cada um, e no fim se afasta para o panorama. |
 | 5. Tecnologias | sem pin | O título chega desfocado e as faixas da esteira entram uma vez, de lados opostos. |
-| 6. Currículo | fixa, horizontal | Linha do tempo com o contador de ano; os certificados vêm depois. |
+| 6. Currículo | fixa | A sonda percorre a trajetória e o relógio marca o ano de cada estação; os certificados vêm depois. |
 | 7. Contato | sem pin | As estrelas são puxadas ao centro e o buraco negro cresce do fundo até o tamanho final. |
 
 - **Cenas fixas suaves:** nenhuma cena trava ou solta de uma vez. Ao entrar no pin o conteúdo desacelera até parar, e ao sair acelera até a velocidade da rolagem (`softPin`).
 - **Regras:** o conteúdo termina cada cena legível; nenhum trecho de rolagem fica vazio entre cenas (a cena seguinte começa a chegar enquanto a anterior sai); as transições são reversíveis; toda cena usa `gsap.matchMedia()` com três perfis (desktop, celular, movimento reduzido).
-- **Movimento reduzido:** nenhuma cena, pin ou smoother; o céu fica parado e escuro, o typewriter vira texto fixo, a esteira fica reta e parada, o planeta e o buraco negro ficam estáticos.
+- **Movimento reduzido:** nenhuma cena, pin ou smoother; o céu fica parado e escuro, o typewriter vira texto fixo, a esteira fica reta e parada, o planeta e o buraco negro ficam estáticos, o observatório mostra o catálogo inteiro sem escurecer o céu.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** dar a cada seção um objeto do universo (estrela, planeta, constelação, buraco negro) em vez de decoração geométrica.
+- **Do** dar a cada seção um objeto do universo (sistema solar, planeta, observatório, trajetória, buraco negro) em vez de decoração geométrica.
 - **Do** usar uma única ação `primary` por bloco, com o gradiente ciano → violeta; as demais são `secondary`.
 - **Do** manter o gradiente restrito à ação principal e às barras de progresso.
 - **Do** colorir só os links dentro de parágrafos (ciano suave, sublinhado); destaques não clicáveis ficam em branco semibold.

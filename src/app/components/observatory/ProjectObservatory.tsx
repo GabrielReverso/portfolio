@@ -51,6 +51,7 @@ export default function ProjectObservatory({ onOpen }: Props) {
 		() => {
 			const root = rootRef.current;
 			if (!root) return;
+			const lensBox = root.querySelector<HTMLElement>(".observatory-lens");
 			const lens = root.querySelector<HTMLElement>(".observatory-lens .telescope-lens");
 			const shade = root.querySelector<HTMLElement>(".observatory-shade");
 
@@ -77,7 +78,7 @@ export default function ProjectObservatory({ onOpen }: Props) {
 						return;
 					}
 
-					if (desktop && lens && shade) {
+					if (desktop && lensBox && lens && shade) {
 						const stage = root.closest<HTMLElement>("[data-observatory-stage]");
 						const section = stage?.parentElement;
 						if (!stage || !section) return;
@@ -94,10 +95,25 @@ export default function ProjectObservatory({ onOpen }: Props) {
 							root.style.setProperty("--lens-y", `${((a.y + (b.y - a.y) * f) / 100) * root.offsetHeight}px`);
 						};
 
-						// Céu escuro: sobe enquanto a seção chega e volta no panorama
+						// Céu escuro: sobe enquanto a seção chega e volta no panorama. A
+						// lente e a máscara surgem no fim da chegada (o palco já cobre a
+						// tela): quem chega pelo menu, no início da cena, já as encontra
 						let entry = 0;
 						let exit = 0;
-						const observe = () => (space.observe = entry * (1 - exit));
+						let lensIn = 0;
+						let time = 0;
+						const arrivals: number[] = [];
+						// Descoberto um pouco antes de a lente parar sobre ele; o primeiro,
+						// junto com a lente
+						const sync = () =>
+							reveal(arrivals.map((at, i) => (i === 0 ? lensIn > 0.3 || time > 0 : time >= at - MOVE * 0.15)));
+						const observe = () => {
+							space.observe = entry * (1 - exit);
+							lensIn = gsap.utils.clamp(0, 1, (entry - 0.6) / 0.25);
+							gsap.set(lensBox, { autoAlpha: lensIn });
+							gsap.set(shade, { autoAlpha: lensIn * (1 - exit) });
+							sync();
+						};
 						ScrollTrigger.create({
 							trigger: section,
 							start: "top 85%",
@@ -108,15 +124,12 @@ export default function ProjectObservatory({ onOpen }: Props) {
 							},
 						});
 
-						const arrivals: number[] = [];
 						let panorama = 0;
 						const scene = gsap.timeline({
 							defaults: { ease: "power2.inOut" },
 							onUpdate: () => {
-								const t = scene.time();
-								// Descoberto um pouco antes de a lente parar sobre ele
-								reveal(arrivals.map((at) => t >= at - MOVE * 0.15));
-								exit = gsap.utils.clamp(0, 1, t - panorama);
+								time = scene.time();
+								exit = gsap.utils.clamp(0, 1, time - panorama);
 								observe();
 							},
 							scrollTrigger: {
@@ -130,23 +143,22 @@ export default function ProjectObservatory({ onOpen }: Props) {
 							},
 						});
 
-						// Abertura: a lente e a máscara surgem sobre o primeiro astro
-						scene.fromTo([lens, shade], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "power1.out" }, 0);
-						arrivals.push(0.35);
-						scene.to({}, { duration: HOLD }, 0.35);
+						// O primeiro astro já está na lente quando a cena começa
+						arrivals.push(0);
+						scene.to({}, { duration: HOLD });
 						projects.slice(1).forEach((_, n) => {
 							scene.to(view, { k: n + 1, duration: MOVE, onUpdate: place });
 							arrivals.push(scene.duration());
 							scene.to({}, { duration: HOLD });
 						});
-						// Panorama: a lente se afasta (cresce e some) e o céu clareia
+						// Panorama: a lente se afasta (cresce e some) e o céu clareia (a
+						// máscara acompanha `exit`, em observe)
 						panorama = scene.duration();
 						scene
 							.to(lens, { scale: 1.8, autoAlpha: 0, duration: 1, ease: "power1.in" }, panorama)
-							.to(shade, { autoAlpha: 0, duration: 1, ease: "power1.in" }, panorama)
 							.to({}, { duration: 1.2 });
 						place();
-						reveal(projects.map(() => false));
+						observe();
 						if (scene.scrollTrigger) softPin(scene.scrollTrigger, stage);
 
 						// Teclado: focar um astro ainda não descoberto leva ao panorama
@@ -165,6 +177,8 @@ export default function ProjectObservatory({ onOpen }: Props) {
 							root.removeEventListener("focusin", onFocusIn);
 							root.style.removeProperty("--lens-x");
 							root.style.removeProperty("--lens-y");
+							// Aplicados nos callbacks, fora do registro do matchMedia
+							gsap.set([lensBox, shade], { clearProps: "opacity,visibility" });
 							space.observe = 0;
 						};
 					}

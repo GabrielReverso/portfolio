@@ -33,7 +33,7 @@ export default function ActionLink({
 }: Props) {
 	const surface =
 		variant === "primary"
-			? "bg-gradient-to-r from-cyan-600 to-violet-600 text-white group-hover:from-cyan-500 group-hover:to-violet-500"
+			? "bg-gradient-to-r from-cyan-700 to-violet-600 text-white group-hover:from-cyan-800 group-hover:to-violet-700"
 			: "bg-white/[0.06] text-slate-100 ring-1 ring-inset ring-white/15 backdrop-blur-sm group-hover:bg-white/[0.12] group-hover:ring-white/30";
 
 	return (

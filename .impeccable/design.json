@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T02:16:26.439209Z",
+  "generatedAt": "2026-12-05T16:42:15.656433Z",
   "title": "Design System: Gabriel Reverso — Portfólio",
   "extensions": {
     "colorMeta": {
@@ -217,7 +217,7 @@
       "action-cyan": {
         "role": "secondary",
         "displayName": "Ciano de Ação",
-        "canonical": "#0891b2",
+        "canonical": "#0e7490",
         "tonalRamp": [
           "#032f3a",
           "#054f61",
@@ -544,7 +544,7 @@
       {
         "name": "halo",
         "value": "conic-gradient(from var(--angle), #99f6ff, #4338ca, #8b5cf6, #c084fc, #99f6ff); blur 13px",
-        "purpose": "Halo do CTA do hero e das estrelas de projeto (no hover)."
+        "purpose": "Halo do CTA do hero."
       }
     ],
     "motion": [
@@ -556,7 +556,7 @@
       {
         "name": "scene-about",
         "value": "revelação scrub (top 85% → top top) + pin 45%",
-        "purpose": "Estrela e texto emergem durante a desaceleração; pausa de leitura."
+        "purpose": "Sistema solar e texto emergem durante a desaceleração; na saída, mergulho no planeta de casa."
       },
       {
         "name": "scene-services",
@@ -565,8 +565,8 @@
       },
       {
         "name": "scene-projects",
-        "value": "pin +=160%, scrub 1",
-        "purpose": "Constelação montada estrela a estrela."
+        "value": "pin +=(30% × projetos + 10%), scrub 1; space.observe na chegada",
+        "purpose": "Céu escurece; a lente descobre os astros um a um e se afasta para o panorama."
       },
       {
         "name": "scene-tech-band",
@@ -575,8 +575,8 @@
       },
       {
         "name": "scene-timeline",
-        "value": "pin + rolagem horizontal",
-        "purpose": "Contador de ano; marcos acendendo."
+        "value": "pin + sonda na trajetória (scrub)",
+        "purpose": "Sonda percorre a curva de missão; relógio do ano; estações acendem."
       },
       {
         "name": "scene-contact",
@@ -585,8 +585,8 @@
       },
       {
         "name": "wormhole",
-        "value": "0.9s power3.in + salto + 1.4s power2.out",
-        "purpose": "Voltar ao início pelo buraco negro."
+        "value": "mergulho 1.1s (converge/singularity/swirl) + túnel de anéis + salto + saída em warp 1 → 0 em 1.6s",
+        "purpose": "Voltar ao início pelo buraco negro, em espiral e por um túnel."
       },
       {
         "name": "marquee",
@@ -637,9 +637,9 @@
       "name": "Ação principal",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "ActionLink primary: o único gradiente de superfície; um por bloco.",
+      "description": "ActionLink primary: o único gradiente de superfície; um por bloco. Hover escurece (branco ≥ 4,5:1).",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Enviar e-mail</a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:4rem;padding:0 1.25rem;border-radius:.75rem;background:linear-gradient(to right,#0891b2,#7c3aed);color:#fff;font-family:Geist, system-ui, sans-serif;font-size:1.25rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:filter .2s}.ds-btn-primary:hover{filter:brightness(1.12)}.ds-btn-primary:focus-visible{outline:2px solid #22d3ee;outline-offset:4px}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:4rem;padding:0 1.25rem;border-radius:.75rem;background:linear-gradient(to right,#0e7490,#7c3aed);color:#fff;font-family:Geist, system-ui, sans-serif;font-size:1.25rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}.ds-btn-primary:hover{background:linear-gradient(to right,#155e75,#6d28d9)}.ds-btn-primary:focus-visible{outline:2px solid #22d3ee;outline-offset:4px}"
     },
     {
       "name": "Ação secundária",
@@ -700,7 +700,7 @@
   ],
   "narrative": {
     "northStar": "Jornada Espacial",
-    "overview": "O portfólio é uma viagem pelo espaço, e a rolagem é o piloto. A página abre num céu índigo com a foto de Gabriel emoldurada por formas flutuantes e, ao primeiro movimento, mergulha em dobra espacial. Do outro lado, cada seção é uma parada da viagem: uma **estrela distante** acende no Sobre mim, um **planeta** gira mostrando o que ele faz, os projetos formam uma **constelação**, as tecnologias passam numa **esteira** de blocos, a trajetória é uma **rota** percorrida ano a ano, e o fim é um **buraco negro** — de onde um buraco de minhoca devolve o visitante ao hiperespaço do começo.\n\nO clima é **tecnológico, vibrante, acolhedor e lúdico**, cada um na sua camada: **o conteúdo é acolhedor, a moldura é tecnológica, o fundo é vibrante e o movimento é lúdico.** Texto e ações ficam sempre calmos e legíveis; a energia vive nos objetos celestes em volta deles, nunca em cima. O currículo em PDF é a versão séria e plana; o site é a de impacto.\n\n**The Mood Priority Rule.** Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou objeto atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. A legibilidade nunca é sacrificada.\n\n**The One World Rule.** Toda decoração vem do próprio universo (estrelas, órbitas, planetas, lente gravitacional). As formas geométricas flutuantes são uma exceção que vive **só no hero**, emoldurando a foto; em nenhuma outra seção elas aparecem.\n\nA densidade é baixa e generosa: tipografia grande, muito respiro e um objeto celeste por cena.",
+    "overview": "O portfólio é uma viagem pelo espaço, e a rolagem é o piloto. A página abre num céu índigo com a foto de Gabriel emoldurada por formas flutuantes e, ao primeiro movimento, mergulha em dobra espacial. Do outro lado, cada seção é uma parada da viagem: um **sistema solar** surge no Sobre mim, e o planeta de casa vira o **planeta** que gira mostrando o que ele faz; os projetos são astros descobertos um a um pela lente de um **observatório**, as tecnologias passam numa **esteira** de blocos, a trajetória é uma **missão** que uma sonda percorre ano a ano, e o fim é um **buraco negro** — de onde um buraco de minhoca devolve o visitante ao hiperespaço do começo.\n\nO clima é **tecnológico, vibrante, acolhedor e lúdico**, cada um na sua camada: **o conteúdo é acolhedor, a moldura é tecnológica, o fundo é vibrante e o movimento é lúdico.** Texto e ações ficam sempre calmos e legíveis; a energia vive nos objetos celestes em volta deles, nunca em cima. O currículo em PDF é a versão séria e plana; o site é a de impacto.\n\n**The Mood Priority Rule.** Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou objeto atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. A legibilidade nunca é sacrificada.\n\n**The One World Rule.** Toda decoração vem do próprio universo (estrelas, órbitas, planetas, lente gravitacional). As formas geométricas flutuantes são uma exceção que vive **só no hero**, emoldurando a foto; em nenhuma outra seção elas aparecem.\n\nA densidade é baixa e generosa: tipografia grande, muito respiro e um objeto celeste por cena.",
     "keyCharacteristics": [
       "Fundo escuro em camadas: gradiente índigo no hero (#0f0c29 → #302b63 → #24243e) e espaço profundo (#020617) depois dele, sob um único céu em canvas.",
       "Ciano como luz de navegação: títulos, links e realces. Violeta como segunda voz.",
@@ -740,11 +740,11 @@
       },
       {
         "name": "The Halo Is Earned Rule",
-        "body": "Só um halo gira em repouso: o botão \"Baixar currículo\" do hero. As estrelas de projeto têm halo adormecido, que acende no hover ou foco."
+        "body": "Só um halo gira em repouso: o botão \"Baixar currículo\" do hero. Os astros de projeto têm halo adormecido, que acende no hover ou foco."
       }
     ],
     "dos": [
-      "**Do** dar a cada seção um objeto do universo (estrela, planeta, constelação, buraco negro) em vez de decoração geométrica.",
+      "**Do** dar a cada seção um objeto do universo (sistema solar, planeta, observatório, trajetória, buraco negro) em vez de decoração geométrica.",
       "**Do** usar uma única ação `primary` por bloco, com o gradiente ciano → violeta; as demais são `secondary`.",
       "**Do** manter o gradiente restrito à ação principal e às barras de progresso.",
       "**Do** colorir só os links dentro de parágrafos (ciano suave, sublinhado); destaques não clicáveis ficam em branco semibold.",
