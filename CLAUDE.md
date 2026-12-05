@@ -29,7 +29,7 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 
 `src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Curriculum → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#curriculum`, `#contact`).
 
-`src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello).
+`src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello). O favicon é `public/favicon.svg`, ligado no `layout.tsx` via `withBasePath`; os candidatos ficam em `public/favicons/` — para trocar, copie um deles por cima de `public/favicon.svg`.
 
 ### Estado global mínimo com Zustand
 

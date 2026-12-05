@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./assets/fontello/css/fontello.css";
+import withBasePath from "./utils/functions/WithBasePath";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -70,7 +71,8 @@ export default function RootLayout({
 	return (
 		<html lang="pt-BR">
 			<head>
-				<link rel="icon" href="/portfolio/favicon.ico" sizes="any" />
+				{/* Para trocar o ícone, substitua public/favicon.svg (candidatos em public/favicons/) */}
+				<link rel="icon" href={withBasePath("/favicon.svg")} type="image/svg+xml" />
 				{/* Sem JS, as cenas não montam: mostra a página de imediato */}
 				<noscript>
 					<style>{`.page-root { opacity: 1 !important; animation: none !important; }`}</style>

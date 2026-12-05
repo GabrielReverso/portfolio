@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Favicon mistura: o G orbital, com a lua, entre chevrons de código -->
+<defs>
+<linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+</defs>
+<rect width="64" height="64" rx="14" fill="#0f0c29"/>
+<path d="M14 22 5 32l9 10M50 22l9 10-9 10" fill="none" stroke="#22d3ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 21.5A16 16 0 1 0 48 34H33" transform="translate(32 32) scale(.7) translate(-32 -32)" fill="none" stroke="url(#cv)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="41.5" cy="20" r="3.8" fill="#a5f3fc"/>
+</svg>
