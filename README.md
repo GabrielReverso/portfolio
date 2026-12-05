@@ -12,7 +12,7 @@ Este é o repositório do meu portfólio profissional, desenvolvido com Next.js 
 
 **GSAP** - Animações e cenas amarradas à rolagem.
 
-**Keystatic** - Admin do conteúdo (jornada, contato e links), com login pelo GitHub.
+**Keystatic** - Admin do conteúdo (jornada, projetos, certificados, serviços, tecnologias, contato e currículo), com login pelo GitHub.
 
 **TypeScript** - Para maior segurança no desenvolvimento.
 
@@ -41,11 +41,13 @@ Acesse http://localhost:3000 no navegador.
 
 ## ✏️ Editando o conteúdo
 
-O conteúdo editável (jornada, contato e links, "O que eu faço" e tecnologias) fica em `content/` e é editado pelo admin do Keystatic:
+O conteúdo editável (jornada, projetos, certificados, "O que eu faço", tecnologias, contato e currículo) fica em `content/` e é editado pelo admin do Keystatic:
 
 ```ssh
 pnpm dev
 ```
+
+Imagens (PNG, JPEG ou WebP, até 2 MB) e o PDF do currículo (até 5 MB) são enviados pelo próprio admin e ficam em `public/content/`; o build confere o conteúdo de cada arquivo.
 
 Abra `http://localhost:3000/keystatic`. Em desenvolvimento o admin grava direto nos arquivos; em produção (`/keystatic` no site publicado) ele entra com o login do GitHub e cada salvamento vira um commit. O build de produção exige as variáveis `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` e `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
 

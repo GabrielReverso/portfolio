@@ -54,16 +54,18 @@ function ProjectFacts({ project }: { project: Project }) {
 				<dt>{project.award ? "Resultado" : "Equipe"}</dt>
 				<dd>{project.award ?? project.team.join(", ")}</dd>
 			</div>
-			<div>
-				<dt>Links</dt>
-				<dd className="flex flex-wrap gap-x-4 gap-y-1">
-					{project.links.map((link) => (
-						<ExternalLink key={link.url} href={link.url}>
-							{link.label}
-						</ExternalLink>
-					))}
-				</dd>
-			</div>
+			{project.links.length > 0 && (
+				<div>
+					<dt>Links</dt>
+					<dd className="flex flex-wrap gap-x-4 gap-y-1">
+						{project.links.map((link) => (
+							<ExternalLink key={link.url} href={link.url}>
+								{link.label}
+							</ExternalLink>
+						))}
+					</dd>
+				</div>
+			)}
 		</dl>
 	);
 }
