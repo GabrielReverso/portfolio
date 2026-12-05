@@ -1,15 +1,10 @@
 "use client";
 
-import { ComponentProps, useRef } from "react";
+import { useRef } from "react";
 import LogoLink from "./shared/LogoLink";
+import type { TechItem } from "../content/technologies";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
 
-type LogoName = ComponentProps<typeof LogoLink>["logoName"];
-
-export interface TechItem {
-	logoName: LogoName;
-	link: string;
-}
 
 interface Props {
 	items: TechItem[];

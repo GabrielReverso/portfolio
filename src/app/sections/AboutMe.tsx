@@ -5,6 +5,7 @@ import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 import softPin from "../utils/softPin";
 import HomeSystem from "../components/system/HomeSystem";
+import type { Service } from "../components/planet/services";
 import { homeDive, SWAP_POINT } from "../components/system/orbits";
 import type { SiteContact } from "../content/contact";
 
@@ -13,9 +14,11 @@ const LINK_CLASS =
 
 interface Props {
 	contact: SiteContact;
+	/** Os serviços definem o planeta de casa (mesmo planeta do "O que eu faço") */
+	services: Service[];
 }
 
-export default function AboutMe({ contact }: Props) {
+export default function AboutMe({ contact, services }: Props) {
 	const aboutRef = useHeaderAnchor("about-me");
 	const stageRef = useRef<HTMLDivElement>(null);
 
@@ -228,7 +231,7 @@ export default function AboutMe({ contact }: Props) {
 					    com anel é o mesmo de "O que eu faço" (o mergulho parte dele).
 					    No celular, menor e acima do texto */}
 					<div className="about-system order-first lg:order-none mx-auto w-full max-w-[20rem] sm:max-w-md lg:mx-0 lg:w-[125%] lg:max-w-none">
-						<HomeSystem />
+						<HomeSystem services={services} />
 					</div>
 				</div>
 			</section>

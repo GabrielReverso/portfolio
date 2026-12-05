@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { ServiceIcon } from "./services";
 
 interface Props {
@@ -11,7 +12,8 @@ interface Props {
  * (ciano → violeta). Decorativo: o título do serviço já diz o que é.
  */
 export default function ServiceGlyph({ icon, className = "" }: Props) {
-	const gradientId = `glyph-${icon}`;
+	// Um id por instância: dois serviços com o mesmo ícone não repetem o id
+	const gradientId = `glyph-${icon}-${useId().replace(/:/g, "")}`;
 	return (
 		<svg
 			viewBox="0 0 64 64"

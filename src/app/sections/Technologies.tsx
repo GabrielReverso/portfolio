@@ -1,39 +1,17 @@
 import { useRef } from "react";
-import TechMarquee, { TechItem } from "../components/TechMarquee";
+import TechMarquee from "../components/TechMarquee";
+import type { TechItem } from "../content/technologies";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
-const MAIN_TECHS: TechItem[] = [
-	{ logoName: "react", link: "https://react.dev" },
-	{ logoName: "react-native", link: "https://reactnative.dev" },
-	{ logoName: "next", link: "https://nextjs.org" },
-	{ logoName: "typescript", link: "https://www.typescriptlang.org" },
-	{ logoName: "javascript", link: "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" },
-	{ logoName: "tailwind", link: "https://tailwindcss.com" },
-	{ logoName: "html", link: "https://developer.mozilla.org/pt-BR/docs/Web/HTML" },
-	{ logoName: "css", link: "https://developer.mozilla.org/pt-BR/docs/Web/CSS" },
-];
+interface Props {
+	/** Faixa principal, em destaque */
+	main: TechItem[];
+	/** Faixas secundárias (já divididas), menores e mais apagadas */
+	rows: TechItem[][];
+}
 
-const OTHER_TECHS: TechItem[] = [
-	{ logoName: "vue", link: "https://vuejs.org" },
-	{ logoName: "vite", link: "https://vite.dev" },
-	{ logoName: "electron", link: "https://www.electronjs.org" },
-	{ logoName: "expo", link: "https://expo.dev" },
-	{ logoName: "c", link: "https://pt.wikipedia.org/wiki/C_(linguagem_de_programação)" },
-	{ logoName: "cpp", link: "https://pt.wikipedia.org/wiki/C%2B%2B" },
-	{ logoName: "golang", link: "https://go.dev" },
-	{ logoName: "python", link: "https://www.python.org" },
-	{ logoName: "java", link: "https://www.java.com/pt-BR/" },
-	{ logoName: "php", link: "https://www.php.net" },
-	{ logoName: "mysql", link: "https://www.mysql.com" },
-	{ logoName: "sqlite", link: "https://www.sqlite.org" },
-	{ logoName: "sass", link: "https://sass-lang.com" },
-];
-
-// Os secundários se dividem em duas faixas menores, abaixo da principal
-const OTHER_ROWS = [OTHER_TECHS.slice(0, 7), OTHER_TECHS.slice(7)];
-
-export default function Technologies() {
+export default function Technologies({ main, rows }: Props) {
 	const technologiesRef = useHeaderAnchor("technologies");
 	const revealRef = useRef<HTMLElement>(null);
 
@@ -97,7 +75,7 @@ export default function Technologies() {
 				<div className="tech-band mt-16 md:mt-24 py-6">
 					<div className="tech-row">
 						<TechMarquee
-							items={MAIN_TECHS}
+							items={main}
 							important
 							direction="left"
 							duration={48}
@@ -105,7 +83,7 @@ export default function Technologies() {
 							label="Principais tecnologias"
 						/>
 					</div>
-					{OTHER_ROWS.map((row, i) => (
+					{rows.map((row, i) => (
 						<div key={i} className="tech-row">
 							<TechMarquee
 								items={row}

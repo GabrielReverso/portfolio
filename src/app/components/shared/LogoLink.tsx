@@ -1,63 +1,19 @@
 import ExternalLink from "./ExternalLink";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import { LOGO_LABELS, type LogoName } from "../../content/technologies/logos";
 
 interface Props {
 	important?: boolean;
 	/** Cópia visual (ex.: segunda volta do marquee): fora da ordem de foco */
 	decorative?: boolean;
 	link: string;
-	logoName:
-		| "c"
-		| "cpp"
-		| "css"
-		| "electron"
-		| "expo"
-		| "golang"
-		| "html"
-		| "java"
-		| "javascript"
-		| "mysql"
-		| "php"
-		| "next"
-		| "python"
-		| "react"
-		| "react-native"
-		| "sass"
-		| "sqlite"
-		| "tailwind"
-		| "typescript"
-		| "vite"
-		| "vue";
+	logoName: LogoName;
 }
 
-const logoLabels: Record<Props["logoName"], string> = {
-	c: "C",
-	cpp: "C++",
-	css: "CSS",
-	electron: "Electron",
-	expo: "Expo",
-	golang: "Go",
-	html: "HTML",
-	java: "Java",
-	javascript: "JavaScript",
-	mysql: "MySQL",
-	php: "PHP",
-	next: "Next.js",
-	python: "Python",
-	react: "React",
-	"react-native": "React Native",
-	sass: "Sass",
-	sqlite: "SQLite",
-	tailwind: "Tailwind CSS",
-	typescript: "TypeScript",
-	vite: "Vite",
-	vue: "Vue.js",
-};
-
 /** Logos escuros sobre transparente: invertidos para aparecer no fundo escuro */
-const INVERTED_LOGOS = new Set<Props["logoName"]>(["next"]);
+const INVERTED_LOGOS = new Set<LogoName>(["next"]);
 
-const logoMap = {
+const logoMap: Record<LogoName, StaticImageData> = {
 	c: require("../../assets/logos/c-1.svg"),
 	cpp: require("../../assets/logos/c.svg"),
 	css: require("../../assets/logos/css-3.svg"),
@@ -119,7 +75,7 @@ export default function LogoLink({
 						: "text-sm md:text-base font-[family-name:var(--font-geist-mono)]"
 				}`}
 			>
-				{logoLabels[logoName]}
+				{LOGO_LABELS[logoName]}
 			</span>
 		</ExternalLink>
 	);

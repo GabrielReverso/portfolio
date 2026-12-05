@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import ServicePlanet from "../planet/ServicePlanet";
-import { services } from "../planet/services";
+import type { Service } from "../planet/services";
 import { gsap } from "@/app/utils/gsap";
 import useReducedMotion from "@/app/utils/hooks/UseReducedMotion";
 import {
@@ -16,6 +16,7 @@ import {
 } from "./orbits";
 
 interface Props {
+	services: Service[];
 	className?: string;
 }
 
@@ -75,7 +76,7 @@ function placement(o: Orbit, t: number) {
  *
  * Com movimento reduzido, o sistema fica parado, completo.
  */
-export default function HomeSystem({ className = "" }: Props) {
+export default function HomeSystem({ services, className = "" }: Props) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const svgRef = useRef<SVGSVGElement>(null);
 	const reducedMotion = useReducedMotion();

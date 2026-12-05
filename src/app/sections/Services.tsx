@@ -1,13 +1,17 @@
 import { useRef } from "react";
 import ServicePlanet, { createPlanetRotator, PlanetView, stationView } from "../components/planet/ServicePlanet";
 import ServiceGlyph from "../components/planet/ServiceGlyph";
-import { services } from "../components/planet/services";
+import type { Service } from "../components/planet/services";
 import { SWAP_POINT } from "../components/system/orbits";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 import softPin from "../utils/softPin";
 
-export default function Services() {
+interface Props {
+	services: Service[];
+}
+
+export default function Services({ services }: Props) {
 	const servicesRef = useHeaderAnchor("services");
 	const stageRef = useRef<HTMLDivElement>(null);
 
@@ -207,9 +211,11 @@ export default function Services() {
 										</li>
 									))}
 								</ul>
-								<p className="mt-4 text-sm text-slate-400 font-[family-name:var(--font-geist-mono)]">
-									Em projetos como {service.projects.join(" e ")}
-								</p>
+								{service.projects.length > 0 && (
+									<p className="mt-4 text-sm text-slate-400 font-[family-name:var(--font-geist-mono)]">
+										Em projetos como {service.projects.join(" e ")}
+									</p>
+								)}
 							</li>
 						))}
 					</ol>
