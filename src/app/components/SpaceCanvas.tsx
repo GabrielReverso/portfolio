@@ -103,6 +103,11 @@ export default function SpaceCanvas() {
 			bg.addColorStop(1, mix(HERO_TOP, DEEP, d));
 			ctx.fillStyle = bg;
 			ctx.fillRect(0, 0, width, height);
+			// Observatório: o céu inteiro escurece enquanto a lente observa
+			if (space.observe > 0) {
+				ctx.fillStyle = `rgba(0,0,0,${(space.observe * 0.45).toFixed(3)})`;
+				ctx.fillRect(0, 0, width, height);
+			}
 
 			// Depois do hero (céu escuro) o empurrão da rolagem some: a dobra
 			// espacial é exclusiva da abertura e o fundo recua para o conteúdo
@@ -112,8 +117,8 @@ export default function SpaceCanvas() {
 			// Calmaria pós-hero: só quando a dobra para (durante o hiperespaço o
 			// céu fica com densidade e brilho cheios)
 			const calmness = d * (1 - Math.min(space.warp, 1));
-			// Brilho cai para ~65% no espaço profundo
-			const dim = 1 - calmness * 0.35;
+			// Brilho cai para ~65% no espaço profundo, e mais com o observatório
+			const dim = (1 - calmness * 0.35) * (1 - space.observe * 0.6);
 
 			// Depois do hero, só ~55% das estrelas aparecem: o fundo recua
 			const visible = Math.round(stars.length * (1 - calmness * 0.45));
@@ -154,7 +159,7 @@ export default function SpaceCanvas() {
 				const len = 140;
 				const hx = shooting.x + Math.cos(angle) * 520 * shooting.progress;
 				const hy = shooting.y + Math.sin(angle) * 520 * shooting.progress;
-				const fade = Math.sin(shooting.progress * Math.PI) * (1 - d * 0.6);
+				const fade = Math.sin(shooting.progress * Math.PI) * (1 - d * 0.6) * (1 - space.observe);
 				const g = ctx.createLinearGradient(
 					hx - Math.cos(angle) * len,
 					hy - Math.sin(angle) * len,

@@ -4,10 +4,10 @@ import { YouTubeEmbed } from "@next/third-parties/google";
 import SimpleBar from "simplebar-react";
 import "simplebar-react/dist/simplebar.min.css";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { Fragment, ReactNode, useEffect, useRef } from "react";
 import FontelloIcon from "./shared/FontelloIcon";
 import ExternalLink from "./shared/ExternalLink";
-import { Project } from "./constellation/project-array";
+import { Project, ProjectBlock } from "@/app/content/projects";
 import { gsap, Flip } from "@/app/utils/gsap";
 import useReducedMotion from "@/app/utils/hooks/UseReducedMotion";
 
@@ -17,36 +17,6 @@ interface ModalProps {
 	origin: HTMLElement | null;
 	onClose: () => void;
 }
-
-const LINKEDIN = {
-	gabriel: "https://www.linkedin.com/in/gabriel-reverso-pereira",
-	gabrielSimoes: "https://www.linkedin.com/in/gabrielsimoest/",
-	felipe: "https://www.linkedin.com/in/felipe-granvile-494b75232/",
-	otavio: "https://www.linkedin.com/in/otaviormc/",
-	vitor: "https://www.linkedin.com/in/vitor-ferraz-marini/",
-	antony: "https://www.linkedin.com/in/antony-lampa-a834a32ab/",
-};
-
-const CODAP_SHOTS = [
-	require("../assets/projects/Codap-1.webp"),
-	require("../assets/projects/Codap-2.webp"),
-	require("../assets/projects/Codap-4.webp"),
-	require("../assets/projects/Codap-5.webp"),
-];
-const POWERBEAST_SHOTS = [
-	require("../assets/projects/powerbeast-2.webp"),
-	require("../assets/projects/powerbeast-3.webp"),
-];
-const CARDAPIUM_SHOTS = [
-	require("../assets/projects/Cardapium-1.webp"),
-	require("../assets/projects/Cardapium-2.webp"),
-];
-const ENCICLOPET_SHOTS = [
-	require("../assets/projects/Enciclopet-1.webp"),
-	require("../assets/projects/Enciclopet-3.webp"),
-	require("../assets/projects/Enciclopet-4.webp"),
-	require("../assets/projects/Enciclopet-2.webp"),
-];
 
 export default function ProjectModal({ project, origin, onClose }: ModalProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
@@ -60,6 +30,9 @@ export default function ProjectModal({ project, origin, onClose }: ModalProps) {
 
 		if (project && !dialog.open) {
 			dialog.showModal();
+			// O painel é o mesmo para todos os projetos: cada um abre do topo
+			// (depois de aberto; fechado, o dialog não tem caixa para rolar)
+			contentRef.current?.closest(".simplebar-content-wrapper")?.scrollTo(0, 0);
 			document.body.style.overflowY = "hidden";
 
 			if (!reducedMotion && morphRef.current) {
@@ -134,7 +107,7 @@ export default function ProjectModal({ project, origin, onClose }: ModalProps) {
 							className="flex flex-col px-5 md:px-10 lg:px-24 pb-10 modal"
 						>
 							{project && <ProjectFacts project={project} />}
-							{project && <ProjectBody type={project.type} />}
+							{project?.body.map((block, i) => <Block key={i} block={block} />)}
 						</div>
 					</SimpleBar>
 					<div className="md:hidden p-3 border-t border-[#251f57]">
@@ -188,326 +161,112 @@ function ProjectFacts({ project }: { project: Project }) {
 	);
 }
 
-function ProjectBody({ type }: { type: Project["type"] }) {
-	switch (type) {
-		case "codap":
-			return <CodapModal />;
-		case "powerbeast":
-			return <PowerBeastModal />;
-		case "jira":
-			return <JiraModal />;
-		case "cardapium":
-			return <CardapiumModal />;
-		case "enciclopet":
-			return <EnciclopetModal />;
-		default:
-			return null;
+/** Texto com as marcações do conteúdo: `*Nome*` (destaque) e `[texto](url)` (link) */
+function RichText({ text }: { text: string }) {
+	const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*)/g);
+	return (
+		<>
+			{parts.map((part, i) => {
+				const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+				if (link) {
+					return (
+						<ExternalLink key={i} href={link[2]}>
+							{link[1]}
+						</ExternalLink>
+					);
+				}
+				const strong = /^\*([^*]+)\*$/.exec(part);
+				if (strong) {
+					return (
+						<span key={i} className="project">
+							{strong[1]}
+						</span>
+					);
+				}
+				return <Fragment key={i}>{part}</Fragment>;
+			})}
+		</>
+	);
+}
+
+const IMAGE_SIZES = {
+	sm: "w-48 2xl:w-64",
+	md: "w-64 lg:w-[400px]",
+	lg: "w-full sm:w-[400px] 2xl:w-[600px]",
+};
+
+const GALLERY_IMAGES = {
+	portrait: "h-[420px] w-auto max-w-full",
+	landscape: "h-auto w-full md:w-[45%]",
+};
+
+/** Um bloco do corpo do modal (ver ProjectBlock em content/projects/types.ts) */
+function Block({ block }: { block: ProjectBlock }) {
+	if (block.kind === "video") {
+		return (
+			<div className="w-full max-w-[700px] self-center my-10">
+				<YouTubeEmbed videoid={block.youtubeId} width={700} playlabel={block.label} />
+			</div>
+		);
 	}
-}
 
-function CodapModal() {
-	return (
-		<>
-			<div className="flex flex-col-reverse 2xl:flex-row gap-5 2xl:gap-10">
-				<Image
-					className="self-center h-auto 2xl:h-[500px] w-48 2xl:w-auto rounded-xl"
-					src={require("../assets/Cody.webp")}
-					alt=""
-					loading="lazy"
-					aria-hidden
-					unoptimized
-					style={{ filter: "drop-shadow(0 0 10px #00000070)" }}
-				/>
-				<div className="flex flex-col md:my-auto">
-					<p className="text-lg md:text-2xl mb-5">
-						<span className="project">Codap</span> é um aplicativo
-						open-source Android desenvolvido em React Native por{" "}
-						<ExternalLink href={LINKEDIN.gabriel}>
-							Gabriel Reverso Pereira
-						</ExternalLink>{" "}
-						e{" "}
-						<ExternalLink href={LINKEDIN.gabrielSimoes}>
-							Gabriel Simões
-						</ExternalLink>{" "}
-						como proposta para o 14º desafio da engenharia da
-						computação na Universidade de Ribeirão Preto (UNAERP),
-						conquistando o primeiro lugar no desafio.
-					</p>
-					<p className="text-lg md:text-2xl mb-5">
-						O objetivo do <span className="project">Codap</span> é
-						proporcionar uma educação prática em HTML, CSS e
-						JavaScript para futuros desenvolvedores web. O aplicativo
-						oferece diversas aulas interativas que permitem explorar
-						e aprender sobre os fundamentos básicos e avançados do
-						desenvolvimento web.
-					</p>
-					<p className="text-lg md:text-2xl mb-3 break-words">
-						Confira o site oficial:{" "}
-						<ExternalLink href="https://codap.gabrielsimoesdeveloper.com.br">
-							codap.gabrielsimoesdeveloper.com.br
-						</ExternalLink>
-					</p>
-					<p className="text-lg md:text-2xl">
-						<ExternalLink href="https://github.com/gabrielsimoest/Codap">
-							<FontelloIcon
-								name={"icon-github-circled"}
-								classStyling="mr-1"
-							/>
-							Repositório do GitHub
-						</ExternalLink>
-					</p>
-				</div>
-			</div>
-			<div className="flex flex-col md:flex-wrap md:flex-row items-center md:justify-center gap-10 my-10">
-				{CODAP_SHOTS.map((src, n) => (
+	if (block.kind === "gallery") {
+		return (
+			<div className="flex flex-row flex-wrap items-center justify-center gap-10 my-10">
+				{block.images.map((src, n) => (
 					<Image
 						key={n}
-						className="h-auto md:h-[500px] w-60 md:w-auto rounded-xl shadow-lg shadow-black"
+						className={`${GALLERY_IMAGES[block.orientation]} rounded-xl shadow-lg shadow-black`}
 						src={src}
-						alt="Captura de tela do aplicativo Codap"
+						alt={block.alt}
 						loading="lazy"
 						unoptimized
 					/>
 				))}
 			</div>
-			<div className="w-full max-w-[700px] self-center mb-10">
-				<YouTubeEmbed
-					videoid="0AGsBIzTWEE"
-					width={700}
-					playlabel="Assistir ao vídeo do Codap"
-				/>
-			</div>
-		</>
-	);
-}
+		);
+	}
 
-function PowerBeastModal() {
-	return (
-		<>
-			<div className="flex flex-col-reverse 2xl:flex-row gap-5 2xl:gap-10 mb-14">
-				<Image
-					className="self-center h-auto w-56 lg:w-[400px] 2xl:w-[500px] rounded-xl"
-					src={require("../assets/projects/powerbeast-icon.webp")}
-					alt=""
-					loading="lazy"
-					aria-hidden
-					unoptimized
-					style={{ filter: "drop-shadow(0 0 10px #00000060)" }}
-				/>
-				<p className="text-lg md:text-2xl my-auto">
-					<span className="project">Power Beast</span> é um aplicativo
-					de monitoramento e otimização de baterias de notebooks
-					dedicado ao público gamer. Desenvolvido inicialmente em Go
-					por{" "}
-					<ExternalLink href={LINKEDIN.gabriel}>
-						Gabriel Reverso Pereira
-					</ExternalLink>{" "}
-					e{" "}
-					<ExternalLink href={LINKEDIN.felipe}>
-						Felipe Granvile
-					</ExternalLink>{" "}
-					como proposta para o 16º desafio da engenharia da computação
-					na Universidade de Ribeirão Preto (UNAERP), onde alcançou o
-					segundo lugar. Refeito recentemente utilizando React e
-					Electron, proporcionando uma interface mais intuitiva e
-					agradável aos usuários.
+	const text: ReactNode = (
+		<div className="flex flex-col gap-5 my-auto">
+			{block.paragraphs.map((paragraph, n) => (
+				<p key={n} className="text-lg md:text-2xl break-words">
+					<RichText text={paragraph} />
 				</p>
-			</div>
-			<div className="flex flex-col lg:flex-row gap-10 mt-5 mb-16">
-				<div className="my-auto">
-					<p className="text-lg md:text-2xl">
-						Além de um otimizador e um overlay para monitoramento da
-						bateria, o menu do{" "}
-						<span className="project">Power Beast</span> conta com
-						as seguintes informações:
-					</p>
-					<ul className="text-lg md:text-2xl list-inside list-disc pl-5 pt-5 marker:text-blue-500">
-						<li>Porcentagem da bateria</li>
-						<li>Vida útil</li>
-						<li>Tempo restante</li>
-						<li>Estado atual</li>
-					</ul>
-				</div>
-				<Image
-					className="self-center h-auto w-full sm:w-[400px] 2xl:w-[700px] rounded-xl shadow-lg shadow-black"
-					src={require("../assets/projects/powerbeast-1.webp")}
-					alt="Captura de tela do menu principal do Power Beast"
-					loading="lazy"
-					unoptimized
-				/>
-			</div>
-			<p className="text-lg md:text-2xl">
-				Em informações avançadas é possível ver outras informações como:
-				capacidade atual, capacidade de projeto, capacidade total e
-				voltagem, além de informações da CPU e da memória RAM.
-			</p>
-			<div className="flex flex-col md:flex-wrap md:flex-row items-center md:justify-center gap-10 mt-10">
-				{POWERBEAST_SHOTS.map((src, n) => (
-					<Image
-						key={n}
-						className="h-auto w-[90%] md:w-[45%] rounded-xl shadow-lg shadow-black"
-						src={src}
-						alt="Captura de tela das informações avançadas do Power Beast"
-						loading="lazy"
-						unoptimized
-					/>
-				))}
-			</div>
-			<p className="my-10 text-lg md:text-2xl">
-				Confira o site oficial:{" "}
-				<ExternalLink href="https://powerbeast.com.br">
-					powerbeast.com.br
-				</ExternalLink>
-			</p>
-		</>
+			))}
+			{block.list && (
+				<ul className="text-lg md:text-2xl list-inside list-disc pl-5 marker:text-blue-500">
+					{block.list.map((item) => (
+						<li key={item}>
+							<RichText text={item} />
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
 	);
-}
+	if (!block.image) return <div className="mb-10">{text}</div>;
 
-function JiraModal() {
+	const { src, alt, size } = block.image;
+	const decorative = !alt;
 	return (
-		<>
-			<div className="flex flex-col-reverse xl:flex-row gap-10 mb-14">
-				<Image
-					className="self-center h-auto w-[300px] lg:w-[400px] rounded-xl"
-					src={require("../assets/projects/jira-logo.webp")}
-					alt=""
-					loading="lazy"
-					aria-hidden
-					unoptimized
-					style={{ filter: "drop-shadow(0 0 20px #00000060)" }}
-				/>
-				<div className="flex flex-col justify-around gap-5">
-					<p className="text-lg md:text-2xl">
-						<span className="project">J.I.R.A</span> é um
-						manipulador robótico com visão computacional, fabricado
-						com impressora 3D e motorizado por ESP32. Inicialmente
-						desenvolvido por{" "}
-						<ExternalLink href={LINKEDIN.otavio}>
-							Otávio Ribeiro
-						</ExternalLink>
-						,{" "}
-						<ExternalLink href={LINKEDIN.vitor}>
-							Vitor Ferraz Marini
-						</ExternalLink>{" "}
-						e{" "}
-						<ExternalLink href={LINKEDIN.felipe}>
-							Felipe Granvile
-						</ExternalLink>
-						, <span className="project">J.I.R.A</span> é capaz de
-						distinguir entre as cores azul, amarelo e vermelho e
-						separá-las de acordo com seu algoritmo.
-					</p>
-					<p className="text-lg md:text-2xl">
-						Posteriormente, participei do desenvolvimento de um
-						aplicativo multiplataforma utilizando React Native e Expo
-						para o <span className="project">J.I.R.A</span>. Este
-						aplicativo permite controlar remotamente em tempo real o
-						braço robótico, utilizando uma comunicação HTTP com a
-						ESP32.
-					</p>
-				</div>
-			</div>
-			<div className="w-full max-w-[700px] self-center my-6">
-				<YouTubeEmbed
-					videoid="wC7iCR1UBZc"
-					width={700}
-					playlabel="Assistir ao vídeo do J.I.R.A"
-				/>
-			</div>
-		</>
-	);
-}
-
-function CardapiumModal() {
-	return (
-		<>
-			<div className="flex flex-col mb-14">
-				<p className="text-lg md:text-2xl">
-					<span className="project">Cardapium</span> é um site
-					experimental desenvolvido por{" "}
-					<ExternalLink href={LINKEDIN.gabriel}>
-						Gabriel Reverso Pereira
-					</ExternalLink>{" "}
-					e{" "}
-					<ExternalLink href={LINKEDIN.felipe}>
-						Felipe Granvile
-					</ExternalLink>
-					. Utilizando Vue.js e Tailwind, o site conta com um servidor
-					PHP para simular um cardápio online.
-				</p>
-				<p className="text-lg md:text-2xl mt-5">
-					O site possui código aberto e permite realizar login e
-					cadastro. Além disso, os usuários podem efetuar pedidos de
-					forma interativa.
-				</p>
-			</div>
-			<div className="flex flex-row flex-wrap justify-center gap-10 mt-4">
-				{CARDAPIUM_SHOTS.map((src, n) => (
-					<Image
-						key={n}
-						className="h-auto w-[550px] rounded-xl shadow-lg shadow-black"
-						src={src}
-						alt="Captura de tela do site Cardapium"
-						loading="lazy"
-						unoptimized
-					/>
-				))}
-			</div>
-			<p className="my-10 text-lg md:text-2xl">
-				<ExternalLink href="https://github.com/GabrielReverso/cardapium">
-					<FontelloIcon
-						name={"icon-github-circled"}
-						classStyling="mr-1"
-					/>
-					Repositório do GitHub
-				</ExternalLink>
-			</p>
-		</>
-	);
-}
-
-function EnciclopetModal() {
-	return (
-		<>
-			<div className="flex flex-col mb-14">
-				<p className="text-lg md:text-2xl">
-					<span className="project">Enciclopet</span> é um aplicativo
-					guia de raças multiplataforma desenvolvido em React Native e
-					Expo por{" "}
-					<ExternalLink href={LINKEDIN.gabriel}>
-						Gabriel Reverso Pereira
-					</ExternalLink>{" "}
-					e{" "}
-					<ExternalLink href={LINKEDIN.antony}>Antony Lampa</ExternalLink>{" "}
-					como proposta para o 18º desafio da engenharia da computação
-					na Universidade de Ribeirão Preto (UNAERP), chegando às
-					finais do desafio.
-				</p>
-				<p className="text-lg md:text-2xl mt-5">
-					O aplicativo contém mais de 50 raças de cães e gatos para os
-					usuários explorarem e descobrirem. Além disso, possui uma
-					seção dedicada às doenças mais comuns que os pets podem ter.
-				</p>
-			</div>
-			<div className="flex flex-row flex-wrap justify-center gap-10 mt-4">
-				{ENCICLOPET_SHOTS.map((src, n) => (
-					<Image
-						key={n}
-						className="h-[400px] w-auto rounded-xl shadow-lg shadow-black"
-						src={src}
-						alt="Captura de tela do aplicativo Enciclopet"
-						loading="lazy"
-						unoptimized
-					/>
-				))}
-			</div>
-			<div className="w-full max-w-[700px] self-center my-16">
-				<YouTubeEmbed
-					videoid="dbHEjlDOqZY"
-					width={700}
-					playlabel="Assistir ao vídeo do Enciclopet"
-				/>
-			</div>
-		</>
+		<div
+			className={`flex flex-col-reverse gap-6 xl:gap-10 mb-12 ${
+				block.imageSide === "end" ? "xl:flex-row-reverse" : "xl:flex-row"
+			}`}
+		>
+			<Image
+				className={`self-center h-auto shrink-0 rounded-xl ${IMAGE_SIZES[size]} ${
+					decorative ? "" : "shadow-lg shadow-black"
+				}`}
+				src={src}
+				alt={alt ?? ""}
+				aria-hidden={decorative || undefined}
+				loading="lazy"
+				unoptimized
+				style={decorative ? { filter: "drop-shadow(0 0 10px #00000070)" } : undefined}
+			/>
+			{text}
+		</div>
 	);
 }

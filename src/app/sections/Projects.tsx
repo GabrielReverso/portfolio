@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import ProjectModal from "../components/ProjectModal";
 import ExternalLink from "../components/shared/ExternalLink";
 import FontelloIcon from "../components/shared/FontelloIcon";
-import ProjectConstellation from "../components/constellation/ProjectConstellation";
-import { Project } from "../components/constellation/project-array";
+import ProjectObservatory from "../components/observatory/ProjectObservatory";
+import { Project } from "../content/projects";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
@@ -51,10 +51,10 @@ export default function Projects() {
 				<section id="projects" aria-labelledby="projects-title">
 					<div
 						ref={stageRef}
-						data-constellation-stage
+						data-observatory-stage
 						className="projects-stage flex flex-col py-20"
 					>
-						<div className="projects-heading wrapper w-full !h-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+						<div className="projects-heading relative z-10 wrapper w-full !h-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
 							<div>
 							<h2
 								id="projects-title"
@@ -63,8 +63,8 @@ export default function Projects() {
 								Projetos
 							</h2>
 							<p className="text-2xl md:text-3xl leading-normal max-w-3xl">
-								Uma constelação dos projetos mais importantes de que
-								participei, ligados pelo que têm em comum
+								Os projetos mais importantes de que participei,
+								observados e catalogados um a um
 							</p>
 							</div>
 							<ExternalLink
@@ -75,7 +75,7 @@ export default function Projects() {
 								Todos no GitHub
 							</ExternalLink>
 						</div>
-						<ProjectConstellation
+						<ProjectObservatory
 							onOpen={(project, origin) =>
 								setOpenProject({ project, origin })
 							}

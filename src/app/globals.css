@@ -364,13 +364,8 @@ html:not(.scenes-ready) .page-root {
 	@apply text-lg font-bold;
 }
 
-.fact-chip,
-.star-chip {
+.fact-chip {
 	@apply inline-flex items-center rounded-md border border-[#302b63] bg-[#191442] px-2 py-0.5 text-xs font-normal text-slate-200;
-}
-
-.star-chip--platform {
-	@apply border-cyan-900 bg-[#082f3a] text-cyan-200 whitespace-nowrap;
 }
 
 /* ---------- Halo adormecido: só acende no hover/foco ---------- */
@@ -394,98 +389,218 @@ html:not(.scenes-ready) .page-root {
 	outline: none;
 }
 
-/* ---------- Projetos: viagem pela constelação ---------- */
+/* ---------- Projetos: observatório ---------- */
 
-.project-star {
-	transition:
-		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-		filter 0.3s ease-out;
+.project-astro {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.875rem;
+	border-radius: 9999px;
+	outline: none;
 }
 
-/* Esmaecido por filtro no conteúdo interno: o botão recebe opacidade e
-   filtro da cena (GSAP), que anulariam um filtro aplicado nele */
-.project-star > span {
-	transition: filter 0.3s ease-out;
-}
-
-.project-star.is-dimmed > span {
-	filter: brightness(0.4) saturate(0.5);
-}
-
-.star-cutout {
-	transition:
-		transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-		filter 0.5s ease-out;
-	transform-origin: 50% 100%;
-}
-
-.project-star:hover .star-cutout,
-.project-star:focus-visible .star-cutout {
-	transform: translateY(-14%) scale(1.12);
-	filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55));
-}
-
-
-/* Painel da stack da estrela compacta: aparece no hover/foco */
-.project-star--compact .star-stack {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: calc(100% + 0.5rem);
-	padding: 0.625rem 0.75rem;
-	border-radius: 0.75rem;
-	border: 1px solid #302b63;
-	background: #0f0c29;
-	opacity: 0;
-	transform: translateY(-6px);
+/* Ainda não passou pela lente: fora de foco e sem cliques */
+.project-astro:not(.is-discovered) {
 	pointer-events: none;
+}
+
+.astro-art {
+	position: relative;
+	display: block;
+	width: 8rem;
+	height: 8rem;
+	border-radius: 9999px;
 	transition:
-		opacity 0.25s ease-out,
+		opacity 0.6s ease-out,
+		filter 0.6s ease-out,
 		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-star--compact:hover .star-stack,
-.project-star--compact:focus-visible .star-stack {
-	opacity: 1;
-	transform: translateY(0);
+.project-astro:not(.is-discovered) .astro-art {
+	filter: brightness(0.45) blur(3px);
 }
 
-/* Constelação — celular e base: trilha vertical em zigue-zague */
-.constellation-list {
+/* Halo circular (animated-shadow) que acende no hover e no foco do botão */
+.astro-art.animated-shadow::before,
+.astro-art.animated-shadow::after {
+	border-radius: 9999px;
+}
+
+.project-astro:focus-visible .halo-dormant::before,
+.project-astro:focus-visible .halo-dormant::after {
+	opacity: 1;
+	animation-play-state: running;
+}
+
+.astro-disc {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border-radius: 9999px;
+	box-shadow: inset 0 0 0 1px rgba(153, 246, 255, 0.25);
+}
+
+/* Arte recortada: fica no disco e "sai" dele no hover/foco */
+.astro-cutout {
+	width: 82%;
+	height: 82%;
+	object-fit: contain;
+	transform-origin: 50% 100%;
+	transition:
+		transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+		filter 0.5s ease-out;
+}
+
+.project-astro:hover .astro-cutout,
+.project-astro:focus-visible .astro-cutout {
+	transform: translateY(-12%) scale(1.14);
+	filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* Etiqueta de catálogo: aparece na descoberta */
+.astro-tag {
 	display: flex;
 	flex-direction: column;
-	gap: 4rem;
-	width: min(90%, 36rem);
-	margin-inline: auto;
-	padding-block: 2.5rem;
+	align-items: center;
+	gap: 0.125rem;
+	font-family: var(--font-geist-mono);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.5;
+	white-space: nowrap;
+	color: #a5f3fc;
+	opacity: 0;
+	transform: translateY(-0.375rem);
+	transition:
+		opacity 0.5s ease-out,
+		transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.project-astro.is-discovered .astro-tag {
+	opacity: 1;
+	transform: none;
+}
 
+.astro-tag__award {
+	color: #fda4af;
+}
 
-/* Desktop: constelação livre, posições de project-array */
+/* Lente grande: só no desktop; centrada em --lens-x/--lens-y */
+.observatory-lens {
+	display: none;
+}
+
+.telescope-lens {
+	position: relative;
+}
+
+/* Leitura do instrumento dentro do anel, abaixo da etiqueta do astro:
+   acompanha a lente em qualquer ponto do céu, inclusive nas bordas */
+.telescope-lens__hud {
+	position: absolute;
+	left: 50%;
+	top: 83%;
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.125rem;
+	font-family: var(--font-geist-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.12em;
+	white-space: nowrap;
+	color: rgba(103, 232, 249, 0.55);
+}
+
+/* Tela inteira escurecida fora da lente: oculta até a cena rodar (GSAP).
+   Cobre o palco todo (que corta o excesso); o título fica por cima */
+.observatory-shade {
+	position: absolute;
+	z-index: 1;
+	inset: -100vh -100vw;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	background: radial-gradient(
+		circle at calc(var(--lens-x) + 100vw) calc(var(--lens-y) + 100vh),
+		rgba(153, 246, 255, 0.03) 12.5rem,
+		rgba(2, 1, 10, 0.86) 13.25rem
+	);
+}
+
+/* Celular e base: lista vertical, cada astro numa mini-lente */
+.observatory-list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3.5rem;
+	padding-block: 3rem;
+}
+
+.observatory-slot {
+	position: relative;
+	display: grid;
+	justify-items: center;
+}
+
+.astro-minilens {
+	position: absolute;
+	left: 50%;
+	top: 4rem;
+	width: 12rem;
+	height: 12rem;
+	transform: translate(-50%, -50%);
+}
+
+/* Desktop: céu livre, posições de project-array, lente grande */
 @media screen and (min-width: 1024px) {
-	.constellation-area {
-		height: 40rem;
+	.observatory-area {
+		height: 38rem;
 		width: min(86vw, 78rem);
 		margin-inline: auto;
 	}
 
-	.constellation-list {
+	.observatory-list {
 		display: block;
 		position: absolute;
 		inset: 0;
-		width: auto;
-		margin: 0;
 		padding: 0;
 	}
 
-	.constellation-slot {
+	.observatory-slot {
 		position: absolute;
-		left: var(--star-x);
-		top: var(--star-y);
-		transform: translate(-50%, -50%);
+		left: var(--astro-x);
+		top: var(--astro-y);
+		/* O centro da arte fica na posição (a etiqueta pende abaixo) */
+		transform: translate(-50%, -4rem);
 	}
 
+	.astro-minilens {
+		display: none;
+	}
+
+	.observatory-lens {
+		display: block;
+		position: absolute;
+		z-index: 2;
+		left: var(--lens-x);
+		top: var(--lens-y);
+		width: 26rem;
+		height: 26rem;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	.observatory-lens .telescope-lens {
+		width: 100%;
+		height: 100%;
+	}
 }
 
 /* ---------- Hero: céu estrelado ---------- */
@@ -506,8 +621,9 @@ html:not(.scenes-ready) .page-root {
 		animation: none;
 	}
 
-	.project-star,
-	.star-cutout,
+	.astro-art,
+	.astro-cutout,
+	.astro-tag,
 	.skip-link {
 		transition: none;
 	}
@@ -1036,7 +1152,7 @@ html:not(.scenes-ready) .page-root {
 
 /* Cenas fixas: só com a cena rodando (desktop + movimento) */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-	[data-constellation-stage],
+	[data-observatory-stage],
 	[data-timeline-stage] {
 		height: 100vh;
 		overflow: hidden;
@@ -1064,9 +1180,15 @@ html:not(.scenes-ready) .page-root {
 		min-height: 100vh;
 	}
 
-	.constellation-area {
+	.observatory-area {
 		height: auto;
 		flex: 1;
+	}
+
+	/* Com a cena, o astro só aparece quando a lente chega */
+	.observatory-area .project-astro:not(.is-discovered) .astro-art {
+		opacity: 0;
+		filter: blur(8px);
 	}
 
 	.timeline {

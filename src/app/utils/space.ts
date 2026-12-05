@@ -14,6 +14,8 @@ export const space = {
 	scrollBoost: 0,
 	/** Aproximação do buraco negro do Contato (0 = longe, 1 = chegada) */
 	singularity: 0,
+	/** Observatório de Projetos: o céu escurece enquanto a lente observa (0 → 1) */
+	observe: 0,
 };
 
 export type Space = typeof space;
