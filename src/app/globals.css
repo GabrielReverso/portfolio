@@ -706,7 +706,8 @@ html:not(.scenes-ready) .page-root {
 }
 
 .timeline-rail {
-	background: #251f57;
+	/* Tracejado, como a trajetória do desktop */
+	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0 2px, transparent 2px 11px);
 }
 
 .timeline-progress {
@@ -761,13 +762,14 @@ html:not(.scenes-ready) .page-root {
 		transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Estação acesa: anel e núcleo, como na trajetória do desktop */
 .timeline-item.is-active .timeline-dot {
-	background: #99f6ff;
 	border-color: #99f6ff;
-	transform: translate(-50%, -50%) scale(1.25);
+	transform: translate(-50%, -50%) scale(1.2);
 	box-shadow:
-		0 0 10px 2px rgba(153, 246, 255, 0.8),
-		0 0 28px 8px rgba(61, 52, 173, 0.6);
+		0 0 8px 1px rgba(153, 246, 255, 0.55),
+		inset 0 0 0 3px #0f0c29,
+		inset 0 0 0 10px #99f6ff;
 }
 
 .timeline-card {
@@ -824,24 +826,42 @@ html:not(.scenes-ready) .page-root {
 	}
 }
 
-/* ---------- Currículo: linha do tempo horizontal (desktop com movimento) ---------- */
+/* ---------- Currículo: trajetória de missão (desktop com movimento) ---------- */
 
 .htl {
 	display: none;
 }
 
-.htl-year {
-	/* Na faixa do título, à direita: os cards do trilho nunca passam aqui */
+/* Relógio de missão, na faixa do título: a base encosta no topo da linha do
+   tempo (.timeline-root, a referência do absolute). Fica acima do ponto mais alto da trajetória; os cards ficam
+   abaixo dela */
+.htl-clock {
 	position: absolute;
 	right: 5vw;
-	top: 5rem;
+	bottom: 100%;
 	z-index: 0;
 	pointer-events: none;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.25rem;
+}
+
+.htl-clock__label {
+	font-family: var(--font-geist-mono);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: rgba(153, 246, 255, 0.6);
+}
+
+.htl-year {
 	/* Geist, não a Mono: o zero da Mono é cortado por uma barra */
 	font-family: var(--font-geist-sans);
 	font-weight: 800;
-	font-size: clamp(6rem, 11vw, 11rem);
-	line-height: 1;
+	font-size: clamp(4.5rem, 8vw, 8rem);
+	line-height: 0.9;
 	/* Contorno pelo filtro #htl-year-outline (Timeline.tsx), não por
 	   text-stroke: o text-stroke contorna cada traço da fonte variável e
 	   mostra onde eles se sobrepõem (base do 1, cauda do 9). O filtro só
@@ -863,13 +883,12 @@ html:not(.scenes-ready) .page-root {
 	z-index: 1;
 	flex: 1;
 	display: flex;
-	align-items: center;
-	/* Desce o trilho: o card de cima não alcança o subtítulo do Currículo */
-	padding-top: 4.5rem;
+	/* Espaço entre o título (e o relógio) e o ponto mais alto da trajetória */
+	padding-top: 2.5rem;
 }
 
 .htl-track {
-	/* O trilho começa e termina no centro da tela */
+	/* A trajetória começa e termina no centro da tela */
 	padding-inline: 50vw;
 	will-change: transform;
 }
@@ -877,33 +896,95 @@ html:not(.scenes-ready) .page-root {
 .htl-rail {
 	position: relative;
 	width: 150vw;
-	height: 30rem;
+	height: 100%;
 }
 
-.htl-rail-line,
-.htl-progress {
+.htl-path {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+}
+
+.htl-path path {
+	vector-effect: non-scaling-stroke;
+	stroke-linecap: round;
+}
+
+.htl-path__planned {
+	stroke: rgba(255, 255, 255, 0.15);
+	stroke-width: 2;
+	stroke-dasharray: 2 9;
+}
+
+.htl-path__traveled {
+	stroke: url(#htl-traveled);
+	stroke-width: 2.5;
+}
+
+.htl-probe {
 	position: absolute;
 	left: 0;
-	top: 50%;
-	width: 100%;
-	height: 2px;
+	top: 0;
+	z-index: 2;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+
+.htl-probe__core,
+.htl-probe__trail {
+	position: absolute;
 	border-radius: 9999px;
-	transform: translateY(-50%);
+	transform: translate(-50%, -50%);
 }
 
-.htl-rail-line {
-	background: #251f57;
+.htl-probe__core {
+	left: 0;
+	top: 0;
+	width: 0.625rem;
+	height: 0.625rem;
+	background: #ecfeff;
+	box-shadow:
+		0 0 6px 1px rgba(153, 246, 255, 0.7),
+		0 0 18px 4px rgba(103, 232, 249, 0.25);
 }
 
-.htl-progress {
-	background: linear-gradient(to right, #99f6ff, #6634ad);
-	transform-origin: left center;
-	box-shadow: 0 0 12px rgba(153, 246, 255, 0.45);
+/* Rastro: três pontos decrescentes atrás da sonda, mais claros e mais
+   largos que o traço percorrido, para se destacarem sobre ele */
+.htl-probe__trail {
+	top: 0;
+	background: #ecfeff;
+	box-shadow: 0 0 4px rgba(153, 246, 255, 0.6);
 }
 
+.htl-probe__trail:nth-child(1) {
+	left: -0.875rem;
+	width: 0.4375rem;
+	height: 0.4375rem;
+	opacity: 0.6;
+}
+
+.htl-probe__trail:nth-child(2) {
+	left: -1.5rem;
+	width: 0.3125rem;
+	height: 0.3125rem;
+	opacity: 0.4;
+}
+
+.htl-probe__trail:nth-child(3) {
+	left: -2.0625rem;
+	width: 0.25rem;
+	height: 0.25rem;
+	opacity: 0.25;
+}
+
+/* Estações: os cards ficam sempre abaixo. A trajetória é um arco (côncava
+   para baixo), então abaixo de cada estação ela nunca passa pelo card */
 .htl-item {
 	position: absolute;
-	top: 50%;
 	width: 0;
 }
 
@@ -911,8 +992,8 @@ html:not(.scenes-ready) .page-root {
 	position: absolute;
 	left: 0;
 	top: 0;
-	width: 1.25rem;
-	height: 1.25rem;
+	width: 1.125rem;
+	height: 1.125rem;
 	border-radius: 9999px;
 	transform: translate(-50%, -50%);
 	background: #0f0c29;
@@ -925,17 +1006,19 @@ html:not(.scenes-ready) .page-root {
 }
 
 .htl-item.is-active .htl-dot {
-	background: #99f6ff;
+	background: #0f0c29;
 	border-color: #99f6ff;
-	transform: translate(-50%, -50%) scale(1.3);
+	transform: translate(-50%, -50%) scale(1.2);
 	box-shadow:
-		0 0 12px 3px rgba(153, 246, 255, 0.8),
-		0 0 32px 10px rgba(61, 52, 173, 0.6);
+		0 0 8px 1px rgba(153, 246, 255, 0.55),
+		inset 0 0 0 3px #0f0c29,
+		inset 0 0 0 10px #99f6ff;
 }
 
 .htl-item .timeline-card {
 	position: absolute;
 	left: 0;
+	top: 2.25rem;
 	width: 24rem;
 	opacity: 0.3;
 	transform: translate(-50%, 1.5rem);
@@ -943,14 +1026,6 @@ html:not(.scenes-ready) .page-root {
 		opacity 0.6s ease-out,
 		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
 		border-color 0.4s ease-out;
-}
-
-.htl-item--above .timeline-card {
-	bottom: 2.25rem;
-}
-
-.htl-item--below .timeline-card {
-	top: 2.25rem;
 }
 
 .htl-item.is-active .timeline-card {
@@ -973,6 +1048,8 @@ html:not(.scenes-ready) .page-root {
 	}
 
 	.timeline-root {
+		/* Referência do relógio de missão (.htl-clock) */
+		position: relative;
 		flex: 1;
 		display: flex;
 	}

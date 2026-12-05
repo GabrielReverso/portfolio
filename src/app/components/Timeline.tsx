@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import FontelloIcon from "./shared/FontelloIcon";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
 import softPin from "@/app/utils/softPin";
+import { trajectoryPath, trajectoryPoint, trajectoryY } from "./timeline/trajectory";
 
 export interface Milestone {
 	type: "academic" | "job";
@@ -21,6 +22,14 @@ interface Props {
 /** Ano no início e no fim do trilho horizontal (margem de meio ano) */
 const RAIL_FROM = 2017.5;
 const RAIL_TO = 2025.5;
+
+/**
+ * A trajetória é desenhada num viewBox fixo esticado sobre o trilho
+ * (`preserveAspectRatio="none"`); o traço não estica (`non-scaling-stroke`).
+ * Estações e sonda são posicionadas na mesma curva, em pixels do trilho.
+ */
+const VIEW = 1000;
+const PATH = trajectoryPath(VIEW, VIEW);
 
 function MilestoneCard({ m }: { m: Milestone }) {
 	return (
@@ -50,9 +59,10 @@ function MilestoneCard({ m }: { m: Milestone }) {
 /**
  * Linha do tempo guiada pela rolagem, em dois modos:
  * - desktop (com movimento): o palco ancestral `data-timeline-stage` fica
- *   fixo e a rolagem percorre um trilho horizontal de 2018 a 2025; um
- *   contador de ano grande avança, a linha cresce e cada marco acende e
- *   sobe quando o centro da tela passa por ele;
+ *   fixo e a rolagem percorre uma trajetória de missão de 2018 a 2025 (um
+ *   arco, `timeline/trajectory.ts`): uma sonda vai na ponta do trecho
+ *   percorrido, sempre no centro da tela, o relógio de missão no alto conta
+ *   o ano e cada marco acende quando a sonda passa pela estação dele;
  * - celular: trilho vertical que acompanha o centro da tela;
  * - movimento reduzido: trilho vertical completo, todos os marcos acesos.
  * O modo exibido é decidido por CSS com as mesmas media queries.
@@ -70,6 +80,8 @@ export default function Timeline({ milestones }: Props) {
 			const verticalItems = gsap.utils.toArray<HTMLElement>(".timeline [data-milestone]");
 			const rail = root.querySelector<HTMLElement>(".htl-rail");
 			const track = root.querySelector<HTMLElement>(".htl-track");
+			const probe = root.querySelector<HTMLElement>(".htl-probe");
+			const traveled = root.querySelector<SVGRectElement>(".htl-traveled-clip");
 			const railItems = gsap.utils.toArray<HTMLElement>(".htl [data-milestone]");
 
 			const mm = gsap.matchMedia();
@@ -92,10 +104,21 @@ export default function Timeline({ milestones }: Props) {
 						return;
 					}
 
-					if (desktop && rail && track) {
+					if (desktop && rail && track && probe && traveled) {
 						const stage = root.closest<HTMLElement>("[data-timeline-stage]");
 						if (!stage) return;
 						const railWidth = () => rail.offsetWidth;
+
+						// Sonda na ponta do percorrido; os marcos já passados acendem
+						const travel = (p: number) => {
+							const tip = trajectoryPoint(p, rail.offsetWidth, rail.offsetHeight);
+							gsap.set(probe, { x: tip.x, y: tip.y, rotation: tip.angle });
+							traveled.setAttribute("width", (p * VIEW).toFixed(1));
+							railItems.forEach((el) => {
+								const at = Number(el.dataset.at);
+								el.classList.toggle("is-active", p >= at - 0.001);
+							});
+						};
 
 						const scene = gsap.timeline({
 							defaults: { ease: "none" },
@@ -116,15 +139,13 @@ export default function Timeline({ milestones }: Props) {
 										Math.floor(RAIL_FROM + p * (RAIL_TO - RAIL_FROM))
 									);
 									setBigYear(current);
-									railItems.forEach((el) => {
-										const at = Number(el.dataset.at);
-										el.classList.toggle("is-active", p >= at - 0.001);
-									});
+									travel(p);
 								},
+								// Recarregar no meio da cena: a sonda já nasce no lugar
+								onRefresh: (self) => travel(self.progress),
 							},
-						})
-							.to(track, { x: () => -railWidth() }, 0)
-							.fromTo(".htl-progress", { scaleX: 0 }, { scaleX: 1 }, 0);
+						}).to(track, { x: () => -railWidth() }, 0);
+						travel(scene.scrollTrigger?.progress ?? 0);
 						if (scene.scrollTrigger) softPin(scene.scrollTrigger, stage);
 						return;
 					}
@@ -228,24 +249,52 @@ export default function Timeline({ milestones }: Props) {
 						</feMerge>
 					</filter>
 				</svg>
-				<p key={bigYear} aria-hidden="true" className="htl-year">
-					{bigYear}
-				</p>
+				{/* Relógio de missão: na altura do título, acima do ponto mais alto da trajetória */}
+				<div aria-hidden="true" className="htl-clock">
+					<span className="htl-clock__label">Ano</span>
+					<p key={bigYear} className="htl-year">
+						{bigYear}
+					</p>
+				</div>
 				<div className="htl-viewport">
 					<div className="htl-track">
 						<div className="htl-rail">
-							<span aria-hidden="true" className="htl-rail-line" />
-							<span aria-hidden="true" className="htl-progress" />
+							<svg
+								aria-hidden="true"
+								className="htl-path"
+								viewBox={`0 0 ${VIEW} ${VIEW}`}
+								preserveAspectRatio="none"
+							>
+								<defs>
+									{/* O percorrido é uma barra de progresso: ciano → violeta */}
+									<linearGradient id="htl-traveled" gradientUnits="userSpaceOnUse" x1="0" x2={VIEW} y1="0" y2="0">
+										<stop offset="0" stopColor="#99f6ff" />
+										<stop offset="1" stopColor="#8b5cf6" />
+									</linearGradient>
+									<clipPath id="htl-traveled-area">
+										<rect className="htl-traveled-clip" x="0" y={-VIEW} width="0" height={VIEW * 3} />
+									</clipPath>
+								</defs>
+								<path d={PATH} className="htl-path__planned" />
+								<path d={PATH} className="htl-path__traveled" clipPath="url(#htl-traveled-area)" />
+							</svg>
+							{/* Sonda: núcleo luminoso com rastro curto, girada na direção do movimento */}
+							<span aria-hidden="true" className="htl-probe">
+								<span className="htl-probe__trail" />
+								<span className="htl-probe__trail" />
+								<span className="htl-probe__trail" />
+								<span className="htl-probe__core" />
+							</span>
 							<ol className="htl-list">
-								{milestones.map((m, i) => {
+								{milestones.map((m) => {
 									const at = (m.start - RAIL_FROM) / (RAIL_TO - RAIL_FROM);
 									return (
 										<li
 											key={m.title}
 											data-milestone
 											data-at={at}
-											className={`htl-item ${i % 2 === 0 ? "htl-item--above" : "htl-item--below"}`}
-											style={{ left: `${at * 100}%` }}
+											className="htl-item"
+											style={{ left: `${at * 100}%`, top: `${trajectoryY(at) * 100}%` }}
 										>
 											<span aria-hidden="true" className="htl-dot" />
 											<MilestoneCard m={m} />
