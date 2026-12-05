@@ -82,7 +82,7 @@ export default function MainSection() {
 
 					// Cena 1 — saída: a câmera avança, Gabriel sai de cena e o céu
 					// escurece em dobra espacial. Tudo amarrado à rolagem.
-					const name = SplitText.create(".hero-name", { type: "chars" });
+					const name = SplitText.create(".hero-name", { type: "chars", aria: "none" });
 
 					const scene = gsap.timeline({
 						defaults: { ease: "none" },
@@ -172,7 +172,13 @@ export default function MainSection() {
 						<span className="hero-fade block text-2xl md:text-3xl font-normal">
 							Olá, eu sou o
 						</span>
-						<span className="hero-name block font-bold text-6xl md:text-7xl mt-4 text-cyan-400">
+						{/* O nome é dividido em letras na animação: as letras ficam
+						    fora da árvore de acessibilidade e o leitor lê esta cópia */}
+						<span className="sr-only">Gabriel</span>
+						<span
+							aria-hidden="true"
+							className="hero-name block font-bold text-6xl md:text-7xl mt-4 text-cyan-400"
+						>
 							Gabriel
 						</span>
 					</h1>

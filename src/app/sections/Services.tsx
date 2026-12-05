@@ -85,7 +85,7 @@ export default function Services() {
 					defaults: { ease: "power2.out" },
 					scrollTrigger: { trigger: section, start: "top 80%", end: "top 40%", scrub: 1 },
 				})
-					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0)
+					.from(".services-heading > *", { y: 40, opacity: 0, stagger: 0.08, duration: 0.4 }, 0)
 					// A chegada anima o conteúdo do primeiro painel e o grupo das
 					// estações, nunca o próprio painel/estação: esses são da cena fixa.
 					// Duas tweens em scrub no mesmo elemento disputam o valor quando a

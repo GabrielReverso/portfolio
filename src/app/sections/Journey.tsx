@@ -23,7 +23,7 @@ export default function Journey() {
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
 				gsap.from(".journey-heading > *", {
 					y: 80,
-					autoAlpha: 0,
+					opacity: 0,
 					filter: "blur(10px)",
 					stagger: 0.12,
 					ease: "none",

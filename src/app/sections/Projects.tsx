@@ -23,7 +23,7 @@ export default function Projects() {
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
 				gsap.from(".projects-heading > *", {
 					y: 80,
-					autoAlpha: 0,
+					opacity: 0,
 					filter: "blur(10px)",
 					stagger: 0.15,
 					ease: "none",

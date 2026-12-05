@@ -51,7 +51,7 @@ export default function Technologies() {
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
 				gsap.from(".tech-heading > *", {
 					y: 70,
-					autoAlpha: 0,
+					opacity: 0,
 					filter: "blur(10px)",
 					stagger: 0.12,
 					ease: "none",
