@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Endereço do portfólio novo: para trocar o destino, edite só esta linha */
-const NEW_SITE_URL = "https://portfolio-smoky-six-51.vercel.app";
+const NEW_SITE_URL = "https://gabrielreverso.dev.br";
 /** Segundos até levar ao site novo sozinho */
 const SECONDS = 10;
 /** Quem escolhe ficar não é perguntado de novo durante a sessão */
