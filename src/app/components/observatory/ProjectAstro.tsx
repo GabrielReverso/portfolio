@@ -37,7 +37,7 @@ export default function ProjectAstro({ project, discovered, onOpen }: Props) {
 						src={project.cover.image}
 						alt=""
 						aria-hidden
-						unoptimized
+						sizes="128px"
 						loading="lazy"
 						className={project.cover.cutout ? "astro-cutout" : "h-full w-full object-cover"}
 					/>

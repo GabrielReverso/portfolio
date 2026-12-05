@@ -74,6 +74,18 @@ const IMAGE_SIZES = {
 	lg: "w-full sm:w-[400px] 2xl:w-[600px]",
 };
 
+/** Largura real de cada tamanho (espelha IMAGE_SIZES), para o navegador pedir o arquivo certo */
+const IMAGE_SIZES_ATTR = {
+	sm: "(min-width: 1536px) 256px, 192px",
+	md: "(min-width: 1024px) 400px, 256px",
+	lg: "(min-width: 1536px) 600px, (min-width: 640px) 400px, 100vw",
+};
+
+const GALLERY_SIZES_ATTR = {
+	portrait: "260px",
+	landscape: "(min-width: 768px) 45vw, 100vw",
+};
+
 const GALLERY_IMAGES = {
 	portrait: "h-[420px] w-auto max-w-full",
 	landscape: "h-auto w-full md:w-[45%]",
@@ -98,8 +110,8 @@ function Block({ block }: { block: ProjectBlock }) {
 						className={`${GALLERY_IMAGES[block.orientation]} rounded-xl shadow-lg shadow-black`}
 						src={src}
 						alt={block.alt}
+						sizes={GALLERY_SIZES_ATTR[block.orientation]}
 						loading="lazy"
-						unoptimized
 					/>
 				))}
 			</div>
@@ -141,8 +153,8 @@ function Block({ block }: { block: ProjectBlock }) {
 				src={src}
 				alt={alt ?? ""}
 				aria-hidden={decorative || undefined}
+				sizes={IMAGE_SIZES_ATTR[size]}
 				loading="lazy"
-				unoptimized
 				style={decorative ? { filter: "drop-shadow(0 0 10px #00000070)" } : undefined}
 			/>
 			{text}

@@ -66,7 +66,6 @@ export default function LogoLink({
 				src={logoMap[logoName]}
 				alt=""
 				loading="lazy"
-				unoptimized
 			/>
 			<span
 				className={`whitespace-nowrap ${

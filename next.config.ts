@@ -12,7 +12,13 @@ const adminHeaders = [
 const nextConfig: NextConfig = {
 	reactStrictMode: true,
 	images: {
-		unoptimized: true,
+		formats: ["image/avif", "image/webp"],
+		// O otimizador só atende as imagens do conteúdo do CMS e as do próprio
+		// código (importadas, em /_next/static/media); qualquer outro caminho dá 400
+		localPatterns: [
+			{ pathname: "/content/**", search: "" },
+			{ pathname: "/_next/static/media/**", search: "" },
+		],
 	},
 	async headers() {
 		return [

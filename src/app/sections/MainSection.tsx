@@ -255,7 +255,7 @@ export default function MainSection({ contact }: Props) {
 								className="relative block w-full h-auto"
 								src={require("../assets/gabriel.webp")}
 								alt="Foto de Gabriel Reverso Pereira"
-								unoptimized
+								sizes="(min-width: 1024px) 40vw, 90vw"
 								priority
 							/>
 						</div>

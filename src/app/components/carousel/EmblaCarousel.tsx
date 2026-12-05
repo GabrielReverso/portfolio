@@ -55,7 +55,7 @@ const EmblaCarousel: React.FC<PropType> = ({ slides, options }) => {
 									<Image
 										className="block w-full h-auto"
 										src={certificate.image}
-										unoptimized
+										sizes="(min-width: 1024px) 560px, 100vw"
 										alt={`Certificado: ${certificate.description}`}
 										loading="lazy"
 										draggable={false}
