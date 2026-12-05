@@ -1,0 +1,40 @@
+items:
+  - title: "Aplicações web"
+    icon: web
+    description: "Sites e sistemas web rápidos, responsivos e acessíveis, do layout à publicação."
+    stack:
+      - "Next.js"
+      - "React"
+      - "Vue.js"
+      - "TypeScript"
+      - "Tailwind"
+    projects:
+      - "Cardapium"
+  - title: "Apps mobile"
+    icon: mobile
+    description: "Aplicativos Android e iOS a partir de uma única base de código, com cara e desempenho de app nativo."
+    stack:
+      - "React Native"
+      - "Expo"
+      - "TypeScript"
+    projects:
+      - "Codap"
+      - "Enciclopet"
+  - title: "Software desktop"
+    icon: desktop
+    description: "Programas para computador com interface moderna e acesso direto aos recursos da máquina."
+    stack:
+      - "Electron"
+      - "React"
+      - "Go"
+    projects:
+      - "Power Beast"
+  - title: "Software + hardware"
+    icon: hardware
+    description: "Aplicativos que conversam com o mundo físico: automação, sensores e controle de dispositivos."
+    stack:
+      - "React Native"
+      - "Expo"
+      - "ESP32"
+    projects:
+      - "J.I.R.A"

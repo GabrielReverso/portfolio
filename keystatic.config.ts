@@ -1,4 +1,5 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { LOGO_LABELS, LOGO_NAMES } from "./src/app/content/technologies/logos";
 
 /** "AAAA" ou "AAAA-MM" (mês de 01 a 12) */
 const DATE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
@@ -12,6 +13,20 @@ const HTTPS_LINK = /^https:\/\/\S+$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Caminho público de um PDF na pasta `public/` */
 const PDF_PATH = /^\/[^\s]+\.pdf$/;
+
+/** Logo de tecnologia (escolhido entre os que existem no código) e link do site dela */
+const techItem = fields.object({
+	logo: fields.select({
+		label: "Logo",
+		options: LOGO_NAMES.map((name) => ({ label: LOGO_LABELS[name], value: name })),
+		defaultValue: "react",
+	}),
+	link: fields.text({
+		label: "Site da tecnologia",
+		description: "Endereço completo, começando com https://",
+		validation: { isRequired: true, pattern: { regex: HTTPS_LINK, message: "Use um endereço https://" } },
+	}),
+});
 
 /**
  * Admin do conteúdo (Keystatic). Em desenvolvimento grava direto nos arquivos
@@ -49,6 +64,64 @@ export default config({
 						isRequired: true,
 						pattern: { regex: PDF_PATH, message: "Comece com / e termine em .pdf" },
 					},
+				}),
+			},
+		}),
+		services: singleton({
+			label: "O que eu faço",
+			path: "content/services",
+			schema: {
+				items: fields.array(
+					fields.object({
+						title: fields.text({ label: "Título", validation: { isRequired: true } }),
+						icon: fields.select({
+							label: "Ícone",
+							options: [
+								{ label: "Web", value: "web" },
+								{ label: "Mobile", value: "mobile" },
+								{ label: "Desktop", value: "desktop" },
+								{ label: "Software + hardware", value: "hardware" },
+							],
+							defaultValue: "web",
+						}),
+						description: fields.text({
+							label: "Descrição",
+							description: "Uma ou duas frases",
+							multiline: true,
+							validation: { isRequired: true },
+						}),
+						stack: fields.array(fields.text({ label: "Tecnologia", validation: { isRequired: true } }), {
+							label: "Tecnologias",
+							itemLabel: (props) => props.value,
+						}),
+						projects: fields.array(fields.text({ label: "Projeto", validation: { isRequired: true } }), {
+							label: "Projetos que seguiram por este caminho",
+							description: 'Aparecem como "Em projetos como…". Pode ficar vazio.',
+							itemLabel: (props) => props.value,
+						}),
+					}),
+					{
+						label: "Serviços",
+						description: "A ordem daqui é a ordem na página; a posição no planeta é calculada sozinha.",
+						itemLabel: (props) => props.fields.title.value,
+						validation: { length: { min: 1 } },
+					}
+				),
+			},
+		}),
+		technologies: singleton({
+			label: "Tecnologias",
+			path: "content/technologies",
+			schema: {
+				main: fields.array(techItem, {
+					label: "Principais (faixa de cima)",
+					itemLabel: (props) => LOGO_LABELS[props.fields.logo.value],
+					validation: { length: { min: 1 } },
+				}),
+				others: fields.array(techItem, {
+					label: "Outras (duas faixas menores)",
+					description: "Cada tecnologia só pode aparecer uma vez no total.",
+					itemLabel: (props) => LOGO_LABELS[props.fields.logo.value],
 				}),
 			},
 		}),

@@ -4,6 +4,10 @@ import { safeUrl } from "@/app/utils/safeUrl";
 import { dateValue, sortJourney } from "./journey";
 import type { JourneyEntry } from "./journey/types";
 import type { SiteContact } from "./contact";
+import { stationFor } from "./services";
+import { splitRows, type TechItem } from "./technologies";
+import { LOGO_NAMES, type LogoName } from "./technologies/logos";
+import type { Service, ServiceIcon } from "../components/planet/services";
 
 /**
  * Leitura do conteúdo editado no Keystatic (`content/`), no servidor e no
@@ -100,4 +104,60 @@ export async function loadJourney(): Promise<JourneyEntry[]> {
 		})
 	);
 	return sortJourney(entries);
+}
+
+const SERVICE_ICONS: readonly ServiceIcon[] = ["web", "mobile", "desktop", "hardware"];
+
+/** Serviços de "O que eu faço", na ordem do admin, já com a posição de cada estação */
+export async function loadServices(): Promise<Service[]> {
+	const reader = createReader(process.cwd(), keystaticConfig);
+	const raw = await reader.singletons.services.read();
+	if (!raw) throw new Error('Serviços: o arquivo "content/services.yaml" não pôde ser lido');
+	if (raw.items.length === 0) throw new Error("Serviços: cadastre pelo menos um serviço");
+	const count = raw.items.length;
+	return raw.items.map((item, i) => {
+		const fail = (message: string): never => {
+			throw new Error(`Serviços, item ${i + 1} "${item.title}": ${message}`);
+		};
+		if (!item.title.trim()) fail("o título está vazio");
+		if (!item.description.trim()) fail("a descrição está vazia");
+		const icon = SERVICE_ICONS.find((name) => name === item.icon);
+		if (!icon) return fail(`ícone "${item.icon}" não existe`);
+		const clean = (field: string, list: readonly string[]) =>
+			list.map((text) => (text.trim() ? text : fail(`${field} tem um item vazio`)));
+		return {
+			id: `s${i + 1}`,
+			icon,
+			title: item.title,
+			description: item.description,
+			stack: clean("tecnologias", item.stack),
+			projects: clean("projetos", item.projects),
+			station: stationFor(i, count),
+		};
+	});
+}
+
+/** Tecnologias da faixa: principais e as secundárias já divididas em faixas */
+export async function loadTechnologies(): Promise<{ main: TechItem[]; rows: TechItem[][] }> {
+	const reader = createReader(process.cwd(), keystaticConfig);
+	const raw = await reader.singletons.technologies.read();
+	if (!raw) throw new Error('Tecnologias: o arquivo "content/technologies.yaml" não pôde ser lido');
+	if (raw.main.length === 0) throw new Error("Tecnologias: cadastre pelo menos uma tecnologia principal");
+	const seen = new Set<string>();
+	const convert = (group: "main" | "others", list: readonly { logo: string; link: string }[]): TechItem[] =>
+		list.map((item, i) => {
+			const fail = (message: string): never => {
+				throw new Error(`Tecnologias, ${group} item ${i + 1}: ${message}`);
+			};
+			const logoName = LOGO_NAMES.find((name): name is LogoName => name === item.logo);
+			if (!logoName) return fail(`logo "${item.logo}" não existe`);
+			if (seen.has(logoName)) fail(`o logo "${logoName}" aparece mais de uma vez`);
+			seen.add(logoName);
+			const link = safeUrl(item.link);
+			if (!link || !link.startsWith("https://")) return fail(`link "${item.link}" deve ser um endereço https://`);
+			return { logoName, link };
+		});
+	const main = convert("main", raw.main);
+	const others = convert("others", raw.others);
+	return { main, rows: splitRows(others) };
 }
