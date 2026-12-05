@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Sobre o projeto
 
-Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é exportado como estático (`output: "export"`) e publicado no **GitHub Pages** via GitHub Actions, sob o basePath `/portfolio` em produção.
+Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é exportado como estático (`output: "export"`) e publicado na **Vercel** em `https://gabrielreverso.dev.br` (na raiz, sem basePath). A versão original, feita à mão, fica arquivada na branch `old` e na tag `v1-original`, publicada no GitHub Pages (`/portfolio`, com `noindex`).
 
 Não há backend, API routes, banco de dados ou testes automatizados neste projeto — é um site estático de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato).
 
@@ -21,7 +21,7 @@ O gerenciador de pacotes do projeto é o **pnpm** (fixado via `packageManager` e
 
 Não existe suite de testes configurada (sem Jest/Vitest/Testing Library) — não invente comandos de teste.
 
-O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a cada push em `master`, o site é buildado (com pnpm) e publicado no GitHub Pages.
+O deploy é automático na Vercel: push em `master` publica em produção (`gabrielreverso.dev.br`) e as demais branches geram previews. O workflow `.github/workflows/deploy.yml` (GitHub Pages) deixa de existir na `master` quando esta branch for mergeada; ele continua só na branch `old`, que publica a versão antiga.
 
 ## Arquitetura
 
@@ -29,7 +29,7 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 
 `src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Journey → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#journey`, `#contact`).
 
-`src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello). O favicon é `public/favicon.svg`, ligado no `layout.tsx` via `withBasePath`; os candidatos ficam em `public/favicons/` — para trocar, copie um deles por cima de `public/favicon.svg`.
+`src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello). O endereço público vem de `utils/site.ts` (`SITE_URL`), usado no `metadata`, em `robots.ts` e em `sitemap.ts`. O favicon é `public/favicon.svg`, ligado no `layout.tsx`; os candidatos ficam em `public/favicons/` — para trocar, copie um deles por cima de `public/favicon.svg`.
 
 ### Estado global mínimo com Zustand
 
@@ -42,16 +42,16 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 - `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`, `ActionLink`, `MorphDialog`, `RichText`). `ActionLink` é o botão de ação padrão (`<a>` real, variantes `primary`/`secondary`, opções `external`, `download` e `glow`): use uma única ação `primary` por bloco. As formas de `BackgroundShape` são exclusivas do hero; nas demais seções a decoração vem do próprio universo (estrelas, órbitas, planetas). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
 - `stores/` — stores Zustand.
 - `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).
-- `utils/functions/` — funções utilitárias puras, sem estado (ver padrão abaixo).
+- `utils/site.ts` — `SITE_URL`, o endereço público do site.
 - `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger`, `ScrollSmoother`, `Flip` e `SplitText` uma vez. Importe `gsap`/plugins sempre daqui.
 - `utils/softPin.ts` — suaviza a entrada e a saída das cenas fixas: os filhos diretos do palco desaceleram ao entrar no pin e aceleram ao sair, com a velocidade casada com a da rolagem. Toda cena com `pin` usa `trigger: <section>`, `pin: palco` e chama `softPin(scrollTrigger, palco)`; não use `anticipatePin` (com o ScrollSmoother ele causa um salto).
 - `utils/space.ts` — estado da "câmera" do céu (`warp`, `darkness`, `converge`, `scrollBoost`, `singularity` — aproximação do buraco negro, lida pelo shader; `observe` — escurecimento do céu durante o observatório de Projetos; `swirl` — espiral das estrelas e aceleração do disco no buraco de minhoca; quem anima `observe`/`swirl` os devolve a 0), animado pelas cenas e lido pelo `SpaceCanvas` a cada quadro. A dobra espacial (`warp` > 0) e o empurrão da rolagem são exclusivos do hero; depois dele o céu fica calmo (deriva lenta, estrelas mais apagadas).
 - `content/projects/` — os projetos como dados editáveis, um arquivo por projeto (ver "Modal de projetos").
 - `assets/` — imagens (`.webp`), SVGs de logos (`assets/logos/`), imagens de projetos (`assets/projects/`), certificados (`assets/certificates/`) e a fonte de ícones Fontello (`assets/fontello/`).
 
-### Padrão das funções utilitárias (`utils/functions/`)
+### Navegação e links
 
-Funções puras com export default (ex.: `WithBasePath.ts`, que prefixa caminhos de `public/` com o basePath via `NEXT_PUBLIC_BASE_PATH`). **Navegação e links são sempre elementos reais**: âncoras internas com `<a href="#secao">`, links externos com o componente `ExternalLink` (nova aba + `noopener noreferrer`), e-mail com `<a href="mailto:...">` e currículo com `<a href download>`. Não use `<span>`/`<p>`/`<div>` com `onClick` para navegar — isso quebra teclado e leitores de tela.
+**Navegação e links são sempre elementos reais**: âncoras internas com `<a href="#secao">`, links externos com o componente `ExternalLink` (nova aba + `noopener noreferrer`), e-mail com `<a href="mailto:...">` e currículo com `<a href download>`. Não use `<span>`/`<p>`/`<div>` com `onClick` para navegar — isso quebra teclado e leitores de tela.
 
 ### Padrão dos hooks (`utils/hooks/`)
 

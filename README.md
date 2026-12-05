@@ -2,7 +2,7 @@
 
 Este é o repositório do meu portfólio profissional, desenvolvido com Next.js e Tailwind CSS para apresentar meus projetos e experiências na área de desenvolvimento.
 
-![Preview do Site](https://gabrielreverso.github.io/portfolio/WebsitePreview.jpg)
+![Preview do Site](https://gabrielreverso.dev.br/WebsitePreview.jpg)
 
 ## 📌 Tecnologias Utilizadas
 
@@ -41,10 +41,6 @@ Acesse http://localhost:3000 no navegador.
 
 ```
 Portfolio/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
 │
 ├── public/
 │   └── assets

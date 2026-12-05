@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import withBasePath from "@/app/utils/functions/WithBasePath";
 
 /** Volume do fundo: bem baixo, só uma presença (a faixa já é gravada baixa) */
 const VOLUME = 0.25;
@@ -63,7 +62,7 @@ export default function AmbientSound() {
 				gain.gain.value = 0;
 				gain.connect(ctx.destination);
 				gainRef.current = gain;
-				const response = await fetch(withBasePath(TRACK));
+				const response = await fetch(TRACK);
 				const buffer = trimPadding(ctx, await ctx.decodeAudioData(await response.arrayBuffer()));
 				const source = ctx.createBufferSource();
 				source.buffer = buffer;

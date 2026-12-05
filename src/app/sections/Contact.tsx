@@ -3,7 +3,6 @@ import ActionLink from "../components/shared/ActionLink";
 import BlackHole from "../components/blackhole/BlackHole";
 import WormholeLink from "../components/blackhole/WormholeLink";
 import FontelloIcon from "../components/shared/FontelloIcon";
-import withBasePath from "../utils/functions/WithBasePath";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 import { space } from "../utils/space";
@@ -99,7 +98,7 @@ export default function Contact() {
 							<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin" className="sm:flex-1">
 								LinkedIn
 							</ActionLink>
-							<ActionLink href={withBasePath(CV_FILE)} download icon="icon-download" className="sm:flex-1">
+							<ActionLink href={CV_FILE} download icon="icon-download" className="sm:flex-1">
 								Currículo
 							</ActionLink>
 						</div>

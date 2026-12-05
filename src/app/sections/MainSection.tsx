@@ -6,7 +6,6 @@ import ResponsiveIconScroll from "../components/IconScroll/ResponsiveIconScroll"
 import BackgroundShape from "../components/shared/BackgroundShape";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import useReducedMotion from "../utils/hooks/UseReducedMotion";
-import withBasePath from "../utils/functions/WithBasePath";
 import { gsap, SplitText, useGSAP } from "../utils/gsap";
 import { space } from "../utils/space";
 
@@ -219,7 +218,7 @@ export default function MainSection() {
 						Ribeirão Preto, SP.
 					</p>
 					<div className="hero-fade flex flex-col items-stretch md:flex-row md:items-center gap-4 mt-10">
-						<ActionLink href={withBasePath(CV_FILE)} download icon="icon-download" variant="primary" glow>
+						<ActionLink href={CV_FILE} download icon="icon-download" variant="primary" glow>
 							Baixar currículo
 						</ActionLink>
 						<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin">
