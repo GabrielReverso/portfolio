@@ -6,11 +6,13 @@ import FontelloIcon from "../components/shared/FontelloIcon";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 import { space } from "../utils/space";
+import type { SiteContact } from "../content/contact";
 
-const CV_FILE =
-	"/Gabriel_Reverso_Pereira_-_Desenvolvimento_de_Software_e_Web.pdf";
+interface Props {
+	contact: SiteContact;
+}
 
-export default function Contact() {
+export default function Contact({ contact }: Props) {
 	const contactRef = useHeaderAnchor("contact");
 	const revealRef = useRef<HTMLDivElement>(null);
 
@@ -85,20 +87,20 @@ export default function Contact() {
 						</p>
 						<p className="text-lg md:text-xl mt-6">
 							<a
-								href="mailto:reversogabrielpereira@gmail.com"
+								href={`mailto:${contact.email}`}
 								className="font-bold text-cyan-300 underline-offset-4 hover:underline break-all"
 							>
-								reversogabrielpereira@gmail.com
+								{contact.email}
 							</a>
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4 mt-10">
-							<ActionLink href="mailto:reversogabrielpereira@gmail.com" icon="icon-mail-alt" variant="primary" className="sm:flex-[1.3]">
+							<ActionLink href={`mailto:${contact.email}`} icon="icon-mail-alt" variant="primary" className="sm:flex-[1.3]">
 								Enviar e-mail
 							</ActionLink>
-							<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin" className="sm:flex-1">
+							<ActionLink href={contact.linkedin} external icon="icon-linkedin" className="sm:flex-1">
 								LinkedIn
 							</ActionLink>
-							<ActionLink href={CV_FILE} download icon="icon-download" className="sm:flex-1">
+							<ActionLink href={contact.resume} download icon="icon-download" className="sm:flex-1">
 								Currículo
 							</ActionLink>
 						</div>

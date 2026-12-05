@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import ExternalLink from "./ExternalLink";
+import { isSafeUrl } from "@/app/utils/safeUrl";
 
 interface Props {
 	text: string;
@@ -17,6 +18,8 @@ export default function RichText({ text }: Props) {
 			{parts.map((part, i) => {
 				const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
 				if (link) {
+					// Link inseguro (ex.: `javascript:`): mostra só o texto, sem href
+					if (!isSafeUrl(link[2])) return <Fragment key={i}>{link[1]}</Fragment>;
 					return (
 						<ExternalLink key={i} href={link[2]}>
 							{link[1]}

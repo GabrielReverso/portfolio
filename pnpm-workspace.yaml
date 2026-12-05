@@ -1,2 +1,8 @@
 allowBuilds:
   sharp: false
+overrides:
+  postcss@<8.5.23: ">=8.5.23"
+  sharp@<0.35.5: ">=0.35.5"
+  nanoid@<3.3.18: "^3.3.18"
+  source-map-js@<1.2.2: ">=1.2.2"
+  postcss-selector-parser@<6.1.5: ">=6.1.5"

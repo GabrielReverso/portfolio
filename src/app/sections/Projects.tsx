@@ -4,10 +4,15 @@ import ExternalLink from "../components/shared/ExternalLink";
 import FontelloIcon from "../components/shared/FontelloIcon";
 import ProjectObservatory from "../components/observatory/ProjectObservatory";
 import { Project } from "../content/projects";
+import type { SiteContact } from "../content/contact";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
-export default function Projects() {
+interface Props {
+	contact: SiteContact;
+}
+
+export default function Projects({ contact }: Props) {
 	const [openProject, setOpenProject] = useState<{
 		project: Project;
 		origin: HTMLElement;
@@ -68,7 +73,7 @@ export default function Projects() {
 							</p>
 							</div>
 							<ExternalLink
-								href="https://github.com/GabrielReverso"
+								href={contact.github}
 								className="flex shrink-0 items-center justify-center gap-1 h-14 w-full lg:w-64 rounded-xl text-lg font-bold bg-[#24292e] shadow-md shadow-[#0005] hover:bg-[#191d22] transition-colors"
 							>
 								<FontelloIcon name={"icon-github-circled"} classStyling="text-2xl" />
