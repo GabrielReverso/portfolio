@@ -16,6 +16,9 @@ export const space = {
 	singularity: 0,
 	/** Observatório de Projetos: o céu escurece enquanto a lente observa (0 → 1) */
 	observe: 0,
+	/** Buraco de minhoca: estrelas em espiral e disco do buraco negro acelerado
+	 *  (0 = repouso, 1 = máximo). Quem anima devolve a 0 ao terminar */
+	swirl: 0,
 };
 
 export type Space = typeof space;

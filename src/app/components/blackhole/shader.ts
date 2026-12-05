@@ -38,6 +38,10 @@ uniform float uApproach;
 uniform vec2 uPointer;
 /** Proximidade suavizada do ponteiro: 0 = longe, 1 = em cima do buraco negro */
 uniform float uNear;
+/** Relógio do fluxo do disco: anda como uTime e acelera com o buraco de minhoca */
+uniform float uFlow;
+/** Buraco de minhoca (0 → 1): o disco acelera e brilha mais */
+uniform float uSwirl;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -107,7 +111,7 @@ void main() {
 	float rin = rh * 1.4;
 	float rout = rh * 3.1;
 	float band = smoothstep(rin, rin * 1.2, dr) * smoothstep(rout, rout * 0.5, dr);
-	float flow = uTime * 0.55 / (dr + 0.15);
+	float flow = uFlow * 0.55 / (dr + 0.15);
 	float texture = 0.45
 		+ 0.4 * noise(vec2(dr * 13.0, ang * 4.0 + flow))
 		+ 0.3 * noise(vec2(dr * 31.0, ang * 9.0 + flow * 1.4));
@@ -115,11 +119,11 @@ void main() {
 	vec3 diskColor = mix(vec3(0.42, 0.28, 0.95), vec3(0.35, 0.88, 1.0), heat);
 	diskColor = mix(diskColor, vec3(1.0), heat * heat * 0.75);
 	float diskDoppler = 1.0 - 0.65 * d.x / (dr + 1e-3);
-	vec3 disk = diskColor * band * texture * diskDoppler * (0.35 + heat * 1.3) * (1.0 + hover * 0.3);
+	vec3 disk = diskColor * band * texture * diskDoppler * (0.35 + heat * 1.3) * (1.0 + hover * 0.3) * (1.0 + uSwirl * 0.4);
 
 	// Lado de trás do disco, curvado por cima do horizonte, e um eco fino embaixo
 	float sAng = atan(p.y, p.x);
-	float arcTexture = 0.6 + 0.4 * noise(vec2(sAng * 6.0 + uTime * 0.45, r * 18.0));
+	float arcTexture = 0.6 + 0.4 * noise(vec2(sAng * 6.0 + uFlow * 0.45, r * 18.0));
 	float upper = smoothstep(-0.15, 0.7, p.y / (r + 1e-3));
 	float arc = peak(r, rh * 1.3, rh * 0.22) * upper * arcTexture * doppler * 1.15;
 	float echo = peak(r, rh * 1.09, rh * 0.06) * 0.55 * doppler;

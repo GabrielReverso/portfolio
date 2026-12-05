@@ -663,8 +663,28 @@ html:not(.scenes-ready) .page-root {
 	position: fixed;
 	inset: 0;
 	z-index: 100;
+	overflow: hidden;
 	background: #000;
 	clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%));
+}
+
+/* Túnel: anéis finos ciano e violeta que crescem do centro (vêm na direção
+   da câmera) conforme --ring-scale sobe; --rings controla a presença */
+.wormhole-veil::before {
+	content: "";
+	position: absolute;
+	inset: -50%;
+	opacity: var(--rings, 0);
+	transform: scale(var(--ring-scale, 1));
+	background: repeating-radial-gradient(
+		circle at 50% 50%,
+		transparent 0 3.1vmax,
+		rgba(103, 232, 249, 0.22) 3.1vmax 3.25vmax,
+		transparent 3.25vmax 6.1vmax,
+		rgba(139, 92, 246, 0.2) 6.1vmax 6.25vmax
+	);
+	/* Mais apagados no centro (o fundo do túnel) */
+	mask-image: radial-gradient(circle at 50% 50%, transparent 4vmax, #000 30vmax);
 }
 
 .wormhole-veil--opening {

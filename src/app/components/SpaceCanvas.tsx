@@ -84,9 +84,18 @@ export default function SpaceCanvas() {
 		const project = (s: Star, z: number) => {
 			const focal = Math.min(width, height) * 0.9;
 			const pull = 1 - space.converge * 0.75;
+			let dx = (s.x * pull * focal) / z;
+			let dy = (s.y * pull * focal) / z;
+			// Espiral do buraco de minhoca: gira em volta do centro, mais perto dele
+			if (space.swirl > 0) {
+				const angle = (space.swirl * 2.4) / (Math.hypot(dx, dy) / focal + 0.3);
+				const cos = Math.cos(angle);
+				const sin = Math.sin(angle);
+				[dx, dy] = [dx * cos - dy * sin, dx * sin + dy * cos];
+			}
 			return {
-				x: width / 2 + (s.x * pull * focal) / z - pointer.x * 40 * (1 - z),
-				y: height / 2 + (s.y * pull * focal) / z - pointer.y * 28 * (1 - z),
+				x: width / 2 + dx - pointer.x * 40 * (1 - z),
+				y: height / 2 + dy - pointer.y * 28 * (1 - z),
 			};
 		};
 

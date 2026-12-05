@@ -16,13 +16,15 @@ interface Props {
  * sem JS ou com movimento reduzido, é só a âncora. Com movimento, o clique
  * vira uma travessia em três tempos:
  *
- * 1. Mergulho: as estrelas são puxadas para o centro e a escuridão se expande
- *    a partir do buraco negro até cobrir a tela.
- * 2. Travessia: no escuro, a página salta para o topo. As cenas em `scrub`
- *    alcançam a nova posição com atraso, então o hero rebobina a própria
- *    cena: a dobra espacial acende e desacelera de novo.
- * 3. Saída: a escuridão se abre do centro para fora, revelando o hero no
- *    meio do hiperespaço, que assenta sozinho.
+ * 1. Mergulho: as estrelas giram em espiral para o centro, o disco do buraco
+ *    negro acelera (`space.swirl`) e a escuridão se expande a partir dele
+ *    até cobrir a tela.
+ * 2. Túnel: no escuro, anéis finos passam em direção à câmera; a espiral se
+ *    desfaz, a dobra espacial acende e, no meio do túnel, a página salta
+ *    para o topo (a cena do hero rebobina no escuro).
+ * 3. Saída: a escuridão se abre do centro para fora, com os anéis se
+ *    dissolvendo, revelando o hero no meio do hiperespaço; a dobra desacelera
+ *    até 0, o mesmo valor da cena do hero em repouso no topo.
  *
  * A camada escura é criada no `<body>` (fora do ScrollSmoother, cujo
  * transform quebraria o `position: fixed`) e removida ao fim.
@@ -76,16 +78,24 @@ export default function WormholeLink({
 				document.getElementById("home")?.focus({ preventScroll: true });
 			},
 		})
-			// 1. Mergulho
-			.to(space, { converge: 1, singularity: 1, duration: 0.9, ease: "power2.in", overwrite: "auto" }, 0)
-			.fromTo(veil, { "--r": "0px" }, { "--r": "160vmax", duration: 0.9, ease: "power3.in" }, 0)
-			// 2. Travessia, no escuro
-			.add(jumpToTop)
-			.to({}, { duration: 0.25 })
-			// 3. Saída: o escuro se abre do centro da tela
-			.set(veil, { "--x": "50vw", "--y": "50vh", "--hole": "0px", "--r": "160vmax" })
-			.add(() => veil.classList.add("wormhole-veil--opening"))
-			.to(veil, { "--hole": "160vmax", duration: 1.4, ease: "power2.out" });
+			// 1. Mergulho: espiral, disco acelerado e o escuro saindo do buraco negro
+			.to(space, { converge: 1, singularity: 1, swirl: 1, duration: 1.1, ease: "power2.in", overwrite: "auto" }, 0)
+			.fromTo(veil, { "--r": "0px" }, { "--r": "160vmax", duration: 1.1, ease: "power3.in" }, 0)
+			// 2. Túnel, no escuro: anéis vindo na direção da câmera
+			.fromTo(veil, { "--rings": 0 }, { "--rings": 1, duration: 0.2, ease: "none" }, 1.1)
+			.fromTo(veil, { "--ring-scale": 1 }, { "--ring-scale": 3, duration: 0.6, ease: "power1.in" }, 1.1)
+			.to(space, { swirl: 0, duration: 0.3, ease: "power1.out" }, 1.1)
+			// O hero chega em dobra
+			.to(space, { warp: 1, duration: 0.25, ease: "power1.in" }, 1.1)
+			.add(jumpToTop, 1.4)
+			// 3. Saída: o escuro se abre do centro da tela, os anéis se dissolvem
+			.set(veil, { "--x": "50vw", "--y": "50vh", "--hole": "0px", "--r": "160vmax" }, 1.7)
+			.add(() => veil.classList.add("wormhole-veil--opening"), 1.7)
+			.to(veil, { "--hole": "160vmax", duration: 1.4, ease: "power2.out" }, 1.7)
+			.to(veil, { "--rings": 0, duration: 0.6, ease: "power1.out" }, 1.7)
+			// A dobra desacelera depois do salto: o hero já rebobinou no escuro e
+			// está em repouso (warp 0), então a travessia termina no mesmo valor
+			.to(space, { warp: 0, duration: 1.6, ease: "power2.inOut" }, 1.75);
 	};
 
 	return (

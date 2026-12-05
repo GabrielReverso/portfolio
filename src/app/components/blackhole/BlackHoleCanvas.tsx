@@ -82,6 +82,11 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 		const uApproach = gl.getUniformLocation(program, "uApproach");
 		const uPointer = gl.getUniformLocation(program, "uPointer");
 		const uNear = gl.getUniformLocation(program, "uNear");
+		const uFlow = gl.getUniformLocation(program, "uFlow");
+		const uSwirl = gl.getUniformLocation(program, "uSwirl");
+		// O fluxo do disco acumula o próprio relógio: acelerar não faz a textura saltar
+		let flow = 0;
+		let flowAt = 0;
 
 		// Ponteiro: só com mouse/caneta, e só de perto. `near` vai de 0 (cursor
 		// fora do buraco negro) a 1 (cursor em cima dele); a posição do cursor
@@ -164,6 +169,10 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 			pointer.near += (target.near - pointer.near) * 0.03;
 			gl.uniform2f(uPointer, pointer.x, pointer.y);
 			gl.uniform1f(uNear, pointer.near);
+			flow += ((flowAt ? Math.min(now - flowAt, 50) : 0) / 1000) * (1 + 4 * space.swirl);
+			flowAt = now;
+			gl.uniform1f(uFlow, flow);
+			gl.uniform1f(uSwirl, space.swirl);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 
 			if (!ready) {
