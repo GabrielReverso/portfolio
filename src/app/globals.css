@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 html {
-	scroll-behavior: smooth;
+	/* Sem scroll-behavior: smooth — conflita com ScrollTrigger/ScrollSmoother */
 	scroll-padding: 5rem;
 	color-scheme: dark;
 }
 
 :root {
-	--background: #0a0a0a;
+	--background: #020617;
 	--foreground: #ededed;
 	--gradient-shadow: linear-gradient(
 		45deg,
@@ -22,7 +22,7 @@ html {
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #0a0a0a;
+		--background: #020617;
 		--foreground: #ededed;
 		--gradient-shadow: linear-gradient(
 			45deg,
@@ -37,8 +37,67 @@ html {
 body {
 	color: var(--foreground);
 	background: var(--background);
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--font-geist-sans), system-ui, sans-serif;
 	overflow-x: hidden;
+}
+
+/*
+ * A página só aparece depois que as cenas montaram (page.tsx adiciona
+ * .scenes-ready). Sem JS, o <noscript> do layout a mostra; se o JS falhar,
+ * a animação de segurança a revela sozinha.
+ */
+html:not(.scenes-ready) .page-root {
+	opacity: 0;
+	animation: page-fallback-reveal 0.4s 3s forwards;
+}
+
+@keyframes page-fallback-reveal {
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.page-root {
+		transition: opacity 0.5s ease-out;
+	}
+}
+
+/*
+ * Barra de rolagem nativa no mesmo tom da do modal (SimpleBar): trilho
+ * invisível e um polegar lavanda fino, em pílula, que acende no hover.
+ * Chromium/Safari usam os pseudo-elementos; o Firefox, o padrão abaixo.
+ */
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(196, 181, 253, 0.35);
+	background-clip: padding-box;
+	border: 3px solid transparent;
+	border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(196, 181, 253, 0.7);
+}
+
+::-webkit-scrollbar-thumb:active {
+	background-color: rgba(196, 181, 253, 0.85);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: rgba(196, 181, 253, 0.45) transparent;
+	}
 }
 
 @property --angle {
@@ -47,7 +106,7 @@ body {
 	inherits: false;
 }
 
-.animated-shadow:not(.minimalistic):hover {
+.animated-shadow:not(.minimalistic):not(.halo-dormant):hover {
 	scale: 1.1;
 }
 
@@ -86,7 +145,7 @@ body {
 	filter: blur(5px);
 }
 
-.animated-shadow:not(.minimalistic):hover:after {
+.animated-shadow:not(.minimalistic):not(.halo-dormant):hover:after {
 	filter: blur(20px);
 }
 
@@ -100,25 +159,13 @@ body {
 	}
 }
 
-.gradient-background {
-	background: #0f0c29;
-	background: -webkit-linear-gradient(to top, #24243e, #302b63, #0f0c29);
-	background: linear-gradient(to top, #24243e, #302b63, #0f0c29);
-}
-
-.svg-background {
-	/* Background by: https://www.svgbackgrounds.com/set/free-svg-backgrounds-and-patterns/ */
-	background-image: url("./endless-constellation.svg");
-	box-shadow: inset -8px 0px 50px 25px #020617;
-}
-
 .wrapper {
 	@apply h-full max-w-[90%] md:max-w-[70%] mx-auto;
 }
 
 .Typewriter__wrapper,
 .Typewriter__cursor {
-	@apply text-[1.7rem] md:text-5xl;
+	@apply text-3xl md:text-5xl;
 }
 
 .Typewriter__mobile {
@@ -137,17 +184,50 @@ body {
 	min-width: 620px;
 }
 
+/*
+ * Hero em grid: o texto compartilha o eixo esquerdo do header (.wrapper,
+ * 15vw) e a foto ocupa a coluna restante, presa à direita e à base.
+ * O conjunto não passa de 1480px, para texto e foto não se separarem
+ * em telas muito largas.
+ */
+.hero-wrapper {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 2rem;
+	height: 100%;
+	padding-left: 15vw;
+	padding-right: max(5vw, calc(85vw - 1480px));
+}
+
+.hero-picture {
+	justify-self: end;
+	align-self: end;
+	width: min(100%, 44vw, 720px);
+}
+
 @media screen and (max-width: 1430px) {
 	#home {
 		height: fit-content;
 	}
 
-	#home > div.wrapper {
-		flex-direction: column;
+	#home > div.hero-wrapper {
+		grid-template-columns: minmax(0, 1fr);
+		padding-inline: 15vw;
+	}
+
+	.hero-picture {
+		width: min(100%, 620px);
+		justify-self: center;
 	}
 
 	#main-section {
 		min-width: 100%;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	#home > div.hero-wrapper {
+		padding-inline: 5vw;
 	}
 }
 
@@ -183,139 +263,1111 @@ body {
 	box-shadow: -5px 0 10px 0 rgba(0, 0, 0, 0.7);
 }
 
-#about-me-div {
-	width: 33%;
+
+.modal a {
+	@apply text-purple-400 font-bold underline-offset-4;
 }
 
-#about-me-div span:not(.not-link):hover {
-	cursor: pointer;
+.modal a:hover {
+	@apply underline;
 }
 
-#about-me > div:nth-child(odd) {
-	display: block;
-}
-
-@media screen and (max-width: 1300px) {
-	#about-me > div:nth-child(3) {
-		display: none;
-	}
-}
-
-.to-start {
-	font-size: 1rem;
-}
-
-@media screen and (max-width: 1300px) {
-	#about-me > div:nth-child(3),
-	#contact-section > div:nth-child(3),
-	#contact-section > div:nth-child(1) {
-		display: none;
-	}
-
-	#about-me-div {
-		width: 50%;
-	}
-
-	#contact-div > div {
-		width: 90%;
-	}
-
-	.to-start {
-		transform: translateY(5rem);
-		font-size: 0.7rem;
-	}
-}
-
-@media screen and (max-width: 780px) {
-	#about-me > div:nth-child(1) {
-		display: none;
-	}
-
-	#about-me {
-		flex-direction: column;
-	}
-
-	#about-me-div {
-		width: 85%;
-	}
-
-	.to-start {
-		transform: translateY(6rem);
-		font-size: 0.4rem;
-	}
-}
-
-.logo-container > div:not(:last-child) {
-	margin-right: 2.5rem;
-}
-
-.logo-container > div {
-	filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.111));
-	margin-block: 1rem;
-}
-
-.card-background-gradient {
-	background: rgb(0, 0, 0);
-	background: linear-gradient(
-		0deg,
-		rgba(0, 0, 0, 0.9) 0%,
-		rgba(0, 0, 0, 0) 100%
-	);
-}
-
-.image-codap {
-	background-image: url("./assets/Cody.webp");
-	background-size: contain;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-color: #141f29;
-}
-
-.image-powerbeast {
-	background-image: url("./assets/Dragon.webp");
-	background-size: contain;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-color: #0b1018;
-}
-
-.image-enciclopet {
-	background-image: url("./assets/Enciclopet.webp");
-	background-size: contain;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-color: #e3dcd6;
-}
-
-.image-cardapium {
-	background-image: url("./assets/Cardapium.webp");
-	background-size: contain;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-color: #141f29;
-}
-
-.image-jira {
-	background-image: url("./assets/Jira.webp");
-	background-size: contain;
-	background-repeat: no-repeat;
-	background-position: center;
-	background-color: #000;
-}
-
-.modal span:not(.project) {
-	@apply text-purple-400 font-bold cursor-pointer;
-}
-
-.modal span:is(.project):not(.no-link) {
-	@apply text-rose-400 font-bold cursor-pointer;
-}
-
-.modal span:is(.project) {
-	@apply text-rose-400 font-bold cursor-default;
+.modal .project {
+	@apply text-rose-400 font-bold;
 }
 
 .active-link {
 	@apply text-purple-400;
 	transform: scale(1.05);
 }
+
+/* ---------- Acessibilidade e superfícies do navegador ---------- */
+
+::selection {
+	background: #22d3ee;
+	color: #0f0c29;
+}
+
+:focus-visible {
+	outline: 2px solid #22d3ee;
+	outline-offset: 3px;
+	border-radius: 0.25rem;
+}
+
+.skip-link {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 60;
+	padding: 0.75rem 1.25rem;
+	border-radius: 0.75rem;
+	background: #0f0c29;
+	color: #ededed;
+	font-weight: 700;
+	transform: translateY(-200%);
+	transition: transform 0.2s ease-out;
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+/* ---------- Modal de projeto (<dialog> nativo) ---------- */
+
+.project-dialog {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: inherit;
+	display: none;
+	align-items: center;
+	justify-content: center;
+}
+
+.project-dialog[open] {
+	display: flex;
+}
+
+.project-dialog > div {
+	display: flex;
+}
+
+.project-dialog::backdrop {
+	background: rgba(2, 6, 23, 0.8);
+	backdrop-filter: blur(4px);
+}
+
+/* Barra de rolagem do SimpleBar no modal, na paleta do sistema */
+.project-scroll .simplebar-scrollbar::before {
+	background: #c4b5fd;
+	opacity: 0.35;
+	transition: opacity 0.2s ease-out;
+}
+
+.project-scroll .simplebar-scrollbar.simplebar-visible::before,
+.project-scroll .simplebar-track:hover .simplebar-scrollbar::before {
+	opacity: 0.7;
+}
+
+.project-facts dt {
+	@apply text-sm uppercase tracking-wider text-slate-400 mb-1 font-[family-name:var(--font-geist-mono)];
+}
+
+.project-facts dd {
+	@apply text-lg font-bold;
+}
+
+.fact-chip {
+	@apply inline-flex items-center rounded-md border border-[#302b63] bg-[#191442] px-2 py-0.5 text-xs font-normal text-slate-200;
+}
+
+/* ---------- Halo adormecido: só acende no hover/foco ---------- */
+
+.halo-dormant::before,
+.halo-dormant::after {
+	opacity: 0;
+	animation-play-state: paused;
+	transition: opacity 0.35s ease-out;
+}
+
+.halo-dormant:hover::before,
+.halo-dormant:hover::after,
+.halo-dormant:focus-visible::before,
+.halo-dormant:focus-visible::after {
+	opacity: 1;
+	animation-play-state: running;
+}
+
+.halo-dormant:focus-visible {
+	outline: none;
+}
+
+/* ---------- Projetos: observatório ---------- */
+
+.project-astro {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.875rem;
+	border-radius: 9999px;
+	outline: none;
+}
+
+/* Ainda não passou pela lente: fora de foco e sem cliques */
+.project-astro:not(.is-discovered) {
+	pointer-events: none;
+}
+
+.astro-art {
+	position: relative;
+	display: block;
+	width: 8rem;
+	height: 8rem;
+	border-radius: 9999px;
+	transition:
+		opacity 0.6s ease-out,
+		filter 0.6s ease-out,
+		transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-astro:not(.is-discovered) .astro-art {
+	filter: brightness(0.45) blur(3px);
+}
+
+/* Halo circular (animated-shadow) que acende no hover e no foco do botão */
+.astro-art.animated-shadow::before,
+.astro-art.animated-shadow::after {
+	border-radius: 9999px;
+}
+
+.project-astro:focus-visible .halo-dormant::before,
+.project-astro:focus-visible .halo-dormant::after {
+	opacity: 1;
+	animation-play-state: running;
+}
+
+.astro-disc {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border-radius: 9999px;
+	box-shadow: inset 0 0 0 1px rgba(153, 246, 255, 0.25);
+}
+
+/* Arte recortada: fica no disco e "sai" dele no hover/foco */
+.astro-cutout {
+	width: 82%;
+	height: 82%;
+	object-fit: contain;
+	transform-origin: 50% 100%;
+	transition:
+		transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+		filter 0.5s ease-out;
+}
+
+.project-astro:hover .astro-cutout,
+.project-astro:focus-visible .astro-cutout {
+	transform: translateY(-12%) scale(1.14);
+	filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.55));
+}
+
+/* Etiqueta de catálogo: aparece na descoberta */
+.astro-tag {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.125rem;
+	font-family: var(--font-geist-mono);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.5;
+	white-space: nowrap;
+	color: #a5f3fc;
+	opacity: 0;
+	transform: translateY(-0.375rem);
+	transition:
+		opacity 0.5s ease-out,
+		transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-astro.is-discovered .astro-tag {
+	opacity: 1;
+	transform: none;
+}
+
+.astro-tag__award {
+	color: #fda4af;
+}
+
+/* Lente grande: só no desktop; centrada em --lens-x/--lens-y */
+.observatory-lens {
+	display: none;
+}
+
+.telescope-lens {
+	position: relative;
+}
+
+/* Leitura do instrumento dentro do anel, abaixo da etiqueta do astro:
+   acompanha a lente em qualquer ponto do céu, inclusive nas bordas */
+.telescope-lens__hud {
+	position: absolute;
+	left: 50%;
+	top: 83%;
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.125rem;
+	font-family: var(--font-geist-mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.12em;
+	white-space: nowrap;
+	color: rgba(103, 232, 249, 0.55);
+}
+
+/* Tela inteira escurecida fora da lente: oculta até a cena rodar (GSAP).
+   Cobre o palco todo (que corta o excesso); o título fica por cima */
+.observatory-shade {
+	position: absolute;
+	z-index: 1;
+	inset: -100vh -100vw;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	background: radial-gradient(
+		circle at calc(var(--lens-x) + 100vw) calc(var(--lens-y) + 100vh),
+		rgba(153, 246, 255, 0.03) 12.5rem,
+		rgba(2, 1, 10, 0.86) 13.25rem
+	);
+}
+
+/* Celular e base: lista vertical, cada astro numa mini-lente */
+.observatory-list {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3.5rem;
+	padding-block: 3rem;
+}
+
+.observatory-slot {
+	position: relative;
+	display: grid;
+	justify-items: center;
+}
+
+.astro-minilens {
+	position: absolute;
+	left: 50%;
+	top: 4rem;
+	width: 12rem;
+	height: 12rem;
+	transform: translate(-50%, -50%);
+}
+
+/* Desktop: céu livre, posições de project-array, lente grande */
+@media screen and (min-width: 1024px) {
+	.observatory-area {
+		height: 38rem;
+		width: min(86vw, 78rem);
+		margin-inline: auto;
+	}
+
+	.observatory-list {
+		display: block;
+		position: absolute;
+		inset: 0;
+		padding: 0;
+	}
+
+	.observatory-slot {
+		position: absolute;
+		left: var(--astro-x);
+		top: var(--astro-y);
+		/* O centro da arte fica na posição (a etiqueta pende abaixo) */
+		transform: translate(-50%, -4rem);
+	}
+
+	.astro-minilens {
+		display: none;
+	}
+
+	.observatory-lens {
+		display: block;
+		position: absolute;
+		z-index: 2;
+		left: var(--lens-x);
+		top: var(--lens-y);
+		width: 26rem;
+		height: 26rem;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	.observatory-lens .telescope-lens {
+		width: 100%;
+		height: 100%;
+	}
+}
+
+/* ---------- Hero: céu estrelado ---------- */
+
+.hero-deco {
+	opacity: 0;
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-deco {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.animated-shadow::before,
+	.animated-shadow::after {
+		animation: none;
+	}
+
+	.astro-art,
+	.astro-cutout,
+	.astro-tag,
+	.skip-link {
+		transition: none;
+	}
+}
+
+/* ---------- O que eu faço: planeta ---------- */
+
+/* Durante a cena fixa do desktop, os painéis se empilham na mesma célula e
+   trocam por opacidade; sem a cena (celular, sem JS, movimento reduzido)
+   eles seguem como lista normal */
+.is-orbiting .service-list {
+	display: grid;
+}
+
+.is-orbiting .service-panel {
+	grid-area: 1 / 1;
+}
+
+.is-orbiting .services-ticks {
+	display: flex;
+}
+
+/* Sem a cena (movimento reduzido), o planeta acompanha a lista longa */
+@media (min-width: 1024px) {
+	.services-stage:not(.is-orbiting) .services-planet {
+		position: sticky;
+		top: 7rem;
+		align-self: start;
+	}
+}
+
+/* ---------- Buraco de minhoca ("Voltar ao início") ---------- */
+
+/* Escuridão que se expande a partir do buraco negro (clip-path) e depois se
+   abre do centro da tela (máscara radial); variáveis animadas pelo GSAP */
+.wormhole-veil {
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	overflow: hidden;
+	background: #000;
+	clip-path: circle(var(--r, 0px) at var(--x, 50%) var(--y, 50%));
+}
+
+/* Túnel: anéis finos ciano e violeta que crescem do centro (vêm na direção
+   da câmera) conforme --ring-scale sobe; --rings controla a presença */
+.wormhole-veil::before {
+	content: "";
+	position: absolute;
+	inset: -50%;
+	opacity: var(--rings, 0);
+	transform: scale(var(--ring-scale, 1));
+	background: repeating-radial-gradient(
+		circle at 50% 50%,
+		transparent 0 3.1vmax,
+		rgba(103, 232, 249, 0.22) 3.1vmax 3.25vmax,
+		transparent 3.25vmax 6.1vmax,
+		rgba(139, 92, 246, 0.2) 6.1vmax 6.25vmax
+	);
+	/* Mais apagados no centro (o fundo do túnel) */
+	mask-image: radial-gradient(circle at 50% 50%, transparent 4vmax, #000 30vmax);
+}
+
+.wormhole-veil--opening {
+	clip-path: none;
+	mask-image: radial-gradient(
+		circle at 50% 50%,
+		transparent var(--hole, 0px),
+		#000 calc(var(--hole, 0px) + 14vmax)
+	);
+}
+
+#home:focus {
+	outline: none;
+}
+
+/* ---------- Tecnologias: faixa de blocos ---------- */
+
+/* Cada logo é um bloco escuro com borda fina e brilho no topo, como uma tecla */
+.logo-link {
+	color: #cbd5e1;
+	background: linear-gradient(180deg, #17153a 0%, #0c0b22 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.08),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+		0 10px 24px -12px rgba(0, 0, 0, 0.9);
+	transition:
+		color 0.25s ease-out,
+		box-shadow 0.3s ease-out;
+}
+
+.logo-link--main {
+	color: #f1f5f9;
+	background: linear-gradient(180deg, #211d4d 0%, #110f2c 100%);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.14),
+		inset 0 0 0 1px rgba(165, 243, 252, 0.14),
+		0 14px 30px -14px rgba(0, 0, 0, 0.95),
+		0 0 32px -12px rgba(139, 92, 246, 0.45);
+}
+
+/* Secundários: marca em cinza e texto mais apagado (contraste AA mantido) */
+.logo-link--muted {
+	color: #94a3b8;
+}
+
+.logo-link__mark {
+	transition:
+		filter 0.3s ease-out,
+		opacity 0.3s ease-out;
+}
+
+.logo-link--muted .logo-link__mark {
+	filter: grayscale(1) brightness(1.25);
+	opacity: 0.75;
+}
+
+.logo-link__mark--invert,
+.logo-link--muted .logo-link__mark--invert {
+	filter: invert(1);
+}
+
+.logo-link:hover,
+.logo-link:focus-visible {
+	color: #fff;
+	outline: none;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		inset 0 0 0 1px rgba(165, 243, 252, 0.45),
+		0 0 28px -6px rgba(34, 211, 238, 0.45);
+}
+
+/* No hover/foco os secundários recuperam a cor original */
+.logo-link--muted:hover .logo-link__mark,
+.logo-link--muted:focus-visible .logo-link__mark {
+	filter: none;
+	opacity: 1;
+}
+
+.logo-link--muted:hover .logo-link__mark--invert,
+.logo-link--muted:focus-visible .logo-link__mark--invert {
+	filter: invert(1);
+}
+
+/* A faixa inteira: levemente inclinada e em perspectiva, como uma esteira
+   passando; as bordas somem suavemente */
+.tech-band {
+	width: 118vw;
+	margin-left: -9vw;
+	transform: perspective(1400px) rotateX(16deg) rotateZ(-5deg);
+	mask-image: linear-gradient(
+		to right,
+		transparent,
+		#000 14%,
+		#000 86%,
+		transparent
+	);
+}
+
+@media (max-width: 767px) {
+	.tech-band {
+		transform: perspective(900px) rotateX(10deg) rotateZ(-4deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tech-band {
+		width: auto;
+		margin-left: 0;
+		padding-inline: 5vw;
+		transform: none;
+		mask-image: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marquee-track {
+		width: auto !important;
+		flex-wrap: wrap;
+		transform: none !important;
+	}
+
+	.marquee-group {
+		flex-wrap: wrap;
+		flex-shrink: 1;
+		row-gap: 0.75rem;
+	}
+
+	.marquee-group[aria-hidden="true"],
+	.marquee-group li[aria-hidden="true"] {
+		display: none;
+	}
+}
+
+/* ---------- Jornada: linha do tempo ---------- */
+
+.timeline {
+	--rail-x: 1.25rem;
+	width: min(90%, 44rem);
+	margin-inline: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4rem;
+	padding-block: 1rem 2rem;
+}
+
+.timeline-rail,
+.timeline-progress {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--rail-x);
+	width: 2px;
+	transform: translateX(-50%);
+	border-radius: 9999px;
+}
+
+.timeline-rail {
+	/* Tracejado, como a trajetória do desktop */
+	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 0 2px, transparent 2px 11px);
+}
+
+.timeline-progress {
+	background: linear-gradient(to bottom, #99f6ff, #6634ad);
+	transform-origin: top center;
+	transform: translateX(-50%) scaleY(0);
+}
+
+.timeline-tip {
+	position: absolute;
+	top: 0;
+	left: var(--rail-x);
+	z-index: 2;
+	pointer-events: none;
+}
+
+.timeline-tip__year {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform: translate(-50%, -50%);
+	padding: 0.25rem 0.625rem;
+	border-radius: 9999px;
+	border: 1px solid rgba(153, 246, 255, 0.6);
+	background: #0f0c29;
+	color: #99f6ff;
+	font-family: var(--font-geist-mono);
+	font-size: 0.875rem;
+	font-weight: 700;
+	box-shadow: 0 0 18px rgba(153, 246, 255, 0.35);
+}
+
+.timeline-item {
+	position: relative;
+	padding-left: calc(var(--rail-x) + 2.5rem);
+}
+
+.timeline-dot {
+	position: absolute;
+	left: var(--rail-x);
+	top: 2rem;
+	width: 1rem;
+	height: 1rem;
+	border-radius: 9999px;
+	transform: translate(-50%, -50%);
+	background: #0f0c29;
+	border: 2px solid #302b63;
+	transition:
+		background 0.4s ease-out,
+		border-color 0.4s ease-out,
+		box-shadow 0.4s ease-out,
+		transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Estação acesa: anel e núcleo, como na trajetória do desktop */
+.timeline-item.is-active .timeline-dot {
+	border-color: #99f6ff;
+	transform: translate(-50%, -50%) scale(1.2);
+	box-shadow:
+		0 0 8px 1px rgba(153, 246, 255, 0.55),
+		inset 0 0 0 3px #0f0c29,
+		inset 0 0 0 10px #99f6ff;
+}
+
+.timeline-card {
+	position: relative;
+	max-width: 34rem;
+	padding: 1.5rem 1.75rem;
+	border-radius: 1rem;
+	background: #0f0c29;
+	border: 1px solid #251f57;
+	transition: border-color 0.4s ease-out;
+}
+
+.timeline-item.is-active .timeline-card {
+	border-color: #3d34ad;
+}
+
+.timeline-card__period {
+	@apply mb-2 text-sm font-bold uppercase tracking-wider text-violet-300 font-[family-name:var(--font-geist-mono)];
+}
+
+.timeline-card__type {
+	@apply inline-flex items-center gap-1.5 rounded-md border border-[#302b63] bg-[#191442] px-2 py-0.5 text-xs text-slate-200;
+}
+
+/* Em andamento: etiqueta ao lado do período */
+.timeline-card__now {
+	@apply ml-2 inline-flex items-center gap-1 rounded-full border border-cyan-300/40 px-2 py-px align-middle text-[0.6875rem] font-bold normal-case tracking-normal text-cyan-200;
+}
+
+.timeline-card__now::before {
+	content: "";
+	@apply size-1.5 rounded-full bg-cyan-300;
+	box-shadow: 0 0 6px rgba(103, 232, 249, 0.8);
+}
+
+/* "Ver mais": abre o painel do item (o card inteiro é a origem) */
+.timeline-card__more {
+	@apply inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-bold text-cyan-300 transition-colors;
+}
+
+.timeline-card__more:hover {
+	@apply bg-cyan-400/10 text-cyan-200;
+}
+
+.journey-modal__label {
+	@apply mb-3 text-sm uppercase tracking-wider text-slate-400 font-[family-name:var(--font-geist-mono)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.timeline-tip {
+		display: none;
+	}
+
+	.timeline-progress {
+		transform: translateX(-50%) scaleY(1);
+	}
+}
+
+/* ---------- Barra de progresso da página (sob o header) ---------- */
+
+.scroll-progress {
+	background: linear-gradient(to right, #99f6ff, #6634ad);
+	transform: scaleX(0);
+	box-shadow: 0 0 10px rgba(153, 246, 255, 0.5);
+}
+
+/* ---------- Hero: cena de saída ---------- */
+
+.hero-photo {
+	/* O zoom da cena mira o rosto */
+	transform-origin: 50% 22%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/* Sem cena: o hero mantém o gradiente índigo sobre o céu parado */
+	.hero {
+		background: linear-gradient(to top, #24243e, #302b63, #0f0c29);
+	}
+}
+
+/* ---------- Jornada: trajetória de missão (desktop com movimento) ---------- */
+
+.htl {
+	display: none;
+}
+
+/* Relógio de missão, na faixa do título: a base encosta no topo da linha do
+   tempo (.timeline-root, a referência do absolute: o softPin o transforma).
+   "Ano" fica ao lado do número, não em cima, para o relógio ter a altura do
+   título e não subir até o header */
+.htl-clock {
+	position: absolute;
+	right: 5vw;
+	bottom: 100%;
+	z-index: 0;
+	pointer-events: none;
+	display: flex;
+	align-items: flex-end;
+	gap: 0.875rem;
+}
+
+.htl-clock__label {
+	font-family: var(--font-geist-mono);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	color: rgba(153, 246, 255, 0.6);
+	/* Na linha de base do número */
+	padding-bottom: 0.6em;
+}
+
+.htl-year {
+	/* Geist, não a Mono: o zero da Mono é cortado por uma barra */
+	font-family: var(--font-geist-sans);
+	font-weight: 800;
+	font-size: clamp(4.5rem, 7vw, 7rem);
+	line-height: 0.9;
+	/* Algarismos de largura fixa: o ano não pula para os lados ao mudar */
+	font-variant-numeric: tabular-nums;
+	/* Contorno pelo filtro #htl-year-outline (Timeline.tsx), não por
+	   text-stroke: o text-stroke contorna cada traço da fonte variável e
+	   mostra onde eles se sobrepõem (base do 1, cauda do 9). O filtro só
+	   contorna a borda externa da forma; a cor do texto vira o preenchimento */
+	color: #99f6ff;
+	filter: url(#htl-year-outline);
+	animation: year-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes year-in {
+	from {
+		transform: translateY(18%);
+		opacity: 0;
+	}
+}
+
+.htl-viewport {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	display: flex;
+	/* Espaço entre o título (e o relógio) e o ponto mais alto da trajetória */
+	padding-top: 2.5rem;
+}
+
+.htl-track {
+	/* A trajetória começa e termina no centro da tela */
+	padding-inline: 50vw;
+	will-change: transform;
+}
+
+.htl-rail {
+	position: relative;
+	/* Proporcional ao eixo (timeline/axis.ts): uma unidade por ano, com o
+	   mínimo para duas estações vizinhas não sobreporem os cards (24rem) */
+	width: calc(var(--rail-units, 8) * max(20vw, 17rem));
+	height: 100%;
+}
+
+/* Faixas dos períodos longos: desvios da curva (timeline/band.ts), em px do
+   trilho. Saem da estação, correm abaixo e voltam à curva no fim */
+.htl-bands {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	/* Só o traço de hover recebe o ponteiro */
+	pointer-events: none;
+}
+
+.htl-band--academic {
+	color: #a78bfa;
+}
+
+.htl-band--job {
+	color: #22d3ee;
+}
+
+.htl-band path {
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 3.5;
+	transition: stroke-width 0.25s ease-out;
+}
+
+.htl-band circle {
+	fill: currentColor;
+}
+
+.htl-band__dim,
+.htl-band__lit {
+	transition: opacity 0.25s ease-out;
+}
+
+.htl-band__dim {
+	opacity: 0.3;
+}
+
+.htl-band__lit {
+	opacity: 0.85;
+}
+
+.htl-band path.htl-band__hit {
+	stroke: transparent;
+	stroke-width: 22;
+	pointer-events: stroke;
+	cursor: default;
+}
+
+.htl-band.is-hover .htl-band__dim,
+.htl-band.is-hover .htl-band__lit {
+	opacity: 1;
+}
+
+.htl-band.is-hover path:not(.htl-band__hit) {
+	stroke-width: 5.5;
+}
+
+/* Rótulo do item ao passar o mouse na faixa: acima do ponteiro */
+.htl-band-label {
+	position: absolute;
+	z-index: 3;
+	transform: translate(-50%, calc(-100% - 0.875rem));
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+	padding: 0.5rem 0.875rem;
+	border-radius: 0.75rem;
+	border: 1px solid currentColor;
+	background: #0f0c29;
+	white-space: nowrap;
+	pointer-events: none;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+	animation: band-label-in 0.2s ease-out;
+}
+
+.htl-band-label strong {
+	font-size: 1rem;
+	color: #f8fafc;
+}
+
+.htl-band-label span {
+	font-family: var(--font-geist-mono);
+	font-size: 0.8125rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.htl-band-label--academic {
+	color: #a78bfa;
+}
+
+.htl-band-label--job {
+	color: #22d3ee;
+}
+
+@keyframes band-label-in {
+	from {
+		opacity: 0;
+		margin-top: 0.375rem;
+	}
+}
+
+.htl-path {
+	position: absolute;
+	/* Por cima das faixas: deixa o ponteiro chegar a elas */
+	pointer-events: none;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+}
+
+.htl-path path {
+	vector-effect: non-scaling-stroke;
+	stroke-linecap: round;
+}
+
+.htl-path__planned {
+	stroke: rgba(255, 255, 255, 0.15);
+	stroke-width: 2;
+	stroke-dasharray: 2 9;
+}
+
+.htl-path__traveled {
+	stroke: url(#htl-traveled);
+	stroke-width: 2.5;
+}
+
+.htl-probe {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 2;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+
+.htl-probe__core,
+.htl-probe__trail {
+	position: absolute;
+	border-radius: 9999px;
+	transform: translate(-50%, -50%);
+}
+
+.htl-probe__core {
+	left: 0;
+	top: 0;
+	width: 0.625rem;
+	height: 0.625rem;
+	background: #ecfeff;
+	box-shadow:
+		0 0 6px 1px rgba(153, 246, 255, 0.7),
+		0 0 18px 4px rgba(103, 232, 249, 0.25);
+}
+
+/* Rastro: três pontos decrescentes atrás da sonda, mais claros e mais
+   largos que o traço percorrido, para se destacarem sobre ele */
+.htl-probe__trail {
+	top: 0;
+	background: #ecfeff;
+	box-shadow: 0 0 4px rgba(153, 246, 255, 0.6);
+}
+
+.htl-probe__trail:nth-child(1) {
+	left: -0.875rem;
+	width: 0.4375rem;
+	height: 0.4375rem;
+	opacity: 0.6;
+}
+
+.htl-probe__trail:nth-child(2) {
+	left: -1.5rem;
+	width: 0.3125rem;
+	height: 0.3125rem;
+	opacity: 0.4;
+}
+
+.htl-probe__trail:nth-child(3) {
+	left: -2.0625rem;
+	width: 0.25rem;
+	height: 0.25rem;
+	opacity: 0.25;
+}
+
+/* Estações: os cards ficam sempre abaixo. A trajetória é um arco (côncava
+   para baixo), então abaixo de cada estação ela nunca passa pelo card */
+.htl-item {
+	position: absolute;
+	width: 0;
+}
+
+.htl-dot {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1.125rem;
+	height: 1.125rem;
+	border-radius: 9999px;
+	transform: translate(-50%, -50%);
+	background: #0f0c29;
+	border: 2px solid #302b63;
+	transition:
+		background 0.4s ease-out,
+		border-color 0.4s ease-out,
+		box-shadow 0.4s ease-out,
+		transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.htl-item.is-active .htl-dot {
+	background: #0f0c29;
+	border-color: #99f6ff;
+	transform: translate(-50%, -50%) scale(1.2);
+	box-shadow:
+		0 0 8px 1px rgba(153, 246, 255, 0.55),
+		inset 0 0 0 3px #0f0c29,
+		inset 0 0 0 10px #99f6ff;
+}
+
+.htl-item .timeline-card {
+	position: absolute;
+	left: 0;
+	/* Abaixo das faixas (até duas raias) */
+	top: 3.5rem;
+	width: 24rem;
+	opacity: 0.3;
+	transform: translate(-50%, 1.5rem);
+	transition:
+		opacity 0.6s ease-out,
+		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.4s ease-out;
+}
+
+/* Passar o mouse na faixa: a estação e o card do item se destacam */
+.htl-item[data-band-hover] .htl-dot {
+	border-color: #f8fafc;
+	box-shadow: 0 0 0 5px rgba(248, 250, 252, 0.12), 0 0 14px 2px rgba(153, 246, 255, 0.5);
+}
+
+.htl-item[data-band-hover] .timeline-card {
+	opacity: 1;
+	border-color: #6d62e8;
+}
+
+.htl-item.is-active .timeline-card {
+	opacity: 1;
+	transform: translate(-50%, 0);
+	border-color: #3d34ad;
+}
+
+/* Cenas fixas: só com a cena rodando (desktop + movimento) */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	[data-observatory-stage],
+	[data-timeline-stage] {
+		height: 100vh;
+		overflow: hidden;
+		padding-block: 6rem 0;
+	}
+
+	[data-timeline-stage] {
+		position: relative;
+	}
+
+	.timeline-root {
+		/* Referência do relógio de missão (.htl-clock) */
+		position: relative;
+		flex: 1;
+		display: flex;
+	}
+
+	/* Sobre mim encosta no fim da cena do hero: sem tela vazia entre elas */
+	.about-root {
+		margin-top: -100vh;
+	}
+
+	/* Durante a chegada fixa, o conteúdo fica na altura da tela */
+	.about-root .wrapper {
+		min-height: 100vh;
+	}
+
+	.observatory-area {
+		height: auto;
+		flex: 1;
+	}
+
+	/* Com a cena, o astro só aparece quando a lente chega */
+	.observatory-area .project-astro:not(.is-discovered) .astro-art {
+		opacity: 0;
+		filter: blur(8px);
+	}
+
+	.timeline {
+		display: none;
+	}
+
+	.htl {
+		display: flex;
+		flex: 1;
+	}
+}
+

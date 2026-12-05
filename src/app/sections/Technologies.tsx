@@ -1,108 +1,128 @@
-import LogoLink from "../components/shared/LogoLink";
+import { useRef } from "react";
+import TechMarquee, { TechItem } from "../components/TechMarquee";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
+import { gsap, useGSAP } from "../utils/gsap";
+
+const MAIN_TECHS: TechItem[] = [
+	{ logoName: "react", link: "https://react.dev" },
+	{ logoName: "react-native", link: "https://reactnative.dev" },
+	{ logoName: "next", link: "https://nextjs.org" },
+	{ logoName: "typescript", link: "https://www.typescriptlang.org" },
+	{ logoName: "javascript", link: "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" },
+	{ logoName: "tailwind", link: "https://tailwindcss.com" },
+	{ logoName: "html", link: "https://developer.mozilla.org/pt-BR/docs/Web/HTML" },
+	{ logoName: "css", link: "https://developer.mozilla.org/pt-BR/docs/Web/CSS" },
+];
+
+const OTHER_TECHS: TechItem[] = [
+	{ logoName: "vue", link: "https://vuejs.org" },
+	{ logoName: "vite", link: "https://vite.dev" },
+	{ logoName: "electron", link: "https://www.electronjs.org" },
+	{ logoName: "expo", link: "https://expo.dev" },
+	{ logoName: "c", link: "https://pt.wikipedia.org/wiki/C_(linguagem_de_programação)" },
+	{ logoName: "cpp", link: "https://pt.wikipedia.org/wiki/C%2B%2B" },
+	{ logoName: "golang", link: "https://go.dev" },
+	{ logoName: "python", link: "https://www.python.org" },
+	{ logoName: "java", link: "https://www.java.com/pt-BR/" },
+	{ logoName: "php", link: "https://www.php.net" },
+	{ logoName: "mysql", link: "https://www.mysql.com" },
+	{ logoName: "sqlite", link: "https://www.sqlite.org" },
+	{ logoName: "sass", link: "https://sass-lang.com" },
+];
+
+// Os secundários se dividem em duas faixas menores, abaixo da principal
+const OTHER_ROWS = [OTHER_TECHS.slice(0, 7), OTHER_TECHS.slice(7)];
 
 export default function Technologies() {
 	const technologiesRef = useHeaderAnchor("technologies");
+	const revealRef = useRef<HTMLElement>(null);
+
+	/**
+	 * Cena da faixa: o título chega desfocado (amarrado à rolagem) e a esteira
+	 * de blocos entra uma única vez, em tempo fixo (faixas deslizando de lados
+	 * opostos até o lugar), não importa a velocidade da rolagem. Depois disso
+	 * a rolagem não mexe mais nas faixas: só o loop constante do marquee.
+	 */
+	useGSAP(
+		() => {
+			const section = revealRef.current;
+			if (!section) return;
+			const mm = gsap.matchMedia();
+			mm.add("(prefers-reduced-motion: no-preference)", () => {
+				gsap.from(".tech-heading > *", {
+					y: 70,
+					opacity: 0,
+					filter: "blur(10px)",
+					stagger: 0.12,
+					ease: "none",
+					scrollTrigger: { trigger: section, start: "top 85%", end: "top 35%", scrub: 1 },
+				});
+				// As faixas entram uma vez, com duração fixa: amarradas à rolagem, elas
+				// chegavam de uma vez quando se descia rápido
+				gsap.from(".tech-row", {
+					autoAlpha: 0,
+					x: (i: number) => (i % 2 === 0 ? "-8vw" : "8vw"),
+					duration: 1.4,
+					ease: "power2.out",
+					stagger: 0.18,
+					scrollTrigger: { trigger: ".tech-band", start: "top 85%", once: true },
+				});
+			});
+			return () => mm.revert();
+		},
+		{ scope: revealRef }
+	);
 
 	return (
-		<div id="technologies" className="bg-slate-950">
+		<div id="technologies" className="relative" ref={technologiesRef}>
 			<section
-				ref={technologiesRef}
-				data-aos="fade-up"
-				className="w-screen py-20"
+				ref={revealRef}
+				aria-labelledby="technologies-title"
+				className="relative w-full py-20 md:py-28 overflow-hidden"
 			>
-				<div className="flex flex-col items-center justify-center wrapper w-screen h-fit px-5">
-					<h1 className="text-center text-5xl md:text-6xl mb-10 font-bold text-violet-500">
+				<div className="tech-heading wrapper relative !h-auto">
+					<h2
+						id="technologies-title"
+						className="text-5xl md:text-6xl mb-6 font-bold text-cyan-400"
+					>
 						Tecnologias
-					</h1>
-					<p className="text-center text-2xl md:text-3xl mb-10">
+					</h2>
+					<p className="text-2xl md:text-3xl leading-snug max-w-3xl">
 						Principais tecnologias que costumo trabalhar
 					</p>
-					<div className="flex flex-wrap justify-center logo-container mb-20">
-						<LogoLink
-							important
-							link="https://react.dev"
-							logoName="react"
-						/>
-						<LogoLink
-							important
-							link="https://reactnative.dev"
-							logoName="react-native"
-						/>
-						<LogoLink
-							important
-							link="https://nextjs.org"
-							logoName="next"
-						/>
-						<LogoLink
-							important
-							link="https://developer.mozilla.org/pt-BR/docs/Web/HTML"
-							logoName="html"
-						/>
-						<LogoLink
-							important
-							link="https://developer.mozilla.org/pt-BR/docs/Web/CSS"
-							logoName="css"
-						/>
-						<LogoLink
-							important
-							link="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript"
-							logoName="javascript"
-						/>
-						<LogoLink
-							important
-							link="https://www.typescriptlang.org"
-							logoName="typescript"
-						/>
-						<LogoLink
-							important
-							link="https://tailwindcss.com"
-							logoName="tailwind"
-						/>
-					</div>
-					<p className="text-center text-2xl md:text-3xl mb-10">
-						Outras tecnologias e linguagens que conheço
-					</p>
-					<div className="flex flex-wrap justify-center logo-container mb-0 md:mb-20">
-						<LogoLink link="https://vuejs.org" logoName="vue" />
-						<LogoLink link="https://vite.dev" logoName="vite" />
-						<LogoLink
-							link="https://www.electronjs.org"
-							logoName="electron"
-						/>
-						<LogoLink link="https://expo.dev" logoName="expo" />
-						<LogoLink
-							link="https://pt.wikipedia.org/wiki/C_(linguagem_de_programação)"
-							logoName="c"
-						/>
-						<LogoLink
-							link="https://pt.wikipedia.org/wiki/C%2B%2B"
-							logoName="cpp"
-						/>
-						<LogoLink link="https://go.dev" logoName="golang" />
-						<LogoLink
-							link="https://www.python.org"
-							logoName="python"
-						/>
-						<LogoLink
-							link="https://www.java.com/pt-BR/"
-							logoName="java"
-						/>
-						<LogoLink link="https://www.php.net" logoName="php" />
-						<LogoLink
-							link="https://www.mysql.com"
-							logoName="mysql"
-						/>
-						<LogoLink
-							link="https://www.sqlite.org"
-							logoName="sqlite"
-						/>
-						<LogoLink
-							link="https://sass-lang.com"
-							logoName="sass"
-						/>
-					</div>
 				</div>
+
+				{/* Esteira inclinada: a faixa de cima é a stack principal; as de
+				    baixo, menores e mais apagadas, as demais tecnologias */}
+				<div className="tech-band mt-16 md:mt-24 py-6">
+					<div className="tech-row">
+						<TechMarquee
+							items={MAIN_TECHS}
+							important
+							direction="left"
+							duration={48}
+							repeat={2}
+							label="Principais tecnologias"
+						/>
+					</div>
+					{OTHER_ROWS.map((row, i) => (
+						<div key={i} className="tech-row">
+							<TechMarquee
+								items={row}
+								direction={i === 0 ? "right" : "left"}
+								duration={i === 0 ? 62 : 70}
+								repeat={2}
+								label={
+									i === 0
+										? "Outras tecnologias e linguagens"
+										: "Outras tecnologias e linguagens (continuação)"
+								}
+							/>
+						</div>
+					))}
+				</div>
+
+
 			</section>
 		</div>
 	);

@@ -1,0 +1,91 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Sobre o projeto
+
+Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é exportado como estático (`output: "export"`) e publicado na **Vercel** em `https://gabrielreverso.dev.br` (na raiz, sem basePath). A versão original, feita à mão, fica arquivada na branch `old` e na tag `v1-original`, publicada no GitHub Pages (`/portfolio`, com `noindex`).
+
+Não há backend, API routes, banco de dados ou testes automatizados neste projeto — é um site estático de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato).
+
+## Comandos
+
+```bash
+pnpm dev      # inicia o servidor de desenvolvimento (Next.js + Turbopack) em http://localhost:3000
+pnpm build    # gera o build de produção (exportação estática para ./out, devido a output: "export")
+pnpm start    # serve o build de produção (next start)
+pnpm lint     # roda o next lint
+```
+
+O gerenciador de pacotes do projeto é o **pnpm** (fixado via `packageManager` em `package.json`). Não use `npm`/`yarn` para instalar ou atualizar dependências — isso geraria um `package-lock.json`/`yarn.lock` divergente do `pnpm-lock.yaml`.
+
+Não existe suite de testes configurada (sem Jest/Vitest/Testing Library) — não invente comandos de teste.
+
+O deploy é automático na Vercel: push em `master` publica em produção (`gabrielreverso.dev.br`) e as demais branches geram previews. O workflow `.github/workflows/deploy.yml` (GitHub Pages) deixa de existir na `master` quando esta branch for mergeada; ele continua só na branch `old`, que publica a versão antiga.
+
+## Arquitetura
+
+### Composição de página única
+
+`src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Journey → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#journey`, `#contact`).
+
+`src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello). O endereço público vem de `utils/site.ts` (`SITE_URL`), usado no `metadata`, em `robots.ts` e em `sitemap.ts`. O favicon é `public/favicon.svg`, ligado no `layout.tsx`; os candidatos ficam em `public/favicons/` — para trocar, copie um deles por cima de `public/favicon.svg`.
+
+### Estado global mínimo com Zustand
+
+`src/app/stores/headerAnchorStore.ts` é a única store (Zustand), guardando `activeAnchor` — qual seção está visível no momento, usada para destacar o link ativo no `Header`. O padrão para popular essa store: cada seção chama o hook `useHeaderAnchor("nome-da-secao")` (`utils/hooks/UseHeaderAnchor.ts`) e põe a ref devolvida no elemento raiz. O hook registra a seção num mapa compartilhado; um único ScrollTrigger (página inteira) recalcula a seção ativa pela **posição**: vale a que cruza a linha central da tela e, se mais de uma cruza (cenas fixas e o "Sobre mim" se sobrepõem às vizinhas), a que começa mais abaixo. Assim os saltos rápidos pelo menu terminam sempre na seção certa. Ao adicionar uma nova seção que deve aparecer na navegação, siga esse mesmo padrão (hook + ref no elemento raiz da seção).
+
+### Estrutura de pastas (`src/app/`)
+
+- `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Services, Projects, Technologies, Journey, Contact, Footer).
+- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `JourneyModal`, `SpaceCanvas`, `SmoothScroll`, `ScrollProgress`, `TechMarquee`, `Timeline` (a trajetória de missão da "Minha jornada": sonda percorrendo uma curva em SVG, uma estação por item, faixas para os períodos longos ou em andamento e relógio do ano; a curva vem de `components/timeline/trajectory.ts` e o eixo (datas → posição, espaço mínimo entre estações, raias das faixas) de `components/timeline/axis.ts`; as faixas são desvios da curva desenhados em pixels do trilho por `components/timeline/band.ts`: saem da estação, correm abaixo e voltam à curva no fim; ao passar o mouse, mostram o rótulo do item e destacam o card), sistema solar do "Sobre mim" em `components/system/` (`HomeSystem`: estrela e planetas em órbitas elípticas de `orbits.ts`, desenhados em ordem de profundidade; o planeta de casa é o mesmo que vira o planeta do "O que eu faço", trocado num único ponto, `SWAP_POINT`), observatório de Projetos em `components/observatory/` (`ProjectObservatory`: no desktop o céu escurece e uma `TelescopeLens` percorre os astros na rolagem, descobrindo um a um até o panorama; no celular, uma mini-lente por astro; `ProjectAstro` é o botão que abre o modal), planeta da seção "O que eu faço" em `components/planet/` (dados em `services.ts`, `ServicePlanet` em SVG com projeção ortográfica real: continentes, meridianos e estações em longitude/latitude reprojetados a cada quadro por `createPlanetRotator`; cada estação acende junto com o painel do seu serviço; ícones em `ServiceGlyph`), buraco negro do Contato em `components/blackhole/` (`BlackHole` mostra uma ilustração SVG estática e só carrega o `BlackHoleCanvas` em WebGL puro via `next/dynamic` quando o visitante se aproxima; sem WebGL, com GPU lenta ou movimento reduzido, fica o SVG; com mouse, o conjunto acompanha o ponteiro em paralaxe; `WormholeLink` é o "Voltar ao início": um `<a href="#home">` real que, com movimento, mergulha no buraco negro com as estrelas girando em espiral (`space.swirl`), atravessa um túnel de anéis, salta ao topo no escuro e sai no hero em hiperespaço, que desacelera até o repouso), `AmbientSound` (botão fixo no canto inferior direito que liga um loop espacial bem baixo em Web Audio, `public/audio/contemplation.mp3`, CC0; começa desligado, baixa a faixa só ao ligar e lembra a escolha em `localStorage`; fica fora do `SmoothScroll`, como o header), carrossel Embla de certificados em `components/carousel/` — dados em `certificate-array.ts`, exibido dentro da seção Minha jornada, sem autoplay, cada certificado abre em tamanho real).
+- `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`, `ActionLink`, `MorphDialog`, `RichText`). `ActionLink` é o botão de ação padrão (`<a>` real, variantes `primary`/`secondary`, opções `external`, `download` e `glow`): use uma única ação `primary` por bloco. As formas de `BackgroundShape` são exclusivas do hero; nas demais seções a decoração vem do próprio universo (estrelas, órbitas, planetas). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
+- `stores/` — stores Zustand.
+- `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).
+- `utils/site.ts` — `SITE_URL`, o endereço público do site.
+- `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger`, `ScrollSmoother`, `Flip` e `SplitText` uma vez. Importe `gsap`/plugins sempre daqui.
+- `utils/softPin.ts` — suaviza a entrada e a saída das cenas fixas: os filhos diretos do palco desaceleram ao entrar no pin e aceleram ao sair, com a velocidade casada com a da rolagem. Toda cena com `pin` usa `trigger: <section>`, `pin: palco` e chama `softPin(scrollTrigger, palco)`; não use `anticipatePin` (com o ScrollSmoother ele causa um salto).
+- `utils/space.ts` — estado da "câmera" do céu (`warp`, `darkness`, `converge`, `scrollBoost`, `singularity` — aproximação do buraco negro, lida pelo shader; `observe` — escurecimento do céu durante o observatório de Projetos; `swirl` — espiral das estrelas e aceleração do disco no buraco de minhoca; quem anima `observe`/`swirl` os devolve a 0), animado pelas cenas e lido pelo `SpaceCanvas` a cada quadro. A dobra espacial (`warp` > 0) e o empurrão da rolagem são exclusivos do hero; depois dele o céu fica calmo (deriva lenta, estrelas mais apagadas).
+- `content/projects/` — os projetos como dados editáveis, um arquivo por projeto (ver "Modal de projetos").
+- `assets/` — imagens (`.webp`), SVGs de logos (`assets/logos/`), imagens de projetos (`assets/projects/`), certificados (`assets/certificates/`) e a fonte de ícones Fontello (`assets/fontello/`).
+
+### Navegação e links
+
+**Navegação e links são sempre elementos reais**: âncoras internas com `<a href="#secao">`, links externos com o componente `ExternalLink` (nova aba + `noopener noreferrer`), e-mail com `<a href="mailto:...">` e currículo com `<a href download>`. Não use `<span>`/`<p>`/`<div>` com `onClick` para navegar — isso quebra teclado e leitores de tela.
+
+### Padrão dos hooks (`utils/hooks/`)
+
+Hooks recebem parâmetros simples e retornam valor(es) primitivos, tupla ou objeto — ex.: `useHeaderAnchor(anchor)` retorna a ref do elemento raiz; `useReducedMotion()` retorna `boolean`. `UseMobile` usa `react-device-detect` (`isMobile`) para simplificar comportamento em mobile. JSDoc curto acima de cada hook explicando parâmetros e retorno é o padrão já estabelecido — mantenha ao criar novos hooks.
+
+### Imagens e assets estáticos
+
+Como o build é `output: "export"` com `images.unoptimized: true`, imagens são importadas via `require("../assets/...")` e renderizadas com `next/image` sempre com a prop `unoptimized`. Logos de tecnologia ficam centralizados em um mapa (`logoMap` dentro de `LogoLink.tsx`) chaveado por um union type de nomes — ao adicionar uma nova tecnologia, adicione o SVG em `assets/logos/`, uma entrada no `logoMap` e o novo nome no union type `logoName`.
+
+### Conteúdo editável e modais (projetos e jornada)
+
+Cada projeto é um arquivo de dados em `content/projects/` (tipos em `types.ts`, pensado para um futuro CMS): fatos (nome, chamada, plataforma, stack, equipe, prêmio, links), capa (imagem, fundo, recorte) e o corpo do modal como uma lista de blocos — `text` (parágrafos, lista e imagem opcional ao lado, tamanho `sm`/`md`/`lg`), `gallery` (imagens em retrato ou paisagem) e `video` (YouTube). No texto, `*Nome*` destaca e `[texto](url)` vira link. `content/projects/index.ts` define a ordem e gera o catálogo (`GR-01`, `GR-02`…). A seção `Projects` renderiza `ProjectObservatory` e abre o `ProjectModal`, que usa o `MorphDialog` (`components/shared/`: `<dialog>` nativo com Esc, clique fora e retorno de foco nativos, que cresce a partir do elemento clicado) e mostra a faixa de fatos e desenha os blocos de forma genérica. Ao adicionar um novo projeto: crie o arquivo de dados e inclua-o na lista de `index.ts` — nenhum componente muda; a lente e o panorama se ajustam à quantidade.
+
+A **jornada** (formação e trabalhos) segue o mesmo modelo em `content/journey/`, um arquivo por item (tipos em `types.ts`): tipo (`academic`/`job`), título, papel, local, início e fim (`"AAAA"` ou `"AAAA-MM"`; sem fim = em andamento, com a etiqueta "atual"), resumo do card e, opcionalmente, `details`, `highlights`, `stack` e `links` (com as mesmas marcações do `RichText`). `index.ts` lista os itens e os ordena pelo início; a quantidade é livre. Itens com detalhes ganham o "Ver mais" no card, que abre o `JourneyModal` (também sobre o `MorphDialog`). Períodos de 1,5 ano ou mais, ou em andamento, viram faixa na trajetória, então um trabalho feito durante a graduação aparece dentro da faixa dela. Ao adicionar um item: crie o arquivo e inclua-o em `index.ts`.
+
+## Padrões de código
+
+- **TypeScript estrito** (`strict: true`), sem `any` — props sempre tipadas via `interface Props`.
+- Componentes React: `export default function NomeDoComponente(...)`, sempre com PascalCase, um componente principal por arquivo.
+- Componentes com interatividade no browser (estado, hooks de efeito, listeners) começam com `"use client"`.
+- Estilização é feita quase exclusivamente com **classes utilitárias Tailwind** direto no JSX; CSS customizado (`globals.css`, `embla.css`, `scrollAnimation.css`) é reservado para efeitos que o Tailwind não cobre bem (ex.: `animated-shadow` com gradiente cônico animado via `@property --angle`).
+- Todo o movimento usa **GSAP** (o AOS foi removido). A página é um "filme" em cenas: cada seção monta a própria coreografia com `useGSAP` + `gsap.matchMedia()` em três perfis (desktop ≥1024px, celular, `prefers-reduced-motion`), com ScrollTrigger em `scrub` e `pin` nas cenas longas. O `SpaceCanvas` (céu fixo, único) fica fora do `SmoothScroll` (ScrollSmoother, só desktop), assim como o header. Regras: conteúdo sempre legível ao fim da cena e visível sem JS; só decoração pode começar oculta; não use `overwrite: true` em tweens do objeto `space` (mata as tweens das cenas — use `"auto"`); a ref de um elemento pai ainda não existe no efeito do filho — use `closest()` (ex.: `data-observatory-stage`, `data-timeline-stage`).
+- Paleta de cores é usada diretamente como valores hex/tailwind (`#0f0c29`, `text-cyan-500`, `text-violet-500`, etc.) — não há um design token/theme centralizado além das variáveis CSS `--background`/`--foreground`/`--gradient-shadow` em `globals.css`.
+- Textos de UI são em **português (pt-BR)**.
+- Componentes de UI reutilizável (botões, ícones, links de logo, formas de fundo) ficam em `components/shared/`, nunca duplicados dentro de uma seção.
+
+## Regras de operação (obrigatórias)
+
+1. **Nunca leia `.env` ou `.env.production`** sem meu pedido explícito. Mesmo quando eu pedir, pergunte antes se pode realmente acessar o arquivo.
+2. **Reutilize componentes existentes.** Antes de criar um componente novo, verifique se já existe um em `components/` ou `components/shared/` que cumpra a função desejada.
+3. **Sempre valide/teste com as MCPs/skills relevantes do projeto após qualquer modificação** (ex.: rodar lint/build, ou usar Playwright/skill de execução para conferir visualmente o resultado no navegador).
+4. **Não edite, remova ou modifique código sem eu pedir explicitamente.** Se eu pedir para analisar, planejar ou avaliar, isso é literal — apenas leitura/diagnóstico, sem alterar nada.
+5. **Nunca faça commit automático.** Só commitar quando eu pedir explicitamente. Antes de enviar (`git push`), sempre confirme comigo se o título e a descrição do commit/PR estão bons. Títulos de commit devem ser claros, resumidos e diretos ao ponto; a descrição deve ser mais detalhada.
+6. **Sempre limpe artefatos temporários que não serão mais usados** ao terminar uma tarefa (ex.: `.playwright-mcp/`, capturas de tela, logs, arquivos de rascunho, servidores de dev iniciados só para validação). Código que ficar sem uso após uma mudança (componentes, hooks, classes CSS) também deve ser removido.
+7. **Servidores e navegador: só derrube o que você mesmo abriu.**
+   - **Servidor de dev:** antes de subir um, verifique se a porta já está em uso. Se estiver (servidor meu), **reutilize-o e nunca o derrube**. Ao encerrar, pare apenas o processo que você iniciou naquela sessão, identificado pelo PID ou pela tarefa em segundo plano, nunca "qualquer processo na porta 3000".
+   - **Playwright:** ao terminar uma validação, feche as abas **e o navegador do Playwright** (`browser_close`), não só as abas.

@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T16:42:15.656433Z",
+  "title": "Design System: Gabriel Reverso — Portfólio",
+  "extensions": {
+    "colorMeta": {
+      "constellation-night": {
+        "role": "neutral",
+        "displayName": "Noite de Constelação",
+        "canonical": "#0f0c29",
+        "tonalRamp": [
+          "#16113b",
+          "#241d63",
+          "#33288a",
+          "#4134b2",
+          "#5a4dcb",
+          "#8a81da",
+          "#b6b0e8",
+          "#edebf9"
+        ]
+      },
+      "indigo-dusk": {
+        "role": "neutral",
+        "displayName": "Crepúsculo Índigo",
+        "canonical": "#302b63",
+        "tonalRamp": [
+          "#1a1735",
+          "#2b2759",
+          "#3c367c",
+          "#4e45a0",
+          "#675fba",
+          "#938dce",
+          "#bbb8e0",
+          "#eeedf7"
+        ]
+      },
+      "twilight-base": {
+        "role": "neutral",
+        "displayName": "Base Crepuscular",
+        "canonical": "#24243e",
+        "tonalRamp": [
+          "#1c1c30",
+          "#2f2f51",
+          "#424271",
+          "#545491",
+          "#6e6eab",
+          "#9898c3",
+          "#bebeda",
+          "#efeff6"
+        ]
+      },
+      "deep-space": {
+        "role": "neutral",
+        "displayName": "Espaço Profundo",
+        "canonical": "#020617",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "void": {
+        "role": "neutral",
+        "displayName": "Vazio",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "starlight": {
+        "role": "neutral",
+        "displayName": "Luz Estelar",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#8c8c8c",
+          "#adadad",
+          "#cccccc",
+          "#f2f2f2"
+        ]
+      },
+      "slate-mist": {
+        "role": "neutral",
+        "displayName": "Névoa",
+        "canonical": "#cbd5e1",
+        "tonalRamp": [
+          "#161e27",
+          "#253241",
+          "#384b61",
+          "#4b6481",
+          "#6482a5",
+          "#91a6c0",
+          "#becbda",
+          "#eceff4"
+        ]
+      },
+      "slate-dim": {
+        "role": "neutral",
+        "displayName": "Névoa Apagada",
+        "canonical": "#94a3b8",
+        "tonalRamp": [
+          "#181e25",
+          "#29313d",
+          "#3d4a5c",
+          "#51637b",
+          "#6c809d",
+          "#97a5ba",
+          "#c2cad6",
+          "#edeff3"
+        ]
+      },
+      "menu-indigo": {
+        "role": "neutral",
+        "displayName": "Índigo de Menu",
+        "canonical": "#251f57",
+        "tonalRamp": [
+          "#181438",
+          "#28215e",
+          "#382f84",
+          "#483ca9",
+          "#6156c3",
+          "#8f87d4",
+          "#b9b4e4",
+          "#edecf8"
+        ]
+      },
+      "menu-indigo-deep": {
+        "role": "neutral",
+        "displayName": "Índigo de Menu Profundo",
+        "canonical": "#191442",
+        "tonalRamp": [
+          "#16123b",
+          "#251e62",
+          "#342a89",
+          "#4335b0",
+          "#5c4fca",
+          "#8b82d9",
+          "#b7b1e7",
+          "#edebf9"
+        ]
+      },
+      "signal-cyan": {
+        "role": "primary",
+        "displayName": "Ciano Sinal",
+        "canonical": "#22d3ee",
+        "tonalRamp": [
+          "#083344",
+          "#164e63",
+          "#155e75",
+          "#0e7490",
+          "#0891b2",
+          "#22d3ee",
+          "#67e8f9",
+          "#cffafe"
+        ]
+      },
+      "signal-cyan-soft": {
+        "role": "primary",
+        "displayName": "Ciano Suave",
+        "canonical": "#67e8f9",
+        "tonalRamp": [
+          "#03343a",
+          "#055661",
+          "#088191",
+          "#0aacc2",
+          "#16d9f3",
+          "#5ae4f6",
+          "#9eeffa",
+          "#e2fafd"
+        ]
+      },
+      "ice-glow": {
+        "role": "primary",
+        "displayName": "Gelo",
+        "canonical": "#a5f3fc",
+        "tonalRamp": [
+          "#03343a",
+          "#055761",
+          "#088391",
+          "#0aafc2",
+          "#16dcf3",
+          "#5ae6f6",
+          "#9ef0fa",
+          "#e2fbfd"
+        ]
+      },
+      "halo-ice": {
+        "role": "primary",
+        "displayName": "Gelo do Halo",
+        "canonical": "#99f6ff",
+        "tonalRamp": [
+          "#00464d",
+          "#007480",
+          "#00a3b3",
+          "#00d1e6",
+          "#1aebff",
+          "#5cf1ff",
+          "#99f6ff",
+          "#e5fdff"
+        ]
+      },
+      "action-cyan": {
+        "role": "secondary",
+        "displayName": "Ciano de Ação",
+        "canonical": "#0e7490",
+        "tonalRamp": [
+          "#032f3a",
+          "#054f61",
+          "#087791",
+          "#0a9ec2",
+          "#16c8f3",
+          "#5ad8f6",
+          "#9ee8fa",
+          "#e2f8fd"
+        ]
+      },
+      "action-violet": {
+        "role": "secondary",
+        "displayName": "Violeta de Ação",
+        "canonical": "#7c3aed",
+        "tonalRamp": [
+          "#180538",
+          "#28095d",
+          "#3c0d8c",
+          "#5011bb",
+          "#6a1feb",
+          "#9560f0",
+          "#c1a2f6",
+          "#ece3fc"
+        ]
+      },
+      "nebula-violet": {
+        "role": "secondary",
+        "displayName": "Violeta Nebulosa",
+        "canonical": "#8b5cf6",
+        "tonalRamp": [
+          "#14033a",
+          "#210561",
+          "#320891",
+          "#420bc1",
+          "#5a17f2",
+          "#8a5bf6",
+          "#ba9efa",
+          "#eae2fd"
+        ]
+      },
+      "lavender-glow": {
+        "role": "secondary",
+        "displayName": "Lavanda",
+        "canonical": "#c4b5fd",
+        "tonalRamp": [
+          "#2e1065",
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#8b5cf6",
+          "#a78bfa",
+          "#c4b5fd",
+          "#ede9fe"
+        ]
+      },
+      "orbit-purple": {
+        "role": "secondary",
+        "displayName": "Roxo Órbita",
+        "canonical": "#c084fc",
+        "tonalRamp": [
+          "#3b0764",
+          "#581c87",
+          "#6b21a8",
+          "#7e22ce",
+          "#a855f7",
+          "#c084fc",
+          "#d8b4fe",
+          "#f3e8ff"
+        ]
+      },
+      "dawn-rose": {
+        "role": "tertiary",
+        "displayName": "Rosa Aurora",
+        "canonical": "#fda4af",
+        "tonalRamp": [
+          "#4c0519",
+          "#881337",
+          "#9f1239",
+          "#be123c",
+          "#f43f5e",
+          "#fb7185",
+          "#fda4af",
+          "#ffe4e6"
+        ]
+      },
+      "blush-pink": {
+        "role": "tertiary",
+        "displayName": "Rosa Blush",
+        "canonical": "#f9a8d4",
+        "tonalRamp": [
+          "#500724",
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#ec4899",
+          "#f9a8d4",
+          "#fbcfe8",
+          "#fce7f3"
+        ]
+      },
+      "tile-main-top": {
+        "role": "neutral",
+        "displayName": "Bloco Principal (topo)",
+        "canonical": "#211d4d",
+        "tonalRamp": [
+          "#13112c",
+          "#201c4a",
+          "#302a6f",
+          "#403894",
+          "#564dbc",
+          "#8881d0",
+          "#b9b5e3",
+          "#eae9f7"
+        ]
+      },
+      "tile-main-base": {
+        "role": "neutral",
+        "displayName": "Bloco Principal (base)",
+        "canonical": "#110f2c",
+        "tonalRamp": [
+          "#12102e",
+          "#1d1a4c",
+          "#2c2772",
+          "#3b3498",
+          "#5148c1",
+          "#847ed3",
+          "#b6b3e5",
+          "#e9e8f7"
+        ]
+      },
+      "tile-top": {
+        "role": "neutral",
+        "displayName": "Bloco (topo)",
+        "canonical": "#17153a",
+        "tonalRamp": [
+          "#12102d",
+          "#1e1b4b",
+          "#2d2970",
+          "#3b3696",
+          "#514bbe",
+          "#8480d1",
+          "#b7b4e4",
+          "#e9e9f7"
+        ]
+      },
+      "tile-base": {
+        "role": "neutral",
+        "displayName": "Bloco (base)",
+        "canonical": "#0c0b22",
+        "tonalRamp": [
+          "#100f2e",
+          "#1b194d",
+          "#292574",
+          "#36329a",
+          "#4b46c3",
+          "#807cd5",
+          "#b4b2e6",
+          "#e9e8f8"
+        ]
+      },
+      "planet-indigo": {
+        "role": "neutral",
+        "displayName": "Planeta Índigo",
+        "canonical": "#4338ca",
+        "tonalRamp": [
+          "#100d30",
+          "#1a1551",
+          "#272079",
+          "#342ba1",
+          "#483ecc",
+          "#7e76db",
+          "#b3aeea",
+          "#e8e7f9"
+        ]
+      },
+      "planet-deep": {
+        "role": "neutral",
+        "displayName": "Planeta Profundo",
+        "canonical": "#1e1b4b",
+        "tonalRamp": [
+          "#12102d",
+          "#1e1b4b",
+          "#2d2871",
+          "#3c3696",
+          "#524bbe",
+          "#8580d1",
+          "#b7b4e4",
+          "#e9e8f7"
+        ]
+      },
+      "shape-cobalt": {
+        "role": "tertiary",
+        "displayName": "Cobalto (formas do hero)",
+        "canonical": "#053eb0",
+        "tonalRamp": [
+          "#021a4a",
+          "#042c7c",
+          "#053dae",
+          "#064fdf",
+          "#2068f9",
+          "#6094fa",
+          "#9cbcfc",
+          "#e6eefe"
+        ]
+      },
+      "shape-azure": {
+        "role": "tertiary",
+        "displayName": "Azure (formas do hero)",
+        "canonical": "#016bd6",
+        "tonalRamp": [
+          "#00264c",
+          "#013f7f",
+          "#0159b2",
+          "#0172e4",
+          "#1b8cfe",
+          "#5dadfe",
+          "#99ccff",
+          "#e6f2ff"
+        ]
+      },
+      "shape-electric-violet": {
+        "role": "tertiary",
+        "displayName": "Violeta Elétrico (formas do hero)",
+        "canonical": "#9a01d6",
+        "tonalRamp": [
+          "#37004c",
+          "#5b017f",
+          "#8001b2",
+          "#a401e4",
+          "#be1bfe",
+          "#d15dfe",
+          "#e299ff",
+          "#f8e6ff"
+        ]
+      },
+      "shape-plum": {
+        "role": "tertiary",
+        "displayName": "Ameixa (formas do hero)",
+        "canonical": "#5f0b81",
+        "tonalRamp": [
+          "#340646",
+          "#570a75",
+          "#790ea4",
+          "#9c12d3",
+          "#b52ced",
+          "#cb69f2",
+          "#dea1f7",
+          "#f7e8fd"
+        ]
+      },
+      "shape-amethyst": {
+        "role": "tertiary",
+        "displayName": "Ametista (formas do hero)",
+        "canonical": "#6037ad",
+        "tonalRamp": [
+          "#20123a",
+          "#361f61",
+          "#4b2b87",
+          "#6137ae",
+          "#7a51c8",
+          "#a183d8",
+          "#c4b2e6",
+          "#f0ecf9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o nome 'Gabriel' no hero, em ciano."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção, alinhados à esquerda."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de serviço, Certificados, títulos de cartão."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Frases de apoio sob os títulos."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Parágrafos."
+      },
+      "mono-display": {
+        "displayName": "Mono Display",
+        "purpose": "'Desenvolvedor' + typewriter no hero."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos, datas, contadores, rodapé, Voltar ao início."
+      }
+    },
+    "shadows": [
+      {
+        "name": "key",
+        "value": "inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.07), 0 10px 24px -12px rgba(0,0,0,.9)",
+        "purpose": "Blocos secundários da esteira."
+      },
+      {
+        "name": "key-main",
+        "value": "inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(165,243,252,.14), 0 0 32px -12px rgba(139,92,246,.45)",
+        "purpose": "Blocos da stack principal."
+      },
+      {
+        "name": "focus-lit",
+        "value": "inset 0 0 0 1px rgba(165,243,252,.45), 0 0 28px -6px rgba(34,211,238,.45)",
+        "purpose": "Hover/foco de blocos e certificados."
+      },
+      {
+        "name": "card",
+        "value": "inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 40px -24px rgba(0,0,0,.9)",
+        "purpose": "Moldura dos certificados."
+      },
+      {
+        "name": "header-bar",
+        "value": "0 10px 15px -3px #0003",
+        "purpose": "Header fixo."
+      },
+      {
+        "name": "halo",
+        "value": "conic-gradient(from var(--angle), #99f6ff, #4338ca, #8b5cf6, #c084fc, #99f6ff); blur 13px",
+        "purpose": "Halo do CTA do hero."
+      }
+    ],
+    "motion": [
+      {
+        "name": "scene-hero",
+        "value": "pin +=200%, scrub",
+        "purpose": "Zoom no rosto, formas passando pela câmera, dobra espacial."
+      },
+      {
+        "name": "scene-about",
+        "value": "revelação scrub (top 85% → top top) + pin 45%",
+        "purpose": "Sistema solar e texto emergem durante a desaceleração; na saída, mergulho no planeta de casa."
+      },
+      {
+        "name": "scene-services",
+        "value": "chegada scrub + pin ~80% por serviço",
+        "purpose": "Planeta gira parada a parada; painel troca."
+      },
+      {
+        "name": "scene-projects",
+        "value": "pin +=(30% × projetos + 10%), scrub 1; space.observe na chegada",
+        "purpose": "Céu escurece; a lente descobre os astros um a um e se afasta para o panorama."
+      },
+      {
+        "name": "scene-tech-band",
+        "value": "scrub, sem pin",
+        "purpose": "Faixas entram de lados opostos; depois correm sozinhas."
+      },
+      {
+        "name": "scene-timeline",
+        "value": "pin + sonda na trajetória (scrub)",
+        "purpose": "Sonda percorre a curva de missão; relógio do ano; estações acendem."
+      },
+      {
+        "name": "scene-contact",
+        "value": "scrub, sem pin; converge 0.4, singularity 1",
+        "purpose": "Estrelas puxadas ao centro; buraco negro cresce."
+      },
+      {
+        "name": "wormhole",
+        "value": "mergulho 1.1s (converge/singularity/swirl) + túnel de anéis + salto + saída em warp 1 → 0 em 1.6s",
+        "purpose": "Voltar ao início pelo buraco negro, em espiral e por um túnel."
+      },
+      {
+        "name": "marquee",
+        "value": "48s / 62s / 70s por volta, velocidade constante",
+        "purpose": "Esteira de tecnologias; pausa no hover/foco."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "ScrollSmoother (desktop)",
+        "purpose": "Rolagem de filme; desligado no toque e em reduced motion."
+      },
+      {
+        "name": "modal-morph",
+        "value": "0.7s expo.out (Flip.fit)",
+        "purpose": "Modal crescendo a partir da estrela."
+      },
+      {
+        "name": "typewriter-pause",
+        "value": "2500ms",
+        "purpose": "Pausa entre Mobile / Desktop / Web."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "nav-drawer",
+        "value": "1300px"
+      },
+      {
+        "name": "hero-stack",
+        "value": "1430px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ação principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "ActionLink primary: o único gradiente de superfície; um por bloco. Hover escurece (branco ≥ 4,5:1).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Enviar e-mail</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:4rem;padding:0 1.25rem;border-radius:.75rem;background:linear-gradient(to right,#0e7490,#7c3aed);color:#fff;font-family:Geist, system-ui, sans-serif;font-size:1.25rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}.ds-btn-primary:hover{background:linear-gradient(to right,#155e75,#6d28d9)}.ds-btn-primary:focus-visible{outline:2px solid #22d3ee;outline-offset:4px}"
+    },
+    {
+      "name": "Ação secundária",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "ActionLink secondary: vidro escuro com contorno fino.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">LinkedIn</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;height:4rem;padding:0 1.25rem;border-radius:.75rem;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);color:#ededed;font-family:Geist, system-ui, sans-serif;font-size:1.25rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,box-shadow .2s}.ds-btn-secondary:hover{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}.ds-btn-secondary:focus-visible{outline:2px solid #22d3ee;outline-offset:4px}"
+    },
+    {
+      "name": "Bloco principal da esteira",
+      "kind": "tile",
+      "refersTo": "tech-tile-main",
+      "description": "Tecla grande da stack principal.",
+      "html": "<span class=\"ds-tile-main\">TypeScript</span>",
+      "css": ".ds-tile-main{display:inline-flex;align-items:center;justify-content:center;height:6rem;min-width:14rem;padding:0 2rem;border-radius:.75rem;background:linear-gradient(180deg,#211d4d,#110f2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(165,243,252,.14),0 0 32px -12px rgba(139,92,246,.45);color:#f1f5f9;font-family:Geist, system-ui, sans-serif;font-size:1.25rem;font-weight:700}"
+    },
+    {
+      "name": "Bloco secundário da esteira",
+      "kind": "tile",
+      "refersTo": "tech-tile",
+      "description": "Tecla menor, texto mono apagado.",
+      "html": "<span class=\"ds-tile\">Python</span>",
+      "css": ".ds-tile{display:inline-flex;align-items:center;justify-content:center;height:4rem;min-width:10rem;padding:0 1.25rem;border-radius:.75rem;background:linear-gradient(180deg,#17153a,#0c0b22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.07),0 10px 24px -12px rgba(0,0,0,.9);color:#94a3b8;font-family:\"Geist Mono\",ui-monospace,monospace;font-size:.95rem}"
+    },
+    {
+      "name": "Chip de stack",
+      "kind": "chip",
+      "refersTo": "service-chip",
+      "description": "Pílula ciano translúcida nos serviços.",
+      "html": "<span class=\"ds-chip\">React Native</span>",
+      "css": ".ds-chip{display:inline-flex;padding:.25rem .75rem;border-radius:9999px;background:rgba(34,211,238,.1);box-shadow:inset 0 0 0 1px rgba(34,211,238,.25);color:#cffafe;font-family:Geist, system-ui, sans-serif;font-size:.875rem}"
+    },
+    {
+      "name": "Moldura de certificado",
+      "kind": "card",
+      "refersTo": "certificate-frame",
+      "description": "Moldura índigo; imagem escurecida que acende no hover.",
+      "html": "<a class=\"ds-cert\" href=\"#\"><span class=\"ds-cert-img\"></span></a>",
+      "css": ".ds-cert{display:block;width:16rem;padding:.75rem;border-radius:1rem;background:linear-gradient(180deg,#17153a,#0c0b22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 20px 40px -24px rgba(0,0,0,.9);transition:transform .3s,box-shadow .3s}.ds-cert-img{display:block;aspect-ratio:1.414;border-radius:.5rem;background:#e2e8f0;filter:brightness(.72)}.ds-cert:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(165,243,252,.5),0 0 36px -8px rgba(34,211,238,.4)}.ds-cert:hover .ds-cert-img{filter:none}"
+    },
+    {
+      "name": "Link no texto",
+      "kind": "link",
+      "refersTo": "inline-link",
+      "description": "Único acento dentro de parágrafos.",
+      "html": "<p class=\"ds-p\">Estudo na <a class=\"ds-link\" href=\"#\">Fatec</a>.</p>",
+      "css": ".ds-p{color:#cbd5e1;font-family:Geist, system-ui, sans-serif;font-size:1.25rem}.ds-link{color:#67e8f9;text-decoration:underline;text-decoration-color:rgba(103,232,249,.4);text-underline-offset:4px}.ds-link:hover{text-decoration-color:#67e8f9}"
+    },
+    {
+      "name": "Item de navegação ativo",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Link do header da seção visível.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Projetos</a><a class=\"is-active\" href=\"#\">Contato</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.5rem;padding:1.5rem 2rem;background:#0f0c29;font-family:Geist, system-ui, sans-serif;font-size:1.125rem}.ds-nav a{color:#ededed;text-decoration:none;transition:all .15s}.ds-nav a.is-active{color:#c084fc;transform:scale(1.05)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Jornada Espacial",
+    "overview": "O portfólio é uma viagem pelo espaço, e a rolagem é o piloto. A página abre num céu índigo com a foto de Gabriel emoldurada por formas flutuantes e, ao primeiro movimento, mergulha em dobra espacial. Do outro lado, cada seção é uma parada da viagem: um **sistema solar** surge no Sobre mim, e o planeta de casa vira o **planeta** que gira mostrando o que ele faz; os projetos são astros descobertos um a um pela lente de um **observatório**, as tecnologias passam numa **esteira** de blocos, a trajetória é uma **missão** que uma sonda percorre ano a ano, e o fim é um **buraco negro** — de onde um buraco de minhoca devolve o visitante ao hiperespaço do começo.\n\nO clima é **tecnológico, vibrante, acolhedor e lúdico**, cada um na sua camada: **o conteúdo é acolhedor, a moldura é tecnológica, o fundo é vibrante e o movimento é lúdico.** Texto e ações ficam sempre calmos e legíveis; a energia vive nos objetos celestes em volta deles, nunca em cima. O currículo em PDF é a versão séria e plana; o site é a de impacto.\n\n**The Mood Priority Rule.** Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou objeto atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. A legibilidade nunca é sacrificada.\n\n**The One World Rule.** Toda decoração vem do próprio universo (estrelas, órbitas, planetas, lente gravitacional). As formas geométricas flutuantes são uma exceção que vive **só no hero**, emoldurando a foto; em nenhuma outra seção elas aparecem.\n\nA densidade é baixa e generosa: tipografia grande, muito respiro e um objeto celeste por cena.",
+    "keyCharacteristics": [
+      "Fundo escuro em camadas: gradiente índigo no hero (#0f0c29 → #302b63 → #24243e) e espaço profundo (#020617) depois dele, sob um único céu em canvas.",
+      "Ciano como luz de navegação: títulos, links e realces. Violeta como segunda voz.",
+      "Gradiente ciano → violeta reservado à ação principal e ao progresso.",
+      "Um objeto celeste por seção, desenhado em SVG ou WebGL, no meio-termo entre linha e ilustração: contornos finos, preenchimentos em gradiente suave e brilho discreto.",
+      "Geist para a voz principal; Geist Mono para rótulos curtos, datas e a camada \"código\".",
+      "A página é um filme: cenas GSAP amarradas à rolagem, com um pico no início (hiperespaço), um no meio (planeta) e um no fim (buraco negro)."
+    ],
+    "rules": [
+      {
+        "name": "The Mood Priority Rule",
+        "body": "Em caso de conflito vale a ordem acolhedor > tecnológico > vibrante > lúdico. Se uma animação, cor ou objeto atrapalhar a leitura ou o caminho até o contato, o lúdico sai primeiro, depois o vibrante. A legibilidade nunca é sacrificada."
+      },
+      {
+        "name": "The One World Rule",
+        "body": "Toda decoração vem do próprio universo (estrelas, órbitas, planetas, lente gravitacional). As formas geométricas flutuantes são uma exceção que vive **só no hero**, emoldurando a foto; em nenhuma outra seção elas aparecem."
+      },
+      {
+        "name": "The Gradient Is Action Rule",
+        "body": "O gradiente ciano → violeta aparece em exatamente dois papéis: o botão principal (um por bloco) e as barras de progresso (rolagem da página e linha do tempo). Tudo o mais — tracinhos, pontos, ícones, planetas — usa cor sólida."
+      },
+      {
+        "name": "The Cyan Is Light Rule",
+        "body": "Ciano é luz de navegação: títulos, links e realces. Não use ciano em parágrafos inteiros nem como fundo de superfície (exceto o chip de stack, a 10%)."
+      },
+      {
+        "name": "The One Accent Per Paragraph Rule",
+        "body": "Dentro de um parágrafo, só links ganham cor (ciano suave, sublinhado). Termos de destaque que não são links ficam em branco semibold, sem cor."
+      },
+      {
+        "name": "The Mono Is A Label Rule",
+        "body": "Geist Mono só aparece em textos curtos — rótulos, datas, contadores, legendas e o typewriter. Nunca em parágrafos, títulos de seção ou botões."
+      },
+      {
+        "name": "The Light Is Earned Rule",
+        "body": "Brilho colorido só onde algo emite luz (estrela, planeta, buraco negro, halo do CTA) ou onde há foco/hover. Superfícies em repouso usam sombras pretas e translúcidas."
+      },
+      {
+        "name": "The Halo Is Earned Rule",
+        "body": "Só um halo gira em repouso: o botão \"Baixar currículo\" do hero. Os astros de projeto têm halo adormecido, que acende no hover ou foco."
+      }
+    ],
+    "dos": [
+      "**Do** dar a cada seção um objeto do universo (sistema solar, planeta, observatório, trajetória, buraco negro) em vez de decoração geométrica.",
+      "**Do** usar uma única ação `primary` por bloco, com o gradiente ciano → violeta; as demais são `secondary`.",
+      "**Do** manter o gradiente restrito à ação principal e às barras de progresso.",
+      "**Do** colorir só os links dentro de parágrafos (ciano suave, sublinhado); destaques não clicáveis ficam em branco semibold.",
+      "**Do** desenhar objetos celestes no meio-termo: contornos finos, gradientes suaves e brilho discreto.",
+      "**Do** carregar efeitos pesados (WebGL) sob demanda, com fallback estático equivalente.",
+      "**Do** fazer a cena seguinte começar a chegar enquanto a anterior sai, para nunca haver tela vazia.",
+      "**Do** manter conteúdo legível sem JS e com movimento reduzido; só a decoração pode começar oculta."
+    ],
+    "donts": [
+      "**Don't** usar as formas geométricas do hero em outras seções.",
+      "**Don't** usar fundo claro ou modo claro. O sistema é `color-scheme: dark`.",
+      "**Don't** usar o gradiente ciano → violeta em ícones, pontos, tracinhos, títulos ou planetas.",
+      "**Don't** usar botões nas cores de marca (azul LinkedIn, grafite GitHub, vermelho) — os botões seguem o sistema `ActionLink`.",
+      "**Don't** amarrar o movimento contínuo de faixas ou objetos à velocidade da rolagem; a rolagem conduz as cenas, não chacoalha a decoração.",
+      "**Don't** colocar mais de um objeto celeste de destaque na mesma tela.",
+      "**Don't** deixar decoração sobrepor texto ou ações.",
+      "**Don't** usar Geist Mono em parágrafos ou títulos de seção."
+    ]
+  }
+}

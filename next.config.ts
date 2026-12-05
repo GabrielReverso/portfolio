@@ -8,8 +8,4 @@ const nextConfig: NextConfig = {
 	},
 };
 
-if (process.env.NODE_ENV !== "development") {
-	nextConfig.basePath = "/portfolio";
-}
-
 export default nextConfig;

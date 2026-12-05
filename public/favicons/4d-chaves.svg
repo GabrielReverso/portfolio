@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Favicon 4D: o G entre chaves de código, com uma estrela -->
+<rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+<path d="M15 14c-4 0-5 2-5 5v7c0 3-2 5-4 6 2 1 4 3 4 6v7c0 3 1 5 5 5M49 14c4 0 5 2 5 5v7c0 3 2 5 4 6-2 1-4 3-4 6v7c0 3-1 5-5 5" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 21.5A16 16 0 1 0 48 34H33" transform="translate(32 33) scale(.62) translate(-32 -32)" fill="none" stroke="#ededed" stroke-width="9" stroke-linecap="round"/>
+<path d="M0-1 .22-.22 1 0 .22.22 0 1-.22.22-1 0-.22-.22z" transform="translate(41.5 17) scale(4)" fill="#c4b5fd"/>
+</svg>

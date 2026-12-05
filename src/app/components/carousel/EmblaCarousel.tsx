@@ -1,100 +1,107 @@
-import React, { useCallback } from "react";
-import { EmblaOptionsType, EmblaCarouselType } from "embla-carousel";
+import React from "react";
+import { EmblaOptionsType } from "embla-carousel";
 import { DotButton, useDotButton } from "./EmblaCarouselDotButton";
 import {
-    PrevButton,
-    NextButton,
-    usePrevNextButtons,
+	PrevButton,
+	NextButton,
+	usePrevNextButtons,
 } from "./EmblaCarouselArrowButtons";
-import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
+import ExternalLink from "../shared/ExternalLink";
 import { Certificate } from "./certificate-array";
 
 type PropType = {
-    slides: Certificate[];
-    options?: EmblaOptionsType;
+	slides: Certificate[];
+	options?: EmblaOptionsType;
 };
 
-const EmblaCarousel: React.FC<PropType> = (props) => {
-    const { slides, options } = props;
-    const [emblaRef, emblaApi] = useEmblaCarousel(options, [Autoplay()]);
+/**
+ * Carrossel de certificados (Embla). Sem autoplay: o visitante avança no
+ * próprio ritmo, por arraste, setas ou pontos. Cada certificado abre a
+ * imagem em tamanho real em nova aba. Quando todos cabem na tela, os
+ * controles somem.
+ */
+const EmblaCarousel: React.FC<PropType> = ({ slides, options }) => {
+	const [emblaRef, emblaApi] = useEmblaCarousel(options);
 
-    const onNavButtonClick = useCallback((emblaApi: EmblaCarouselType) => {
-        const autoplay = emblaApi?.plugins()?.autoplay;
-        if (!autoplay) return;
+	const { selectedIndex, scrollSnaps, onDotButtonClick } =
+		useDotButton(emblaApi);
 
-        const resetOrStop =
-            autoplay.options.stopOnInteraction === false
-                ? autoplay.reset
-                : autoplay.stop;
+	const {
+		prevBtnDisabled,
+		nextBtnDisabled,
+		onPrevButtonClick,
+		onNextButtonClick,
+	} = usePrevNextButtons(emblaApi);
 
-        resetOrStop();
-    }, []);
+	return (
+		<div className="embla" role="region" aria-roledescription="carrossel" aria-label="Certificados">
+			<div className="embla__viewport" ref={emblaRef}>
+				<ul className="embla__container">
+					{slides.map((certificate, index) => (
+						<li
+							className="embla__slide"
+							key={index}
+							aria-roledescription="slide"
+							aria-label={`${index + 1} de ${slides.length}`}
+						>
+							<figure className="certificate-card">
+								<ExternalLink
+									href={certificate.image.src}
+									ariaLabel={`Abrir certificado em tamanho real: ${certificate.description}`}
+									className="certificate-card__frame"
+								>
+									<Image
+										className="block w-full h-auto"
+										src={certificate.image}
+										unoptimized
+										alt={`Certificado: ${certificate.description}`}
+										loading="lazy"
+										draggable={false}
+									/>
+								</ExternalLink>
+								<figcaption className="mt-4 text-base md:text-lg text-slate-300">
+									{certificate.description}
+								</figcaption>
+							</figure>
+						</li>
+					))}
+				</ul>
+			</div>
 
-    const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(
-        emblaApi,
-        onNavButtonClick
-    );
+			{scrollSnaps.length > 1 && (
+				<div className="embla__controls">
+					<div className="embla__buttons">
+						<PrevButton
+							onClick={onPrevButtonClick}
+							disabled={prevBtnDisabled}
+							aria-label="Certificado anterior"
+						/>
+						<NextButton
+							onClick={onNextButtonClick}
+							disabled={nextBtnDisabled}
+							aria-label="Próximo certificado"
+						/>
+					</div>
 
-    const {
-        prevBtnDisabled,
-        nextBtnDisabled,
-        onPrevButtonClick,
-        onNextButtonClick,
-    } = usePrevNextButtons(emblaApi, onNavButtonClick);
-
-    return (
-        <section className="embla">
-            <div className="embla__viewport" ref={emblaRef}>
-                <div className="embla__container">
-                    {slides.map((certificate, index) => (
-                        <div className="embla__slide" key={index}>
-                            <div className="embla__slide__number">
-                                <Image
-                                    className="brightness-[0.85]"
-                                    src={certificate.image}
-                                    unoptimized
-                                    alt={certificate.description}
-                                    loading="lazy"
-                                />
-                            </div>
-                            <p className="text-center mt-4">
-                                {certificate.description}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            <div className="embla__controls">
-                <div className="embla__buttons">
-                    <PrevButton
-                        onClick={onPrevButtonClick}
-                        disabled={prevBtnDisabled}
-                    />
-                    <NextButton
-                        onClick={onNextButtonClick}
-                        disabled={nextBtnDisabled}
-                    />
-                </div>
-
-                <div className="embla__dots">
-                    {scrollSnaps.map((_, index) => (
-                        <DotButton
-                            key={index}
-                            onClick={() => onDotButtonClick(index)}
-                            className={"embla__dot".concat(
-                                index === selectedIndex
-                                    ? " embla__dot--selected"
-                                    : ""
-                            )}
-                        />
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+					<div className="embla__dots">
+						{scrollSnaps.map((_, index) => (
+							<DotButton
+								key={index}
+								onClick={() => onDotButtonClick(index)}
+								aria-label={`Ir para o certificado ${index + 1}`}
+								aria-current={index === selectedIndex || undefined}
+								className={"embla__dot".concat(
+									index === selectedIndex ? " embla__dot--selected" : ""
+								)}
+							/>
+						))}
+					</div>
+				</div>
+			)}
+		</div>
+	);
 };
 
 export default EmblaCarousel;

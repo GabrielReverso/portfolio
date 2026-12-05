@@ -1,8 +1,10 @@
-import openNewTab from "@/app/utils/functions/NewTab";
+import ExternalLink from "./ExternalLink";
 import Image from "next/image";
 
 interface Props {
 	important?: boolean;
+	/** Cópia visual (ex.: segunda volta do marquee): fora da ordem de foco */
+	decorative?: boolean;
 	link: string;
 	logoName:
 		| "c"
@@ -28,6 +30,33 @@ interface Props {
 		| "vue";
 }
 
+const logoLabels: Record<Props["logoName"], string> = {
+	c: "C",
+	cpp: "C++",
+	css: "CSS",
+	electron: "Electron",
+	expo: "Expo",
+	golang: "Go",
+	html: "HTML",
+	java: "Java",
+	javascript: "JavaScript",
+	mysql: "MySQL",
+	php: "PHP",
+	next: "Next.js",
+	python: "Python",
+	react: "React",
+	"react-native": "React Native",
+	sass: "Sass",
+	sqlite: "SQLite",
+	tailwind: "Tailwind CSS",
+	typescript: "TypeScript",
+	vite: "Vite",
+	vue: "Vue.js",
+};
+
+/** Logos escuros sobre transparente: invertidos para aparecer no fundo escuro */
+const INVERTED_LOGOS = new Set<Props["logoName"]>(["next"]);
+
 const logoMap = {
 	c: require("../../assets/logos/c-1.svg"),
 	cpp: require("../../assets/logos/c.svg"),
@@ -37,7 +66,7 @@ const logoMap = {
 	golang: require("../../assets/logos/golang-1.svg"),
 	html: require("../../assets/logos/html-1.svg"),
 	java: require("../../assets/logos/java-4.svg"),
-	javascript: require("../../assets/logos/javascript-1.svg"),
+	javascript: require("../../assets/logos/javascript.svg"),
 	mysql: require("../../assets/logos/mysql-ar21.svg"),
 	php: require("../../assets/logos/new-php-logo.svg"),
 	next: require("../../assets/logos/nextjs.svg"),
@@ -52,22 +81,46 @@ const logoMap = {
 	vue: require("../../assets/logos/vue-9.svg"),
 };
 
-export default function LogoLink({ link, logoName, important = false }: Props) {
+/**
+ * Logo de tecnologia num bloco ("tecla") da faixa de tecnologias. Principal:
+ * bloco maior, marca em cor plena. Secundário: bloco menor, marca em tons de
+ * cinza e mais apagado; no hover/foco a cor volta. Abre o site da tecnologia
+ * em nova aba.
+ */
+export default function LogoLink({
+	link,
+	logoName,
+	important = false,
+	decorative = false,
+}: Props) {
 	return (
-		<div
-			role="button"
-			aria-details={`${logoName} logo`}
-			onClick={() => openNewTab(link)}
+		<ExternalLink
+			href={link}
+			tabIndex={decorative ? -1 : undefined}
+			className={`logo-link flex shrink-0 items-center justify-center rounded-xl ${
+				important
+					? "logo-link--main gap-3 md:gap-4 h-20 md:h-24 min-w-44 md:min-w-56 px-6 md:px-8"
+					: "logo-link--muted gap-2.5 h-14 md:h-16 min-w-32 md:min-w-40 px-5"
+			}`}
 		>
 			<Image
-				className={`hover:cursor-pointer hover:scale-110 transition-all w-fit ${
-					important ? "h-16 md:h-24" : "h-12 md:h-16"
-				}`}
+				className={`logo-link__mark w-auto ${
+					INVERTED_LOGOS.has(logoName) ? "logo-link__mark--invert" : ""
+				} ${important ? "h-9 md:h-11" : "h-6 md:h-7"}`}
 				src={logoMap[logoName]}
-				alt={logoName}
+				alt=""
 				loading="lazy"
 				unoptimized
 			/>
-		</div>
+			<span
+				className={`whitespace-nowrap ${
+					important
+						? "text-lg md:text-2xl font-bold tracking-tight"
+						: "text-sm md:text-base font-[family-name:var(--font-geist-mono)]"
+				}`}
+			>
+				{logoLabels[logoName]}
+			</span>
+		</ExternalLink>
 	);
 }

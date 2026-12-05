@@ -1,95 +1,85 @@
-import { useState } from "react";
-import openNewTab from "../utils/functions/NewTab";
-import ExpandableCard from "../components/ExpandableCard";
-import FontelloIcon from "../components/shared/FontelloIcon";
+import { useRef, useState } from "react";
 import ProjectModal from "../components/ProjectModal";
+import ExternalLink from "../components/shared/ExternalLink";
+import FontelloIcon from "../components/shared/FontelloIcon";
+import ProjectObservatory from "../components/observatory/ProjectObservatory";
+import { Project } from "../content/projects";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
+import { gsap, useGSAP } from "../utils/gsap";
 
 export default function Projects() {
-	const [isVisible, setVisible] = useState(false);
-	const [modalType, setModalType] = useState("codap");
+	const [openProject, setOpenProject] = useState<{
+		project: Project;
+		origin: HTMLElement;
+	} | null>(null);
 
 	const projectRef = useHeaderAnchor("projects");
+	const stageRef = useRef<HTMLDivElement>(null);
+
+	// O título chega de baixo, desfocado, amarrado à rolagem
+	useGSAP(
+		() => {
+			const mm = gsap.matchMedia();
+			mm.add("(prefers-reduced-motion: no-preference)", () => {
+				gsap.from(".projects-heading > *", {
+					y: 80,
+					opacity: 0,
+					filter: "blur(10px)",
+					stagger: 0.15,
+					ease: "none",
+					scrollTrigger: {
+						trigger: stageRef.current,
+						start: "top 90%",
+						end: "top 25%",
+						scrub: 1,
+					},
+				});
+			});
+			return () => mm.revert();
+		},
+		{ scope: stageRef }
+	);
 
 	return (
 		<>
 			<ProjectModal
-				isVisible={isVisible}
-				onClose={() => setVisible(false)}
-				type={modalType}
+				project={openProject?.project ?? null}
+				origin={openProject?.origin ?? null}
+				onClose={() => setOpenProject(null)}
 			/>
-			<div className="bg-slate-950 svg-background" ref={projectRef}>
-				<section data-aos="fade" className="w-screen h-fit py-20">
+			<div className="relative" ref={projectRef}>
+				<section id="projects" aria-labelledby="projects-title">
 					<div
-						id="projects"
-						className="wrapper flex flex-col items-center pt-10"
+						ref={stageRef}
+						data-observatory-stage
+						className="projects-stage flex flex-col py-20"
 					>
-						<h1 className="text-6xl text-cyan-500 font-bold mb-10">
-							Projetos
-						</h1>
-						<p className="text-center text-3xl">
-							Veja alguns dos projetos mais importantes que
-							participei
-						</p>
-						<button
-							onClick={() =>
-								openNewTab("https://github.com/GabrielReverso")
-							}
-							className="minimalistic animated-shadow relative h-16 w-full md:w-80 rounded-xl text-xl font-bold bg-[#24292e] mt-8 shadow-md shadow-[#0005] hover:bg-[#191d22] transition-all"
-						>
-							<FontelloIcon
-								name={"icon-github-circled"}
-								classStyling="mr-1 text-2xl"
-							/>{" "}
-							GitHub - Conheça Todos!
-						</button>
-						<div className="w-full flex flex-wrap justify-center my-10">
-							<ExpandableCard
-								setModalVisible={(type) => {
-									setVisible(true);
-									setModalType(type);
-								}}
-								aosDelay="100"
-								title="Codap"
-								description="Aplicativo Android interativo para aprender desenvolvimento web"
-							/>
-							<ExpandableCard
-								setModalVisible={(type) => {
-									setVisible(true);
-									setModalType(type);
-								}}
-								aosDelay="200"
-								title="Power Beast"
-								description="Aplicativo desktop para monitoramento de bateria e recursos do sistema"
-							/>
-							<ExpandableCard
-								setModalVisible={(type) => {
-									setVisible(true);
-									setModalType(type);
-								}}
-								aosDelay="300"
-								title="J.I.R.A"
-								description="Braço robótico controlado remotamente por aplicativo mobile"
-							/>
-							<ExpandableCard
-								setModalVisible={(type) => {
-									setVisible(true);
-									setModalType(type);
-								}}
-								aosDelay="400"
-								title="Cardapium"
-								description="Site demonstrativo de um cardápio virtual"
-							/>
-							<ExpandableCard
-								setModalVisible={(type) => {
-									setVisible(true);
-									setModalType(type);
-								}}
-								aosDelay="500"
-								title="Enciclopet"
-								description="Guia de raças de cães e gatos para Android e iOS"
-							/>
+						<div className="projects-heading relative z-10 wrapper w-full !h-auto flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+							<div>
+							<h2
+								id="projects-title"
+								className="text-5xl md:text-6xl text-cyan-500 font-bold mb-4"
+							>
+								Projetos
+							</h2>
+							<p className="text-2xl md:text-3xl leading-normal max-w-3xl">
+								Os projetos mais importantes de que participei,
+								observados e catalogados um a um
+							</p>
+							</div>
+							<ExternalLink
+								href="https://github.com/GabrielReverso"
+								className="flex shrink-0 items-center justify-center gap-1 h-14 w-full lg:w-64 rounded-xl text-lg font-bold bg-[#24292e] shadow-md shadow-[#0005] hover:bg-[#191d22] transition-colors"
+							>
+								<FontelloIcon name={"icon-github-circled"} classStyling="text-2xl" />
+								Todos no GitHub
+							</ExternalLink>
 						</div>
+						<ProjectObservatory
+							onOpen={(project, origin) =>
+								setOpenProject({ project, origin })
+							}
+						/>
 					</div>
 				</section>
 			</div>
