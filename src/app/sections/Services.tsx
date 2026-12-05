@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import ServicePlanet, { createPlanetRotator, PLANET_STOP_ANGLE } from "../components/planet/ServicePlanet";
+import ServicePlanet, { createPlanetRotator, PlanetView, stationView } from "../components/planet/ServicePlanet";
 import ServiceGlyph from "../components/planet/ServiceGlyph";
 import { services } from "../components/planet/services";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
@@ -16,8 +16,10 @@ export default function Services() {
 	 * e a estação correspondente acendem juntos (os painéis se empilham só
 	 * durante a cena, via classe `is-orbiting`). Celular: lista normal, com o
 	 * planeta girando enquanto a seção passa. Sem movimento: lista estática.
-	 * A rotação é um número animado (`globe.rot`, em graus); a cada quadro o
-	 * `createPlanetRotator` reprojeta a superfície na esfera.
+	 * A vista é animada (`globe`: longitude central e inclinação, em graus);
+	 * a cada quadro o `createPlanetRotator` reprojeta a superfície e o anel.
+	 * A longitude só cresce entre paradas, para o planeta girar sempre no
+	 * mesmo sentido.
 	 */
 	useGSAP(
 		() => {
@@ -30,8 +32,15 @@ export default function Services() {
 			const svg = stage.querySelector(".services-planet svg");
 			if (!svg) return;
 			const rotate = createPlanetRotator(svg);
-			const globe = { rot: 0 };
-			const spin = { onUpdate: () => rotate(globe.rot) };
+			// Vista de cada parada, com a longitude "desenrolada" (sempre crescente)
+			const views: PlanetView[] = [];
+			services.forEach((s, i) => {
+				const v = stationView(s);
+				while (i > 0 && v.rot <= views[i - 1].rot) v.rot += 360;
+				views.push(v);
+			});
+			const globe: PlanetView = { ...views[0] };
+			const spin = { onUpdate: () => rotate(globe) };
 
 			mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
 				stage.classList.add("is-orbiting");
@@ -49,8 +58,12 @@ export default function Services() {
 				})
 					.from(".services-planet", { scale: 0.6, autoAlpha: 0, filter: "blur(12px)", duration: 0.6 }, 0)
 					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0.15)
-					.from(panels[0], { y: 40, autoAlpha: 0, duration: 0.4 }, 0.35)
-					.from(beacons[0], { autoAlpha: 0, duration: 0.4 }, 0.35);
+					// A chegada anima o conteúdo do primeiro painel e o grupo das
+					// estações, nunca o próprio painel/estação: esses são da cena fixa.
+					// Duas tweens em scrub no mesmo elemento disputam o valor quando a
+					// rolagem vai e volta rápido, e o painel 01 ficava preso na tela.
+					.from(panels[0].children, { y: 40, autoAlpha: 0, stagger: 0.04, duration: 0.4 }, 0.35)
+					.from(".planet-beacons", { autoAlpha: 0, duration: 0.4 }, 0.35);
 
 				const tl = gsap.timeline({
 					defaults: { ease: "power2.inOut" },
@@ -68,7 +81,7 @@ export default function Services() {
 				tl.to({}, { duration: 0.4 });
 
 				for (let i = 1; i <= last; i++) {
-					tl.to(globe, { rot: i * PLANET_STOP_ANGLE, duration: 1, ...spin })
+					tl.to(globe, { ...views[i], duration: 1, ...spin })
 						.to(panels[i - 1], { autoAlpha: 0, y: -40, duration: 0.35 }, "<")
 						.to(beacons[i - 1], { autoAlpha: 0, duration: 0.3 }, "<")
 						.to(panels[i], { autoAlpha: 1, y: 0, duration: 0.45 }, "<0.5")
@@ -80,17 +93,17 @@ export default function Services() {
 
 				return () => {
 					stage.classList.remove("is-orbiting");
-					rotate(0);
+					Object.assign(globe, views[0]);
+					rotate(views[0]);
 				};
 			});
 
 			mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
-				gsap.to(globe, {
-					rot: last * PLANET_STOP_ANGLE,
-					ease: "none",
-					...spin,
+				const travel = gsap.timeline({
+					defaults: { ease: "none", duration: 1, ...spin },
 					scrollTrigger: { trigger: stage, start: "top 60%", end: "bottom 60%", scrub: 1 },
 				});
+				views.slice(1).forEach((v) => travel.to(globe, { ...v }));
 				gsap.from(".service-panel", {
 					y: 40,
 					autoAlpha: 0,
@@ -98,6 +111,10 @@ export default function Services() {
 					ease: "power2.out",
 					scrollTrigger: { trigger: ".service-list", start: "top 85%", end: "bottom 70%", scrub: 1 },
 				});
+				return () => {
+					Object.assign(globe, views[0]);
+					rotate(views[0]);
+				};
 			});
 
 			return () => mm.revert();
