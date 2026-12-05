@@ -2,16 +2,21 @@ import { useRef, useState } from "react";
 import Timeline from "../components/Timeline";
 import JourneyModal from "../components/JourneyModal";
 import Carousel from "../components/carousel/Carousel";
-import journey, { JourneyEntry } from "../content/journey";
+import { JourneyEntry } from "../content/journey";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
+
+interface Props {
+	/** Itens em ordem de início (vêm de `content/journey`) */
+	entries: JourneyEntry[];
+}
 
 /**
  * Minha jornada: formação e experiência profissional numa trajetória de
  * missão (dados em `content/journey`), com o painel "Ver mais" de cada item,
  * e os certificados logo depois.
  */
-export default function Journey() {
+export default function Journey({ entries }: Props) {
 	const journeyRef = useHeaderAnchor("journey");
 	const stageRef = useRef<HTMLDivElement>(null);
 	const [open, setOpen] = useState<{ entry: JourneyEntry; origin: HTMLElement } | null>(null);
@@ -73,7 +78,7 @@ export default function Journey() {
 							Minha formação e meus trabalhos, do começo até hoje
 						</p>
 					</div>
-					<Timeline entries={journey} onOpen={(entry, origin) => setOpen({ entry, origin })} />
+					<Timeline entries={entries} onOpen={(entry, origin) => setOpen({ entry, origin })} />
 				</div>
 
 				{/* Fora do palco: a linha do tempo prende o palco no desktop, e o

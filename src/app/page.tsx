@@ -9,6 +9,7 @@ import Projects from "./sections/Projects";
 import Journey from "./sections/Journey";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
+import journey from "./content/journey/legacy";
 import SpaceCanvas from "./components/SpaceCanvas";
 import SmoothScroll from "./components/SmoothScroll";
 import AmbientSound from "./components/AmbientSound";
@@ -41,7 +42,7 @@ export default function Home() {
 					<Services />
 					<Projects />
 					<Technologies />
-					<Journey />
+					<Journey entries={journey} />
 					<Contact />
 				</main>
 				<Footer />
