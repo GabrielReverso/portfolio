@@ -11,6 +11,7 @@ import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import SpaceCanvas from "./components/SpaceCanvas";
 import SmoothScroll from "./components/SmoothScroll";
+import AmbientSound from "./components/AmbientSound";
 import { useEffect } from "react";
 
 export default function Home() {
@@ -32,6 +33,7 @@ export default function Home() {
 			{/* Elementos fixos ficam fora do conteúdo que o smoother move */}
 			<SpaceCanvas />
 			<Header />
+			<AmbientSound />
 			<SmoothScroll>
 				<main className="relative z-10 overflow-x-clip">
 					<MainSection />
