@@ -53,7 +53,7 @@ export default function NewSiteNotice() {
 			ref={dialogRef}
 			aria-labelledby="new-site-title"
 			onClose={stay}
-			className="m-auto w-[92%] max-w-lg bg-transparent p-0 text-slate-100 backdrop:bg-[#000b] backdrop:backdrop-blur-sm"
+			className="m-auto w-[92%] max-w-lg overflow-visible bg-transparent p-0 text-slate-100 backdrop:bg-[#000b] backdrop:backdrop-blur-sm"
 		>
 			<div className="minimalistic animated-shadow rounded-2xl bg-[#0f0c29] px-6 py-8 md:px-10">
 				<p className="font-[family-name:var(--font-geist-mono)] text-sm font-bold uppercase tracking-widest text-cyan-300">
@@ -66,7 +66,7 @@ export default function NewSiteNotice() {
 					Este é o meu portfólio antigo
 				</h2>
 				<p className="mt-4 text-lg md:text-xl">
-					Refiz tudo do zero. A versão nova está em:
+					Repaginei tudo. A versão nova está em:
 					<strong className="mt-1 block break-all text-cyan-300">
 						{new URL(NEW_SITE_URL).host}
 					</strong>
