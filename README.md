@@ -10,7 +10,9 @@ Este é o repositório do meu portfólio profissional, desenvolvido com Next.js 
 
 **Tailwind CSS** - Estilização rápida e responsiva.
 
-**AOS** - Animações suaves ao fazer scroll.
+**GSAP** - Animações e cenas amarradas à rolagem.
+
+**Keystatic** - Admin do conteúdo (jornada, contato e links), com login pelo GitHub.
 
 **TypeScript** - Para maior segurança no desenvolvimento.
 
@@ -36,6 +38,18 @@ pnpm dev
 ```
 
 Acesse http://localhost:3000 no navegador.
+
+## ✏️ Editando o conteúdo
+
+O conteúdo editável (jornada e contato/links) fica em `content/` e é editado pelo admin do Keystatic:
+
+```ssh
+pnpm dev
+```
+
+Abra `http://localhost:3000/keystatic`. Em desenvolvimento o admin grava direto nos arquivos; em produção (`/keystatic` no site publicado) ele entra com o login do GitHub e cada salvamento vira um commit. O build de produção exige as variáveis `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` e `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
+
+Testes das funções puras: `node --test "tests/*.test.mjs"`.
 
 ## 📂 Estrutura do Projeto
 
@@ -63,8 +77,11 @@ Portfolio/
 │       ├── layout.tsx
 │       └── page.tsx
 │
+├── content/              (conteúdo editável em YAML, via Keystatic)
+├── tests/                (testes das funções puras, `node --test`)
+├── keystatic.config.ts   (campos e regras do admin)
 ├── next.config.ts
-├── package-lock.json
+├── pnpm-lock.yaml
 ├── package.json
 ├── postcss.config.mjs
 ├── tailwind.config.ts

@@ -34,7 +34,7 @@ Desenvolvedor que atua nas três frentes — mobile (React Native), web (React /
 
 ## Capabilities and Constraints
 
-- Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS, exportado como site estático (`output: "export"`) e publicado na Vercel em `https://gabrielreverso.dev.br`.
+- Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS, com conteúdo editável pelo Keystatic (`/keystatic`) e publicado na Vercel em `https://gabrielreverso.dev.br`.
 - Sem backend, API, banco de dados ou formulário de contato: o contato acontece por links externos (LinkedIn, e-mail via `mailto:`).
 - Imagens sem otimização de servidor (`images.unoptimized`), então peso de assets importa.
 - Textos de interface em português (pt-BR); `lang="pt-BR"`, `color-scheme: dark`.

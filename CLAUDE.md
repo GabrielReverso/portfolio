@@ -4,22 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Sobre o projeto
 
-Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é exportado como estático (`output: "export"`) e publicado na **Vercel** em `https://gabrielreverso.dev.br` (na raiz, sem basePath). A versão original, feita à mão, fica arquivada na branch `old` e na tag `v1-original`, publicada no GitHub Pages (`/portfolio`, com `noindex`).
+Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é publicado na **Vercel** em `https://gabrielreverso.dev.br` (na raiz, sem basePath). A página inicial é gerada de forma estática no build, mas o projeto **não** usa mais `output: "export"`: o admin do conteúdo (Keystatic) precisa de rotas de servidor. A versão original, feita à mão, fica arquivada na branch `old` e na tag `v1-original`, publicada no GitHub Pages (`/portfolio`, com `noindex`).
 
-Não há backend, API routes, banco de dados ou testes automatizados neste projeto — é um site estático de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato).
+Não há banco de dados nem backend próprio. As únicas rotas de servidor são as do admin do conteúdo, `/keystatic` e `/api/keystatic` (Keystatic, login pelo GitHub); o resto é um site de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato).
 
 ## Comandos
 
 ```bash
 pnpm dev      # inicia o servidor de desenvolvimento (Next.js + Turbopack) em http://localhost:3000
-pnpm build    # gera o build de produção (exportação estática para ./out, devido a output: "export")
+pnpm build    # gera o build de produção (precisa das variáveis do Keystatic; ver "Conteúdo editável")
 pnpm start    # serve o build de produção (next start)
 pnpm lint     # roda o next lint
 ```
 
 O gerenciador de pacotes do projeto é o **pnpm** (fixado via `packageManager` em `package.json`). Não use `npm`/`yarn` para instalar ou atualizar dependências — isso geraria um `package-lock.json`/`yarn.lock` divergente do `pnpm-lock.yaml`.
 
-Não existe suite de testes configurada (sem Jest/Vitest/Testing Library) — não invente comandos de teste.
+Não existe framework de testes (sem Jest/Vitest/Testing Library). A única verificação automática são os testes das funções puras (links seguros e datas da jornada), em `tests/*.test.mjs`, rodados com `node --test "tests/*.test.mjs"` (Node 22). Fora isso, valide com `npx tsc --noEmit`, build e navegador — não invente outros comandos de teste.
 
 O deploy é automático na Vercel: push em `master` publica em produção (`gabrielreverso.dev.br`) e as demais branches geram previews. O workflow `.github/workflows/deploy.yml` (GitHub Pages) deixa de existir na `master` quando esta branch for mergeada; ele continua só na branch `old`, que publica a versão antiga.
 
@@ -27,7 +27,7 @@ O deploy é automático na Vercel: push em `master` publica em produção (`gabr
 
 ### Composição de página única
 
-`src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Journey → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#journey`, `#contact`).
+`src/app/page.tsx` é o único "route" real do site: um componente de **servidor** que lê o conteúdo do CMS (`content/load.ts`) e o entrega por props ao `HomePage.tsx` (cliente), que empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Journey → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#journey`, `#contact`).
 
 `src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello). O endereço público vem de `utils/site.ts` (`SITE_URL`), usado no `metadata`, em `robots.ts` e em `sitemap.ts`. O favicon é `public/favicon.svg`, ligado no `layout.tsx`; os candidatos ficam em `public/favicons/` — para trocar, copie um deles por cima de `public/favicon.svg`.
 
@@ -59,13 +59,21 @@ Hooks recebem parâmetros simples e retornam valor(es) primitivos, tupla ou obje
 
 ### Imagens e assets estáticos
 
-Como o build é `output: "export"` com `images.unoptimized: true`, imagens são importadas via `require("../assets/...")` e renderizadas com `next/image` sempre com a prop `unoptimized`. Logos de tecnologia ficam centralizados em um mapa (`logoMap` dentro de `LogoLink.tsx`) chaveado por um union type de nomes — ao adicionar uma nova tecnologia, adicione o SVG em `assets/logos/`, uma entrada no `logoMap` e o novo nome no union type `logoName`.
+Como as imagens ainda não passam pelo otimizador (`images.unoptimized: true` até a fase 3 do CMS), imagens são importadas via `require("../assets/...")` e renderizadas com `next/image` sempre com a prop `unoptimized`. Logos de tecnologia ficam centralizados em um mapa (`logoMap` dentro de `LogoLink.tsx`) chaveado por um union type de nomes — ao adicionar uma nova tecnologia, adicione o SVG em `assets/logos/`, uma entrada no `logoMap` e o novo nome no union type `logoName`.
 
 ### Conteúdo editável e modais (projetos e jornada)
 
 Cada projeto é um arquivo de dados em `content/projects/` (tipos em `types.ts`, pensado para um futuro CMS): fatos (nome, chamada, plataforma, stack, equipe, prêmio, links), capa (imagem, fundo, recorte) e o corpo do modal como uma lista de blocos — `text` (parágrafos, lista e imagem opcional ao lado, tamanho `sm`/`md`/`lg`), `gallery` (imagens em retrato ou paisagem) e `video` (YouTube). No texto, `*Nome*` destaca e `[texto](url)` vira link. `content/projects/index.ts` define a ordem e gera o catálogo (`GR-01`, `GR-02`…). A seção `Projects` renderiza `ProjectObservatory` e abre o `ProjectModal`, que usa o `MorphDialog` (`components/shared/`: `<dialog>` nativo com Esc, clique fora e retorno de foco nativos, que cresce a partir do elemento clicado) e mostra a faixa de fatos e desenha os blocos de forma genérica. Ao adicionar um novo projeto: crie o arquivo de dados e inclua-o na lista de `index.ts` — nenhum componente muda; a lente e o panorama se ajustam à quantidade.
 
-A **jornada** (formação e trabalhos) segue o mesmo modelo em `content/journey/`, um arquivo por item (tipos em `types.ts`): tipo (`academic`/`job`), título, papel, local, início e fim (`"AAAA"` ou `"AAAA-MM"`; sem fim = em andamento, com a etiqueta "atual"), resumo do card e, opcionalmente, `details`, `highlights`, `stack` e `links` (com as mesmas marcações do `RichText`). `index.ts` lista os itens e os ordena pelo início; a quantidade é livre. Itens com detalhes ganham o "Ver mais" no card, que abre o `JourneyModal` (também sobre o `MorphDialog`). Períodos de 1,5 ano ou mais, ou em andamento, viram faixa na trajetória, então um trabalho feito durante a graduação aparece dentro da faixa dela. Ao adicionar um item: crie o arquivo e inclua-o em `index.ts`.
+A **jornada** (formação e trabalhos) já é editada pelo admin (ver abaixo): um arquivo YAML por item em `content/journey/` (tipos em `src/app/content/journey/types.ts`): tipo (`academic`/`job`), título, papel, local, início e fim (`"AAAA"` ou `"AAAA-MM"`; sem fim = em andamento, com a etiqueta "atual"), resumo do card e, opcionalmente, `details`, `highlights`, `stack` e `links` (com as mesmas marcações do `RichText`). `content/load.ts` lê os itens e `content/journey/index.ts` os ordena pelo início; a quantidade é livre. Itens com detalhes ganham o "Ver mais" no card, que abre o `JourneyModal` (também sobre o `MorphDialog`). Períodos de 1,5 ano ou mais, ou em andamento, viram faixa na trajetória, então um trabalho feito durante a graduação aparece dentro da faixa dela. Ao adicionar um item: crie-o pelo admin (ou um YAML novo em `content/journey/`).
+
+### Admin do conteúdo (Keystatic)
+
+O conteúdo editável vive em `content/` (raiz do repo, YAML) e é lido no servidor, no build, por `src/app/content/load.ts`. Hoje estão no admin: **Jornada** (`content/journey/*.yaml`) e **Contato e links** (`content/contact.yaml`: e-mail, LinkedIn, GitHub e caminho do currículo, que alimentam hero, "Sobre mim", Projetos e Contato). Projetos, Serviços, Tecnologias, Certificados e o PDF do currículo entram nas próximas fases.
+
+- A estrutura dos campos e as regras de formato estão em `keystatic.config.ts`. O admin fica em `/keystatic`; em `pnpm dev` ele grava direto nos arquivos locais; em produção entra com o login do GitHub e cada salvamento vira um commit na `master` (a Vercel republica sozinha).
+- **O build precisa das variáveis** `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` e `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (na Vercel, em Production e Preview; as três primeiras como sensíveis). Para validar um build local, passe valores de mentira na linha de comando; nunca coloque segredos no repositório.
+- **Segurança:** conteúdo vindo do CMS não é confiável. Todo link passa por `utils/safeUrl.ts` (só `https:` e `mailto:`); texto é renderizado pelo React (sem `dangerouslySetInnerHTML`). Conteúdo inválido (data fora do formato, link inseguro, e-mail ou PDF fora do padrão) derruba o build, com o item e o campo na mensagem, e a Vercel mantém a versão anterior. As rotas do admin e da API têm `noindex`, `X-Frame-Options: DENY`, `no-store` e ficam fora do `robots`. Quem pode editar é só quem tem acesso de escrita ao repositório.
 
 ## Padrões de código
 
