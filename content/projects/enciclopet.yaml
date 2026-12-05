@@ -1,0 +1,41 @@
+name: "Enciclopet"
+order: 4
+tagline: "Guia de raças de cães e gatos para Android e iOS"
+platform: "Android + iOS"
+stack:
+  - "React Native"
+  - "Expo"
+team:
+  - "Gabriel Reverso Pereira"
+  - "Antony Lampa"
+award: "Finalista · 18º desafio UNAERP"
+links:
+  - label: "Vídeo"
+    url: "https://www.youtube.com/watch?v=dbHEjlDOqZY"
+cover:
+  image: "/content/projects/enciclopet/cover/image.webp"
+  background: "#e3dcd6"
+  cutout: false
+body:
+  - discriminant: text
+    value:
+      paragraphs:
+        - "*Enciclopet* é um aplicativo guia de raças multiplataforma desenvolvido em React Native e Expo por [Gabriel Reverso Pereira](https://www.linkedin.com/in/gabriel-reverso-pereira) e [Antony Lampa](https://www.linkedin.com/in/antony-lampa-a834a32ab/) como proposta para o 18º desafio da engenharia da computação na Universidade de Ribeirão Preto (UNAERP), chegando às finais do desafio."
+        - "O aplicativo contém mais de 50 raças de cães e gatos para os usuários explorarem e descobrirem. Além disso, possui uma seção dedicada às doenças mais comuns que os pets podem ter."
+      list: []
+      imageAlt: ""
+      imageSize: md
+      imageSide: start
+  - discriminant: gallery
+    value:
+      images:
+        - "/content/projects/enciclopet/body/1/value/images/0.webp"
+        - "/content/projects/enciclopet/body/1/value/images/1.webp"
+        - "/content/projects/enciclopet/body/1/value/images/2.webp"
+        - "/content/projects/enciclopet/body/1/value/images/3.webp"
+      alt: "Captura de tela do aplicativo Enciclopet"
+      orientation: portrait
+  - discriminant: video
+    value:
+      youtubeId: "dbHEjlDOqZY"
+      label: "Assistir ao vídeo do Enciclopet"

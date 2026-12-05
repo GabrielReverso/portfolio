@@ -7,6 +7,7 @@ import type { SiteContact } from "./contact";
 import type { Certificate } from "./certificates";
 import { readCmsImage, readCmsPdf } from "./files/disk";
 import { stationFor } from "./services";
+import { sortProjects, withCatalog, type Project, type ProjectBlock, type ProjectEntry } from "./projects";
 import { splitRows, type TechItem } from "./technologies";
 import { LOGO_NAMES, type LogoName } from "./technologies/logos";
 import type { Service, ServiceIcon } from "../components/planet/services";
@@ -177,4 +178,91 @@ export async function loadCertificates(): Promise<Certificate[]> {
 			return { image, description: item.description };
 		})
 	);
+}
+
+const PROJECT_IMAGE_DIR = "public/content/projects";
+const PROJECT_IMAGE_PREFIX = "/content/projects/";
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/** Projetos do observatório, na ordem do campo "Posição", já com o código de catálogo */
+export async function loadProjects(): Promise<Project[]> {
+	const reader = createReader(process.cwd(), keystaticConfig);
+	const slugs = await reader.collections.projects.list();
+	if (slugs.length === 0) throw new Error("Projetos: cadastre pelo menos um projeto");
+	const entries = await Promise.all(
+		slugs.map(async (slug) => {
+			const raw = await reader.collections.projects.read(slug);
+			if (!raw) throw new Error(`Projeto "${slug}": o arquivo não pôde ser lido`);
+			const fail = (message: string): never => {
+				throw new Error(`Projeto "${slug}": ${message}`);
+			};
+			const image = (path: string, field: string) =>
+				readCmsImage(PROJECT_IMAGE_DIR, PROJECT_IMAGE_PREFIX, path, `Projeto "${slug}", ${field}`);
+			const link = (label: string, url: string) => {
+				const safe = safeUrl(url);
+				return safe ? { label, url: safe } : fail(`link inseguro "${url}" (use https:// ou mailto:)`);
+			};
+			if (!raw.name.trim()) fail("o nome está vazio");
+			if (!HEX_COLOR.test(raw.cover.background)) fail(`cor de fundo "${raw.cover.background}" deve ser #RRGGBB`);
+
+			const body: ProjectBlock[] = [];
+			for (const [n, block] of raw.body.entries()) {
+				const field = `bloco ${n + 1}`;
+				if (block.discriminant === "text") {
+					const v = block.value;
+					if (v.paragraphs.length === 0) fail(`${field} (texto) precisa de pelo menos um parágrafo`);
+					body.push({
+						kind: "text",
+						paragraphs: [...v.paragraphs],
+						list: v.list.length ? [...v.list] : undefined,
+						image: v.image
+							? {
+									src: await image(v.image, `${field}, imagem`),
+									alt: v.imageAlt.trim() || undefined,
+									size: v.imageSize,
+								}
+							: undefined,
+						imageSide: v.image ? v.imageSide : undefined,
+					});
+				} else if (block.discriminant === "gallery") {
+					const v = block.value;
+					if (v.images.length === 0) fail(`${field} (galeria) precisa de pelo menos uma imagem`);
+					body.push({
+						kind: "gallery",
+						images: await Promise.all(v.images.map((path, k) => image(path, `${field}, imagem ${k + 1}`))),
+						alt: v.alt,
+						orientation: v.orientation,
+					});
+				} else {
+					const v = block.value;
+					if (!YOUTUBE_ID.test(v.youtubeId)) fail(`${field} (vídeo): código "${v.youtubeId}" inválido`);
+					body.push({ kind: "video", youtubeId: v.youtubeId, label: v.label });
+				}
+			}
+
+			const entry: ProjectEntry & { order: number } = {
+				slug,
+				order: raw.order,
+				name: raw.name,
+				tagline: raw.tagline,
+				platform: raw.platform,
+				stack: [...raw.stack],
+				team: [...raw.team],
+				award: raw.award.trim() || undefined,
+				links: raw.links.map((l) => link(l.label, l.url)),
+				cover: {
+					image: await image(raw.cover.image, "capa"),
+					background: raw.cover.background,
+					cutout: raw.cover.cutout,
+				},
+				body,
+			};
+			return entry;
+		})
+	);
+	return withCatalog(sortProjects(entries)).map(({ order, ...project }) => {
+		void order;
+		return project;
+	});
 }

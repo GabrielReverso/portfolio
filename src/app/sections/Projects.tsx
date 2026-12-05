@@ -10,9 +10,11 @@ import { gsap, useGSAP } from "../utils/gsap";
 
 interface Props {
 	contact: SiteContact;
+	/** Projetos em ordem, lidos do CMS no servidor (`content/projects`) */
+	projects: Project[];
 }
 
-export default function Projects({ contact }: Props) {
+export default function Projects({ contact, projects }: Props) {
 	const [openProject, setOpenProject] = useState<{
 		project: Project;
 		origin: HTMLElement;
@@ -81,6 +83,7 @@ export default function Projects({ contact }: Props) {
 							</ExternalLink>
 						</div>
 						<ProjectObservatory
+							projects={projects}
 							onOpen={(project, origin) =>
 								setOpenProject({ project, origin })
 							}

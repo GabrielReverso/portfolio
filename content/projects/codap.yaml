@@ -1,0 +1,45 @@
+name: "Codap"
+order: 1
+tagline: "App Android interativo para aprender desenvolvimento web"
+platform: "Android"
+stack:
+  - "React Native"
+team:
+  - "Gabriel Reverso Pereira"
+  - "Gabriel Simões"
+award: "1º lugar · 14º desafio UNAERP"
+links:
+  - label: "Site oficial"
+    url: "https://codap.gabrielsimoesdeveloper.com.br"
+  - label: "GitHub"
+    url: "https://github.com/gabrielsimoest/Codap"
+cover:
+  image: "/content/projects/codap/cover/image.webp"
+  background: "#141f29"
+  cutout: true
+body:
+  - discriminant: text
+    value:
+      paragraphs:
+        - "*Codap* é um aplicativo open-source Android desenvolvido em React Native por [Gabriel Reverso Pereira](https://www.linkedin.com/in/gabriel-reverso-pereira) e [Gabriel Simões](https://www.linkedin.com/in/gabrielsimoest/) como proposta para o 14º desafio da engenharia da computação na Universidade de Ribeirão Preto (UNAERP), conquistando o primeiro lugar no desafio."
+        - "O objetivo do *Codap* é proporcionar uma educação prática em HTML, CSS e JavaScript para futuros desenvolvedores web. O aplicativo oferece diversas aulas interativas que permitem explorar e aprender sobre os fundamentos básicos e avançados do desenvolvimento web."
+        - "Confira o site oficial: [codap.gabrielsimoesdeveloper.com.br](https://codap.gabrielsimoesdeveloper.com.br)"
+        - "[Repositório do GitHub](https://github.com/gabrielsimoest/Codap)"
+      list: []
+      image: "/content/projects/codap/body/0/value/image.webp"
+      imageAlt: ""
+      imageSize: sm
+      imageSide: start
+  - discriminant: gallery
+    value:
+      images:
+        - "/content/projects/codap/body/1/value/images/0.webp"
+        - "/content/projects/codap/body/1/value/images/1.webp"
+        - "/content/projects/codap/body/1/value/images/2.webp"
+        - "/content/projects/codap/body/1/value/images/3.webp"
+      alt: "Captura de tela do aplicativo Codap"
+      orientation: portrait
+  - discriminant: video
+    value:
+      youtubeId: "0AGsBIzTWEE"
+      label: "Assistir ao vídeo do Codap"

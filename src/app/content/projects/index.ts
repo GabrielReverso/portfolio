@@ -1,22 +1,26 @@
-import cardapium from "./cardapium";
-import codap from "./codap";
-import enciclopet from "./enciclopet";
-import jira from "./jira";
-import powerbeast from "./powerbeast";
-import { Project, ProjectEntry } from "./types";
-
 /**
- * Projetos exibidos, na ordem em que a lente do observatório os visita.
- * Para trocar ou acrescentar um projeto, edite esta lista (o código de
- * catálogo e a posição no céu se ajustam sozinhos). O observatório foi
- * pensado para 3 a 6 projetos.
+ * Ordem e catálogo dos projetos. Os dados vêm do CMS (`content/projects/*.yaml`,
+ * lidos por `loadProjects`); o formato está em `types.ts`. A posição de cada
+ * astro no céu e o código de catálogo (GR-01…) são calculados, nunca escritos
+ * à mão. O observatório foi pensado para 3 a 6 projetos.
  */
-const entries: ProjectEntry[] = [codap, powerbeast, jira, enciclopet, cardapium];
 
-const projects: Project[] = entries.map((entry, i) => ({
-	...entry,
-	catalog: `GR-${String(i + 1).padStart(2, "0")}`,
-}));
+/** Ordena pelo campo `order`; `order` repetido é erro (a ordem ficaria ambígua) */
+export function sortProjects<T extends { slug: string; order: number }>(entries: readonly T[]): T[] {
+	const sorted = [...entries].sort((a, b) => a.order - b.order);
+	for (let i = 1; i < sorted.length; i++) {
+		if (sorted[i].order === sorted[i - 1].order) {
+			throw new Error(
+				`Projetos "${sorted[i - 1].slug}" e "${sorted[i].slug}": a posição ${sorted[i].order} está repetida`
+			);
+		}
+	}
+	return sorted;
+}
 
-export default projects;
+/** Acrescenta o código de catálogo (GR-01, GR-02…) na ordem recebida */
+export function withCatalog<T>(sorted: readonly T[]): (T & { catalog: string })[] {
+	return sorted.map((entry, i) => ({ ...entry, catalog: `GR-${String(i + 1).padStart(2, "0")}` }));
+}
+
 export type { Project, ProjectBlock, ProjectEntry, ProjectImage, ProjectLink } from "./types";

@@ -10,7 +10,11 @@ const DATE_MESSAGE = "Use AAAA (ex.: 2025) ou AAAA-MM (ex.: 2025-07)";
 const SAFE_LINK = /^(https:\/\/\S+|mailto:\S+)$/;
 /** Perfis (LinkedIn, GitHub): só https */
 const HTTPS_LINK = /^https:\/\/\S+$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Cor em hexadecimal (#RRGGBB) */
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
+/** Código de vídeo do YouTube: 11 caracteres */
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const EMAIL =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Logo de tecnologia (escolhido entre os que existem no código) e link do site dela */
 const techItem = fields.object({
@@ -151,6 +155,163 @@ export default config({
 		}),
 	},
 	collections: {
+		projects: collection({
+			label: "Projetos",
+			slugField: "name",
+			path: "content/projects/*",
+			schema: {
+				name: fields.slug({ name: { label: "Nome", validation: { isRequired: true } } }),
+				order: fields.integer({
+					label: "Posição no observatório",
+					description: "1 é o primeiro astro visitado pela lente. Não pode repetir entre projetos.",
+					validation: { isRequired: true, min: 1 },
+				}),
+				tagline: fields.text({ label: "Chamada", description: "Uma frase curta", validation: { isRequired: true } }),
+				platform: fields.text({ label: "Plataforma", description: 'Ex.: "Web", "Desktop"', validation: { isRequired: true } }),
+				stack: fields.array(fields.text({ label: "Tecnologia", validation: { isRequired: true } }), {
+					label: "Tecnologias",
+					itemLabel: (props) => props.value,
+				}),
+				team: fields.array(fields.text({ label: "Pessoa", validation: { isRequired: true } }), {
+					label: "Equipe",
+					itemLabel: (props) => props.value,
+				}),
+				award: fields.text({ label: "Prêmio ou resultado", description: "Opcional" }),
+				links: fields.array(
+					fields.object({
+						label: fields.text({ label: "Texto do link", validation: { isRequired: true } }),
+						url: fields.text({
+							label: "Endereço",
+							description: "Só https:// ou mailto:",
+							validation: {
+								isRequired: true,
+								pattern: { regex: SAFE_LINK, message: "Use um endereço https:// ou mailto:" },
+							},
+						}),
+					}),
+					{ label: "Links", itemLabel: (props) => props.fields.label.value }
+				),
+				cover: fields.object(
+					{
+						image: fields.image({
+							label: "Arte do astro",
+							description: "PNG, JPEG ou WebP, até 2 MB. Com fundo transparente, marque o recorte.",
+							directory: "public/content/projects",
+							publicPath: "/content/projects/",
+							validation: { isRequired: true },
+						}),
+						background: fields.text({
+							label: "Cor de fundo do disco",
+							description: "Código hexadecimal, ex.: #141f29",
+							validation: { isRequired: true, pattern: { regex: HEX_COLOR, message: "Use o formato #RRGGBB" } },
+						}),
+						cutout: fields.checkbox({
+							label: "A arte tem fundo transparente e sai do disco no hover",
+							defaultValue: false,
+						}),
+					},
+					{ label: "Capa" }
+				),
+				body: fields.blocks(
+					{
+						text: {
+							label: "Texto",
+							itemLabel: (props) => props.fields.paragraphs.elements[0]?.value.slice(0, 50) ?? "Texto",
+							schema: fields.object({
+								paragraphs: fields.array(
+									fields.text({ label: "Parágrafo", multiline: true, validation: { isRequired: true } }),
+									{
+										label: "Parágrafos",
+										description: "Aceita *destaque* e [texto](https://link)",
+										itemLabel: (props) => props.value.slice(0, 50),
+									}
+								),
+								list: fields.array(fields.text({ label: "Item", multiline: true, validation: { isRequired: true } }), {
+									label: "Lista com marcadores (opcional)",
+									itemLabel: (props) => props.value.slice(0, 50),
+								}),
+								image: fields.image({
+									label: "Imagem ao lado do texto (opcional)",
+									description: "PNG, JPEG ou WebP, até 2 MB",
+									directory: "public/content/projects",
+									publicPath: "/content/projects/",
+								}),
+								imageAlt: fields.text({
+									label: "Descrição da imagem",
+									description: "Em branco, a imagem é tratada como decorativa (ilustração ou logo)",
+								}),
+								imageSize: fields.select({
+									label: "Tamanho da imagem",
+									options: [
+										{ label: "Pequena", value: "sm" },
+										{ label: "Média", value: "md" },
+										{ label: "Grande", value: "lg" },
+									],
+									defaultValue: "md",
+								}),
+								imageSide: fields.select({
+									label: "Lado da imagem no desktop",
+									options: [
+										{ label: "Antes do texto", value: "start" },
+										{ label: "Depois do texto", value: "end" },
+									],
+									defaultValue: "start",
+								}),
+							}),
+						},
+						gallery: {
+							label: "Galeria de imagens",
+							itemLabel: (props) => props.fields.alt.value.slice(0, 50) || "Galeria",
+							schema: fields.object({
+								images: fields.array(
+									fields.image({
+										label: "Imagem",
+										description: "PNG, JPEG ou WebP, até 2 MB",
+										directory: "public/content/projects",
+										publicPath: "/content/projects/",
+										validation: { isRequired: true },
+									}),
+									{ label: "Imagens", validation: { length: { min: 1 } } }
+								),
+								alt: fields.text({
+									label: "Descrição das capturas",
+									description: "Uma frase que vale para todas as imagens",
+									validation: { isRequired: true },
+								}),
+								orientation: fields.select({
+									label: "Formato das capturas",
+									options: [
+										{ label: "Celular (retrato)", value: "portrait" },
+										{ label: "Tela larga (paisagem)", value: "landscape" },
+									],
+									defaultValue: "landscape",
+								}),
+							}),
+						},
+						video: {
+							label: "Vídeo do YouTube",
+							itemLabel: (props) => props.fields.label.value.slice(0, 50) || "Vídeo",
+							schema: fields.object({
+								youtubeId: fields.text({
+									label: "Código do vídeo",
+									description: "Os 11 caracteres depois de v= no endereço do YouTube",
+									validation: {
+										isRequired: true,
+										pattern: { regex: YOUTUBE_ID, message: "São 11 letras, números, - ou _" },
+									},
+								}),
+								label: fields.text({
+									label: "Texto do botão de play",
+									description: 'Ex.: "Assistir ao vídeo do projeto"',
+									validation: { isRequired: true },
+								}),
+							}),
+						},
+					},
+					{ label: "Conteúdo do modal", description: "Os blocos aparecem de cima para baixo." }
+				),
+			},
+		}),
 		journey: collection({
 			label: "Jornada",
 			slugField: "title",

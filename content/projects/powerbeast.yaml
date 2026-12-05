@@ -1,0 +1,65 @@
+name: "Power Beast"
+order: 2
+tagline: "Monitoramento de bateria e recursos para notebooks gamer"
+platform: "Desktop"
+stack:
+  - "React"
+  - "Electron"
+  - "Go"
+team:
+  - "Gabriel Reverso Pereira"
+  - "Felipe Granvile"
+award: "2º lugar · 16º desafio UNAERP"
+links:
+  - label: "Site oficial"
+    url: "https://powerbeast.com.br"
+cover:
+  image: "/content/projects/powerbeast/cover/image.webp"
+  background: "#0b1018"
+  cutout: true
+body:
+  - discriminant: text
+    value:
+      paragraphs:
+        - "*Power Beast* é um aplicativo de monitoramento e otimização de baterias de notebooks dedicado ao público gamer. Desenvolvido inicialmente em Go por [Gabriel Reverso Pereira](https://www.linkedin.com/in/gabriel-reverso-pereira) e [Felipe Granvile](https://www.linkedin.com/in/felipe-granvile-494b75232/) como proposta para o 16º desafio da engenharia da computação na Universidade de Ribeirão Preto (UNAERP), onde alcançou o segundo lugar. Refeito recentemente utilizando React e Electron, proporcionando uma interface mais intuitiva e agradável aos usuários."
+      list: []
+      image: "/content/projects/powerbeast/body/0/value/image.webp"
+      imageAlt: ""
+      imageSize: md
+      imageSide: start
+  - discriminant: text
+    value:
+      paragraphs:
+        - "Além de um otimizador e um overlay para monitoramento da bateria, o menu do *Power Beast* conta com as seguintes informações:"
+      list:
+        - "Porcentagem da bateria"
+        - "Vida útil"
+        - "Tempo restante"
+        - "Estado atual"
+      image: "/content/projects/powerbeast/body/1/value/image.webp"
+      imageAlt: "Captura de tela do menu principal do Power Beast"
+      imageSize: lg
+      imageSide: end
+  - discriminant: text
+    value:
+      paragraphs:
+        - "Em informações avançadas é possível ver outras informações como: capacidade atual, capacidade de projeto, capacidade total e voltagem, além de informações da CPU e da memória RAM."
+      list: []
+      imageAlt: ""
+      imageSize: md
+      imageSide: start
+  - discriminant: gallery
+    value:
+      images:
+        - "/content/projects/powerbeast/body/3/value/images/0.webp"
+        - "/content/projects/powerbeast/body/3/value/images/1.webp"
+      alt: "Captura de tela das informações avançadas do Power Beast"
+      orientation: landscape
+  - discriminant: text
+    value:
+      paragraphs:
+        - "Confira o site oficial: [powerbeast.com.br](https://powerbeast.com.br)"
+      list: []
+      imageAlt: ""
+      imageSize: md
+      imageSide: start

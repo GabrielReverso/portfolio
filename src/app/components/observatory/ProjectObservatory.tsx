@@ -1,14 +1,16 @@
 "use client";
 
-import { CSSProperties, useRef, useState } from "react";
+import { CSSProperties, useMemo, useRef, useState } from "react";
 import ProjectAstro from "./ProjectAstro";
 import TelescopeLens from "./TelescopeLens";
-import projects, { Project } from "@/app/content/projects";
+import type { Project } from "@/app/content/projects";
 import { gsap, ScrollSmoother, ScrollTrigger, useGSAP } from "@/app/utils/gsap";
 import softPin from "@/app/utils/softPin";
 import { space } from "@/app/utils/space";
 
 interface Props {
+	/** Projetos em ordem (vêm de `content/projects`) */
+	projects: Project[];
 	onOpen: (project: Project, origin: HTMLElement) => void;
 }
 
@@ -28,8 +30,6 @@ function skyPosition(i: number, n: number) {
 	};
 }
 
-const positions = projects.map((_, i) => skyPosition(i, projects.length));
-
 /**
  * Observatório de Projetos. No desktop, ao chegar a seção o céu inteiro
  * escurece (`space.observe`); o palco ancestral `data-observatory-stage`
@@ -42,7 +42,8 @@ const positions = projects.map((_, i) => skyPosition(i, projects.length));
  * tela. Com movimento reduzido (e sem JS), o catálogo aparece completo, com
  * a lente parada no primeiro astro e o céu sem máscara.
  */
-export default function ProjectObservatory({ onOpen }: Props) {
+export default function ProjectObservatory({ projects, onOpen }: Props) {
+	const positions = useMemo(() => projects.map((_, i) => skyPosition(i, projects.length)), [projects]);
 	const rootRef = useRef<HTMLDivElement>(null);
 	// Sem JS, tudo descoberto; as cenas começam do zero
 	const [discovered, setDiscovered] = useState<boolean[]>(() => projects.map(() => true));

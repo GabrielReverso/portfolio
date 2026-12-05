@@ -1,0 +1,44 @@
+name: "Cardapium"
+order: 5
+tagline: "Site demonstrativo de um cardápio virtual"
+platform: "Web"
+stack:
+  - "Vue.js"
+  - "Tailwind"
+  - "PHP"
+team:
+  - "Gabriel Reverso Pereira"
+  - "Felipe Granvile"
+award: ""
+links:
+  - label: "GitHub"
+    url: "https://github.com/GabrielReverso/cardapium"
+cover:
+  image: "/content/projects/cardapium/cover/image.webp"
+  background: "#141f29"
+  cutout: false
+body:
+  - discriminant: text
+    value:
+      paragraphs:
+        - "*Cardapium* é um site experimental desenvolvido por [Gabriel Reverso Pereira](https://www.linkedin.com/in/gabriel-reverso-pereira) e [Felipe Granvile](https://www.linkedin.com/in/felipe-granvile-494b75232/). Utilizando Vue.js e Tailwind, o site conta com um servidor PHP para simular um cardápio online."
+        - "O site possui código aberto e permite realizar login e cadastro. Além disso, os usuários podem efetuar pedidos de forma interativa."
+      list: []
+      imageAlt: ""
+      imageSize: md
+      imageSide: start
+  - discriminant: gallery
+    value:
+      images:
+        - "/content/projects/cardapium/body/1/value/images/0.webp"
+        - "/content/projects/cardapium/body/1/value/images/1.webp"
+      alt: "Captura de tela do site Cardapium"
+      orientation: landscape
+  - discriminant: text
+    value:
+      paragraphs:
+        - "[Repositório do GitHub](https://github.com/GabrielReverso/cardapium)"
+      list: []
+      imageAlt: ""
+      imageSize: md
+      imageSide: start
