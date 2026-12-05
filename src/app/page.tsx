@@ -11,6 +11,7 @@ import Projects from "./sections/Projects";
 import Curriculum from "./sections/Curriculum";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
+import NewSiteNotice from "./components/NewSiteNotice";
 
 export default function Home() {
 	useEffect(() => {
@@ -26,6 +27,7 @@ export default function Home() {
 			className="flex flex-col w-screen font-[family-name:var(--font-geist-sans)]"
 			style={{ overflowX: "hidden" }}
 		>
+			<NewSiteNotice />
 			<Header />
 			<MainSection />
 			<AboutMe />
