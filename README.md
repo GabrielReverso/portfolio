@@ -41,7 +41,7 @@ Acesse http://localhost:3000 no navegador.
 
 ## ✏️ Editando o conteúdo
 
-O conteúdo editável (jornada e contato/links) fica em `content/` e é editado pelo admin do Keystatic:
+O conteúdo editável (jornada, contato e links, "O que eu faço" e tecnologias) fica em `content/` e é editado pelo admin do Keystatic:
 
 ```ssh
 pnpm dev
