@@ -12,9 +12,10 @@
  * - o lado de trás do disco, curvado pela gravidade, aparecendo como um arco
  *   por cima do horizonte.
  *
- * O ponteiro (`uPointer`, já suavizado) inclina o conjunto como uma
- * câmera em paralaxe: o disco abre ou fecha, o eixo gira um pouco e o
- * brilho aumenta quando o cursor chega perto.
+ * O ponteiro (`uPointer`, já suavizado e multiplicado pela proximidade)
+ * desloca o conjunto de leve na direção do cursor, em qualquer direção, e a
+ * altura abre ou fecha um pouco o disco. O eixo nunca gira. `uNear` é a
+ * proximidade (0..1) e aumenta levemente o brilho do disco.
  *
  * A cor sai pré-multiplicada; valores acima do alfa somam luz ao céu de trás
  * (brilho aditivo). Tudo some suavemente na borda do canvas.
@@ -33,8 +34,10 @@ uniform vec2 uResolution;
 uniform float uTime;
 /** 0 = longe (menor e mais discreto), 1 = chegada (tamanho final) */
 uniform float uApproach;
-/** Posição suavizada do ponteiro em relação ao centro (≈ −1..1; 0 sem mouse) */
+/** Posição suavizada do ponteiro (−1..1, já multiplicada pela proximidade) */
 uniform vec2 uPointer;
+/** Proximidade suavizada do ponteiro: 0 = longe, 1 = em cima do buraco negro */
+uniform float uNear;
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -74,11 +77,12 @@ void main() {
 	float scale = 0.5 * min(uResolution.x, uResolution.y);
 	vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / scale;
 	// O conjunto se desloca um pouco na direção do ponteiro
-	p -= uPointer * 0.035;
-	float hover = 1.0 - smoothstep(0.0, 1.2, length(uPointer));
+	// Leve deslocamento na direção do cursor (sem girar o eixo)
+	p -= uPointer * 0.018;
+	float hover = uNear;
 
 	// Leve inclinação do conjunto para não ficar "de frente" demais
-	float tilt = -0.2 + uPointer.x * 0.09;
+	float tilt = -0.2;
 	p = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt)) * p;
 
 	float rh = mix(0.16, 0.25, uApproach);
@@ -96,7 +100,7 @@ void main() {
 	float doppler = 1.0 - 0.6 * p.x / (r + 1e-3);
 
 	// Disco de acreção visto quase de lado
-	float incline = 0.2 + uPointer.y * 0.07;
+	float incline = 0.2 + uPointer.y * 0.035;
 	vec2 d = vec2(p.x, p.y / incline);
 	float dr = length(d);
 	float ang = atan(d.y, d.x);

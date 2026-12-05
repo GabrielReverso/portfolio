@@ -32,8 +32,9 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
  * Buraco negro em WebGL puro (sem three.js): um shader de tela cheia
  * (ver `shader.ts`). Carregado sob demanda pelo `BlackHole`. Resolução
  * limitada (DPR ≤ 1,5), laço de quadros só enquanto está na tela e
- * desistência automática se a GPU não acompanhar. Com mouse, o conjunto
- * acompanha o ponteiro em paralaxe suave.
+ * desistência automática se a GPU não acompanhar. Com o mouse em cima
+ * dele, o conjunto se desloca de leve na direção do cursor e o disco abre
+ * ou fecha um pouco com a altura; o eixo nunca gira.
  */
 export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -80,22 +81,34 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 		const uTime = gl.getUniformLocation(program, "uTime");
 		const uApproach = gl.getUniformLocation(program, "uApproach");
 		const uPointer = gl.getUniformLocation(program, "uPointer");
+		const uNear = gl.getUniformLocation(program, "uNear");
 
-		// Ponteiro: só com mouse/caneta. O alvo é a posição relativa ao centro
-		// do canvas; o valor enviado ao shader persegue o alvo devagar.
-		const target = { x: 0, y: 0 };
-		const pointer = { x: 0, y: 0 };
+		// Ponteiro: só com mouse/caneta, e só de perto. `near` vai de 0 (cursor
+		// fora do buraco negro) a 1 (cursor em cima dele); a posição do cursor
+		// só conta na mesma medida. O shader usa a posição para um leve
+		// deslocamento (e a altura para abrir/fechar o disco), nunca para girar
+		// o eixo. Os valores enviados perseguem o alvo bem devagar.
+		const target = { x: 0, y: 0, near: 0 };
+		const pointer = { x: 0, y: 0, near: 0 };
 		const finePointer = window.matchMedia("(pointer: fine)").matches;
+		const smoothstep = (a: number, b: number, v: number) => {
+			const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+			return t * t * (3 - 2 * t);
+		};
 		const onPointerMove = (ev: PointerEvent) => {
 			const rect = canvas.getBoundingClientRect();
 			const half = Math.min(rect.width, rect.height) / 2 || 1;
-			const clamp = (v: number) => Math.max(-1.5, Math.min(1.5, v));
-			target.x = clamp((ev.clientX - (rect.left + rect.width / 2)) / half);
-			target.y = clamp(-(ev.clientY - (rect.top + rect.height / 2)) / half);
+			const dx = (ev.clientX - (rect.left + rect.width / 2)) / half;
+			const dy = -(ev.clientY - (rect.top + rect.height / 2)) / half;
+			const near = 1 - smoothstep(0.55, 1.1, Math.hypot(dx, dy));
+			target.near = near;
+			target.x = Math.max(-1, Math.min(1, dx)) * near;
+			target.y = Math.max(-1, Math.min(1, dy)) * near;
 		};
 		const onPointerLeave = () => {
 			target.x = 0;
 			target.y = 0;
+			target.near = 0;
 		};
 		if (finePointer) {
 			window.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -146,9 +159,11 @@ export default function BlackHoleCanvas({ onReady, onFail }: Props) {
 			gl.uniform2f(uResolution, canvas.width, canvas.height);
 			gl.uniform1f(uTime, (now - start) / 1000);
 			gl.uniform1f(uApproach, space.singularity);
-			pointer.x += (target.x - pointer.x) * 0.05;
-			pointer.y += (target.y - pointer.y) * 0.05;
+			pointer.x += (target.x - pointer.x) * 0.03;
+			pointer.y += (target.y - pointer.y) * 0.03;
+			pointer.near += (target.near - pointer.near) * 0.03;
 			gl.uniform2f(uPointer, pointer.x, pointer.y);
+			gl.uniform1f(uNear, pointer.near);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
 
 			if (!ready) {
