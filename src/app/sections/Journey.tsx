@@ -13,7 +13,7 @@ interface Props {
 
 /**
  * Minha jornada: formação e experiência profissional numa trajetória de
- * missão (dados em `content/journey`), com o painel "Ver mais" de cada item,
+ * missão (dados em `content/journey`, editados no Keystatic), com o painel "Ver mais" de cada item,
  * e os certificados logo depois.
  */
 export default function Journey({ entries }: Props) {

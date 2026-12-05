@@ -1,13 +1,13 @@
 /**
- * Formato de um item da jornada (formação, trabalho, projeto). Cada item é
- * um arquivo nesta pasta e a lista fica em `index.ts`; a ordem na trajetória
- * é calculada pela data de início, então para acrescentar um item basta
- * criar o arquivo e incluí-lo na lista. Não há limite de itens: o eixo de
- * anos e a rolagem da cena se ajustam.
+ * Formato de um item da jornada (formação, trabalho, projeto). Cada item é um
+ * arquivo YAML em `content/journey/`, editado pelo admin do Keystatic
+ * (`/keystatic`) e lido no build por `content/load.ts`; o formato dos campos
+ * está em `keystatic.config.ts`. A ordem na trajetória é calculada pela data
+ * de início. Não há limite de itens: o eixo de anos e a rolagem da cena se
+ * ajustam.
  *
- * O formato é só dados (texto e links), pensado para um CMS editar no futuro.
  * Texto corrido (`details`, `highlights`) aceita as marcações dos projetos:
- * `*Nome*` destaca e `[texto](https://…)` vira link externo.
+ * `*Nome*` destaca e `[texto](https://…)` vira link externo (só https).
  */
 
 /**
@@ -23,7 +23,7 @@ export interface JourneyLink {
 }
 
 export interface JourneyEntry {
-	/** Identificador único, em minúsculas e sem espaços (ex.: "estagio-6p") */
+	/** Identificador único: o nome do arquivo YAML (ex.: "estagio-6p") */
 	slug: string;
 	/** Formação acadêmica ou experiência profissional (muda ícone e cor) */
 	kind: "academic" | "job";
