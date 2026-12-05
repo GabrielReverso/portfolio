@@ -2,8 +2,9 @@ import { useRef } from "react";
 import ServicePlanet, { createPlanetRotator, PlanetView, stationView } from "../components/planet/ServicePlanet";
 import ServiceGlyph from "../components/planet/ServiceGlyph";
 import { services } from "../components/planet/services";
+import { SWAP_POINT } from "../components/system/orbits";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
-import { gsap, useGSAP } from "../utils/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 import softPin from "../utils/softPin";
 
 export default function Services() {
@@ -50,13 +51,39 @@ export default function Services() {
 				gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
 				gsap.set(beacons.slice(1), { autoAlpha: 0 });
 
-				// Chegada, enquanto a seção sobe: o planeta vem do fundo, depois o
-				// título e o primeiro serviço. Ao encostar no topo, já está tudo lá.
+				// O planeta chega parado na tela, no lugar onde o mergulho do "Sobre
+				// mim" deixou o planeta "home": o svg desce na mesma medida em que a
+				// seção sobe (contra-rolagem). A troca é instantânea e num ponto só
+				// (SWAP_POINT), o mesmo em que o "home" some (AboutMe): sem nenhum
+				// trecho com os dois visíveis. Com crossfade, duas camadas a 50%
+				// somam só ~75% (o planeta "apagava"); com os dois inteiros ao mesmo
+				// tempo, os halos translúcidos se somam (a borda "piscava" de luz).
+				const planetBox = stage.querySelector<HTMLElement>(".services-planet");
+				gsap.fromTo(
+					".services-planet svg",
+					{ y: () => -window.innerHeight },
+					{
+						y: 0,
+						ease: "none",
+						scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true, invalidateOnRefresh: true },
+					}
+				);
+				if (planetBox) {
+					gsap.set(planetBox, { autoAlpha: 0 });
+					ScrollTrigger.create({
+						trigger: section,
+						start: SWAP_POINT,
+						onEnter: () => gsap.set(planetBox, { autoAlpha: 1 }),
+						onLeaveBack: () => gsap.set(planetBox, { autoAlpha: 0 }),
+					});
+				}
+
+				// Chegada, enquanto a seção sobe: título e primeiro serviço. Ao
+				// encostar no topo, já está tudo lá.
 				gsap.timeline({
 					defaults: { ease: "power2.out" },
 					scrollTrigger: { trigger: section, start: "top 80%", end: "top top", scrub: 1 },
 				})
-					.from(".services-planet", { scale: 0.6, autoAlpha: 0, filter: "blur(12px)", duration: 0.6 }, 0)
 					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0.15)
 					// A chegada anima o conteúdo do primeiro painel e o grupo das
 					// estações, nunca o próprio painel/estação: esses são da cena fixa.
@@ -75,7 +102,8 @@ export default function Services() {
 						scrub: 1,
 					},
 				});
-				if (tl.scrollTrigger) softPin(tl.scrollTrigger, stage);
+				// O planeta fica fora do softPin: ele já chega parado na tela
+				if (tl.scrollTrigger) softPin(tl.scrollTrigger, stage, undefined, planetBox ? [planetBox] : []);
 
 				// Pausa curta na primeira parada antes de girar
 				tl.to({}, { duration: 0.4 });
@@ -127,9 +155,10 @@ export default function Services() {
 			<section id="services" aria-labelledby="services-title">
 				<div
 					ref={stageRef}
+					data-dive-stage
 					className="services-stage wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-16 gap-y-10 items-center py-24 md:py-32 lg:min-h-screen"
 				>
-					<div className="services-planet relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:max-w-[34rem] lg:row-span-2">
+					<div data-dive-target className="services-planet relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:max-w-[34rem] lg:row-span-2">
 						<ServicePlanet services={services} className="w-full h-auto overflow-visible" />
 					</div>
 

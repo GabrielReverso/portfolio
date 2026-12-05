@@ -4,6 +4,8 @@ import ActionLink from "../components/shared/ActionLink";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 import softPin from "../utils/softPin";
+import HomeSystem from "../components/system/HomeSystem";
+import { homeDive, SWAP_POINT } from "../components/system/orbits";
 
 const LINK_CLASS =
 	"text-cyan-300 font-semibold underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300";
@@ -60,12 +62,7 @@ export default function AboutMe() {
 							  },
 					})
 						// A estrela distante acende do fundo: halo, órbita, raios e núcleo
-						.fromTo(
-							".about-star > *",
-							fromDepth(0.2, 10),
-							{ ...settled, duration: 0.6, stagger: 0.06 },
-							0
-						)
+						.fromTo(".home-system", fromDepth(0.2, 10), { ...settled, duration: 0.6 }, 0)
 						.fromTo(".about-eyebrow", fromDepth(0.5, 8), { ...settled, duration: 0.3 }, 0.05)
 						.fromTo(".about-name", fromDepth(0.25, 14), { ...settled, duration: 0.45 }, 0.1)
 						.fromTo(".about-location", fromDepth(0.5, 8), { ...settled, duration: 0.3 }, 0.35)
@@ -81,17 +78,46 @@ export default function AboutMe() {
 
 					// Desktop: pausa de leitura, com tudo já no lugar
 					if (desktop) {
-						const pin = ScrollTrigger.create({
-							trigger: section,
-							pin: stage,
-							start: "top top",
-							end: "+=55%",
-						});
-						softPin(pin, stage, 0.06);
+						// Pausa de leitura e, em seguida, o mergulho: o texto sai e o
+						// sistema leva o planeta "home" até o lugar do planeta de
+						// Serviços (HomeSystem lê homeDive.progress a cada quadro).
+						const scene = gsap.timeline({
+							scrollTrigger: {
+								trigger: section,
+								pin: stage,
+								start: "top top",
+								end: "+=130%",
+								scrub: 0.6,
+							},
+						})
+							.to({}, { duration: 0.45 })
+							.to(".about-copy", { autoAlpha: 0, duration: 0.25, ease: "power1.in" }, 0.45)
+							.to(homeDive, { progress: 1, duration: 0.55, ease: "none" }, 0.45);
+						// O sistema não entra no softPin: o planeta precisa ficar parado
+						// na tela até a troca
+						const system = stage.querySelector(".about-system");
+						if (scene.scrollTrigger) softPin(scene.scrollTrigger, stage, 0.06, system ? [system] : []);
+
+						// Troca: quando a seção de Serviços aparece, o planeta "home"
+						// some no mesmo lugar em que o planeta de Serviços surge. O
+						// elemento vai direto: um seletor seria procurado só dentro do
+						// escopo desta cena (stageRef) e cairia no topo da página.
+						const next = document.getElementById("services");
+						if (next) {
+							// Mesmo ponto em que o planeta de Serviços aparece (Services)
+							ScrollTrigger.create({
+								trigger: next,
+								start: SWAP_POINT,
+								onEnter: () => (homeDive.fade = 1),
+								onLeaveBack: () => (homeDive.fade = 0),
+							});
+						}
 					}
 
-					// Órbita lenta e contínua, independente da rolagem
-					gsap.to(".about-orbit", { rotation: 360, duration: 90, ease: "none", repeat: -1 });
+					return () => {
+						homeDive.progress = 0;
+						homeDive.fade = 0;
+					};
 				}
 			);
 
@@ -105,9 +131,9 @@ export default function AboutMe() {
 			<section id="about-me" aria-labelledby="about-me-title">
 				<div
 					ref={stageRef}
-					className="wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] gap-12 items-center py-24 md:py-32"
+					className="wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-12 items-center py-24 md:py-32"
 				>
-					<div className="flex flex-col max-w-3xl">
+					<div className="about-copy flex flex-col max-w-3xl">
 						<p className="about-eyebrow text-2xl md:text-3xl mb-2 font-bold">
 							Sobre mim
 						</p>
@@ -193,19 +219,11 @@ export default function AboutMe() {
 						</div>
 					</div>
 
-					{/* Estrela distante: só luz, sem formas. Halo e raios de difração
-					    em volta de um núcleo, com um planeta pequeno numa órbita lenta */}
-					<div
-						aria-hidden="true"
-						className="about-star relative hidden lg:flex h-[28rem] items-center justify-center"
-					>
-						<div className="absolute size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(165,243,252,0.28)_0%,rgba(139,92,246,0.14)_32%,transparent_68%)]" />
-						<div className="about-orbit absolute size-72 rounded-full border border-white/10">
-							<span className="absolute left-1/2 -top-1.5 size-3 -translate-x-1/2 rounded-full bg-violet-300 shadow-[0_0_12px_2px_rgba(167,139,250,0.5)]" />
-						</div>
-						<div className="absolute w-[22rem] h-px bg-gradient-to-r from-transparent via-cyan-100/60 to-transparent" />
-						<div className="absolute h-[16rem] w-px bg-gradient-to-b from-transparent via-cyan-100/50 to-transparent" />
-						<div className="relative size-5 rounded-full bg-white shadow-[0_0_24px_6px_rgba(165,243,252,0.85),0_0_80px_28px_rgba(139,92,246,0.35)]" />
+					{/* Sistema inventado: estrela e planetas em órbita; o planeta índigo
+					    com anel é o mesmo de "O que eu faço" (o mergulho parte dele).
+					    No celular, menor e acima do texto */}
+					<div className="about-system order-first lg:order-none mx-auto w-full max-w-[20rem] sm:max-w-md lg:mx-0 lg:w-[125%] lg:max-w-none">
+						<HomeSystem />
 					</div>
 				</div>
 			</section>

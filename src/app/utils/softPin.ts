@@ -17,15 +17,24 @@ import { gsap, ScrollTrigger } from "./gsap";
  * `yPercent` animados por outra cena. O pin deve ser medido num elemento que
  * não se move (ex.: `trigger: section, pin: palco`).
  *
+ * Filhos em `exclude` ficam fora do deslocamento: é o caso dos planetas que
+ * passam de uma cena para a outra parados na tela (mergulho do "Sobre mim").
+ *
  * Chame dentro de um `gsap.matchMedia()`: as animações são desfeitas junto
  * com o contexto.
  *
  * @param pin ScrollTrigger com pin da cena
  * @param stage elemento fixado
  * @param drift fração da altura da tela percorrida na entrada e na saída
+ * @param exclude filhos diretos do palco que não devem se mover
  */
-export default function softPin(pin: ScrollTrigger, stage: HTMLElement, drift = 0.08) {
-	const content = Array.from(stage.children) as HTMLElement[];
+export default function softPin(
+	pin: ScrollTrigger,
+	stage: HTMLElement,
+	drift = 0.08,
+	exclude: Element[] = []
+) {
+	const content = (Array.from(stage.children) as HTMLElement[]).filter((el) => !exclude.includes(el));
 	if (!content.length) return;
 	const offset = () => window.innerHeight * drift;
 

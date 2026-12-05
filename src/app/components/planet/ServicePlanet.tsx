@@ -3,6 +3,12 @@ import { Service, Station } from "./services";
 interface Props {
 	services: Service[];
 	className?: string;
+	/** Prefixo dos `id` internos (gradientes, recorte): cada instância na página precisa do seu */
+	idPrefix?: string;
+	/** Desenhar as estações dos serviços (o planeta do "Sobre mim" não tem) */
+	stations?: boolean;
+	/** Dentro de outro SVG: largura/altura em unidades do pai, centrado na origem */
+	size?: number;
 }
 
 /** Centro e raio do planeta no viewBox 500×500 */
@@ -197,60 +203,69 @@ export function createPlanetRotator(svg: Element) {
  * uma estrela. Cada serviço é uma estação (`.planet-beacon`), que as cenas
  * acendem junto com o painel do serviço.
  */
-export default function ServicePlanet({ services, className = "" }: Props) {
+export default function ServicePlanet({
+	services,
+	className = "",
+	idPrefix = "planet",
+	stations = true,
+	size,
+}: Props) {
+	const id = (name: string) => `${idPrefix}-${name}`;
+	const url = (name: string) => `url(#${id(name)})`;
+	const nested = size === undefined ? {} : { x: -size / 2, y: -size / 2, width: size, height: size };
 	const s = surface(stationView(services[0]), services.map((sv) => sv.station));
 
 	return (
-		<svg viewBox="0 0 500 500" aria-hidden="true" className={className}>
+		<svg viewBox="0 0 500 500" aria-hidden="true" className={className} {...nested}>
 			<defs>
-				<radialGradient id="planet-base" cx="38%" cy="32%" r="75%">
+				<radialGradient id={id("base")} cx="38%" cy="32%" r="75%">
 					<stop offset="0" stopColor="#4f46e5" />
 					<stop offset="0.55" stopColor="#272372" />
 					<stop offset="1" stopColor="#13113a" />
 				</radialGradient>
 				{/* Escurece de leve a borda: o círculo lê como esfera sem sumir no céu */}
-				<radialGradient id="planet-limb" cx="50%" cy="50%" r="50%">
+				<radialGradient id={id("limb")} cx="50%" cy="50%" r="50%">
 					<stop offset="0.7" stopColor="#020617" stopOpacity="0" />
 					<stop offset="1" stopColor="#020617" stopOpacity="0.5" />
 				</radialGradient>
 				{/* Luz vindo do alto à esquerda; o lado oposto entra na noite */}
-				<linearGradient id="planet-terminator" x1="0.15" y1="0.1" x2="0.95" y2="0.85">
+				<linearGradient id={id("terminator")} x1="0.15" y1="0.1" x2="0.95" y2="0.85">
 					<stop offset="0.5" stopColor="#020617" stopOpacity="0" />
 					<stop offset="1" stopColor="#020617" stopOpacity="0.62" />
 				</linearGradient>
 				{/* Contorno aceso do lado da luz, ainda visível do lado da noite */}
-				<linearGradient id="planet-rim" x1="0.1" y1="0.1" x2="0.9" y2="0.9">
+				<linearGradient id={id("rim")} x1="0.1" y1="0.1" x2="0.9" y2="0.9">
 					<stop offset="0" stopColor="#a5f3fc" stopOpacity="0.85" />
 					<stop offset="0.6" stopColor="#67e8f9" stopOpacity="0.35" />
 					<stop offset="1" stopColor="#8b5cf6" stopOpacity="0.45" />
 				</linearGradient>
-				<radialGradient id="planet-glow" cx="50%" cy="50%" r="50%">
+				<radialGradient id={id("glow")} cx="50%" cy="50%" r="50%">
 					<stop offset="0.72" stopColor="#22d3ee" stopOpacity="0" />
 					<stop offset="0.79" stopColor="#22d3ee" stopOpacity="0.22" />
 					<stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
 				</radialGradient>
-				<linearGradient id="planet-ring" x1="0" y1="0" x2="1" y2="0">
+				<linearGradient id={id("ring")} x1="0" y1="0" x2="1" y2="0">
 					<stop offset="0" stopColor="#8b5cf6" stopOpacity="0.15" />
 					<stop offset="0.3" stopColor="#a78bfa" stopOpacity="0.9" />
 					<stop offset="0.7" stopColor="#67e8f9" stopOpacity="0.85" />
 					<stop offset="1" stopColor="#22d3ee" stopOpacity="0.15" />
 				</linearGradient>
-				<clipPath id="planet-clip">
+				<clipPath id={id("clip")}>
 					<circle cx={C} cy={C} r={R} />
 				</clipPath>
 			</defs>
 
 			{/* Atmosfera */}
-			<circle cx={C} cy={C} r={R * 1.3} fill="url(#planet-glow)" />
+			<circle cx={C} cy={C} r={R * 1.3} fill={url("glow")} />
 
 			{/* Metade de trás do anel, atrás do planeta */}
-			<g transform={`rotate(-16 ${C} ${C})`} fill="none" stroke="url(#planet-ring)">
+			<g transform={`rotate(-16 ${C} ${C})`} fill="none" stroke={url("ring")}>
 				<path data-ring-back="" d={s.rings[0].back} strokeWidth="2.5" opacity="0.8" />
 				<path data-ring-back="" d={s.rings[1].back} strokeWidth="1" opacity="0.5" />
 			</g>
 
-			<g clipPath="url(#planet-clip)">
-				<circle cx={C} cy={C} r={R} fill="url(#planet-base)" />
+			<g clipPath={url("clip")}>
+				<circle cx={C} cy={C} r={R} fill={url("base")} />
 
 				<g fill="none" stroke="#a5f3fc" strokeWidth="1">
 					{s.parallels.map((d, i) => (
@@ -268,13 +283,13 @@ export default function ServicePlanet({ services, className = "" }: Props) {
 					</g>
 				))}
 
-				<circle cx={C} cy={C} r={R} fill="url(#planet-terminator)" />
-				<circle cx={C} cy={C} r={R} fill="url(#planet-limb)" />
+				<circle cx={C} cy={C} r={R} fill={url("terminator")} />
+				<circle cx={C} cy={C} r={R} fill={url("limb")} />
 
 				{/* Estações por cima da sombra: acendem junto com o painel do serviço.
 				    O grupo `.planet-beacons` é animado só na chegada da seção; cada
 				    `.planet-beacon` só pela cena fixa (nunca os dois no mesmo elemento) */}
-				<g className="planet-beacons">
+				{stations && <g className="planet-beacons">
 					{services.map((service, i) => (
 						<g key={service.id} className="planet-beacon">
 							<g
@@ -290,14 +305,14 @@ export default function ServicePlanet({ services, className = "" }: Props) {
 							</g>
 						</g>
 					))}
-				</g>
+				</g>}
 			</g>
 
 			{/* Borda iluminada */}
-			<circle cx={C} cy={C} r={R} fill="none" stroke="url(#planet-rim)" strokeWidth="1.5" />
+			<circle cx={C} cy={C} r={R} fill="none" stroke={url("rim")} strokeWidth="1.5" />
 
 			{/* Metade da frente do anel, por cima do planeta */}
-			<g transform={`rotate(-16 ${C} ${C})`} fill="none" stroke="url(#planet-ring)">
+			<g transform={`rotate(-16 ${C} ${C})`} fill="none" stroke={url("ring")}>
 				<path data-ring-front="" d={s.rings[0].front} strokeWidth="3" />
 				<path data-ring-front="" d={s.rings[1].front} strokeWidth="1.2" opacity="0.6" />
 				<circle cx={C + 238} cy={C} r="6" fill="#c4b5fd" stroke="none" />
