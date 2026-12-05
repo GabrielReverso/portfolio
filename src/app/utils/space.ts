@@ -12,6 +12,8 @@ export const space = {
 	converge: 0,
 	/** Empurrão momentâneo vindo da velocidade de rolagem */
 	scrollBoost: 0,
+	/** Aproximação do buraco negro do Contato (0 = longe, 1 = chegada) */
+	singularity: 0,
 };
 
 export type Space = typeof space;

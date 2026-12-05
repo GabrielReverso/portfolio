@@ -1,8 +1,7 @@
 import { useRef } from "react";
 import Typewriter from "typewriter-effect";
 import Image from "next/image";
-import FontelloIcon from "../components/shared/FontelloIcon";
-import ExternalLink from "../components/shared/ExternalLink";
+import ActionLink from "../components/shared/ActionLink";
 import ResponsiveIconScroll from "../components/IconScroll/ResponsiveIconScroll";
 import BackgroundShape from "../components/shared/BackgroundShape";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
@@ -163,6 +162,8 @@ export default function MainSection() {
 		<section
 			id="home"
 			ref={sectionRef}
+			// Recebe o foco ao voltar pelo buraco de minhoca
+			tabIndex={-1}
 			aria-label="Apresentação"
 			className="hero relative w-full min-h-[800px] h-screen pt-20 overflow-hidden"
 		>
@@ -212,40 +213,16 @@ export default function MainSection() {
 						Estudante de Engenharia da Computação na UNAERP ·
 						Ribeirão Preto, SP.
 					</p>
-					<div className="hero-fade flex flex-col items-center md:flex-row gap-4 mt-10">
-						{/* O fundo fica num span interno: o scale do hover cria um
-						    contexto de empilhamento e o halo (z-index -1) passaria
-						    a ser pintado por cima de um fundo no próprio <a> */}
-						<a
-							href={withBasePath(CV_FILE)}
-							download
-							className="animated-shadow group relative block w-full md:w-56 rounded-xl shadow-md shadow-[#0005]"
-						>
-							<span className="flex items-center justify-center gap-2 h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] text-white group-hover:bg-[#802626] transition-colors">
-								<FontelloIcon name={"icon-download"} />
-								Baixar currículo
-							</span>
-						</a>
-						<ExternalLink
-							href="https://www.linkedin.com/in/gabriel-reverso-pereira"
-							className="flex items-center justify-center gap-1 h-16 w-full md:w-40 rounded-xl text-xl font-bold bg-[#0e76a8] text-white shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-colors"
-						>
-							<FontelloIcon
-								name={"icon-linkedin"}
-								classStyling="text-2xl"
-							/>
+					<div className="hero-fade flex flex-col items-stretch md:flex-row md:items-center gap-4 mt-10">
+						<ActionLink href={withBasePath(CV_FILE)} download icon="icon-download" variant="primary" glow>
+							Baixar currículo
+						</ActionLink>
+						<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin">
 							LinkedIn
-						</ExternalLink>
-						<ExternalLink
-							href="https://github.com/GabrielReverso"
-							className="flex items-center justify-center gap-1 h-16 w-full md:w-40 rounded-xl text-xl font-bold bg-[#24292e] shadow-md shadow-[#0005] hover:bg-[#191d22] transition-colors"
-						>
-							<FontelloIcon
-								name={"icon-github-circled"}
-								classStyling="text-2xl"
-							/>
+						</ActionLink>
+						<ActionLink href="https://github.com/GabrielReverso" external icon="icon-github-circled">
 							GitHub
-						</ExternalLink>
+						</ActionLink>
 					</div>
 					<a
 						href="#about-me"
@@ -266,7 +243,7 @@ export default function MainSection() {
 						<BackgroundShape height="xl" width="xl" rounded color="white" left={"18%"} top={"10%"} zIndex={1} solid={false} depth={20} />
 						</div>
 					</div>
-					<div className="hero-photo relative z-10">
+					<div className="hero-photo relative z-10 top-10 lg:top-16 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
 						<div data-parallax={10}>
 							<Image
 								className="relative block w-full h-auto"

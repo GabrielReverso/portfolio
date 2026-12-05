@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import Timeline, { Milestone } from "../components/Timeline";
+import Carousel from "../components/carousel/Carousel";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
 import { gsap, useGSAP } from "../utils/gsap";
 
@@ -52,6 +53,19 @@ export default function Curriculum() {
 						scrub: 1,
 					},
 				});
+				// Certificados: título e carrossel sobem ao entrar
+				gsap.from(".certificates > *", {
+					y: 60,
+					autoAlpha: 0,
+					stagger: 0.12,
+					ease: "power2.out",
+					scrollTrigger: {
+						trigger: ".certificates",
+						start: "top 90%",
+						end: "top 45%",
+						scrub: 1,
+					},
+				});
 			});
 			return () => mm.revert();
 		},
@@ -80,16 +94,19 @@ export default function Curriculum() {
 					</div>
 					<Timeline milestones={MILESTONES} />
 				</div>
-			</section>
-			{/* Seção de certificados desativada (componentes em components/carousel/):
-			<section className="w-screen h-fit pt-16 pb-36">
-				<div className="wrapper flex flex-col pt-10">
-					<h2 className="text-5xl lg:text-6xl text-center mb-16 font-bold text-cyan-400">
-						Certificados
-					</h2>
-					<Carousel />
+
+				{/* Fora do palco: a linha do tempo prende o palco no desktop, e o
+				    bloco ficaria grudado na base da tela durante a cena */}
+				<div className="certificates wrapper w-full !h-auto pt-8 md:pt-12 pb-20 md:pb-28">
+						<h3 className="text-3xl md:text-4xl font-bold text-slate-50 mb-2">
+							Certificados
+						</h3>
+						<p className="text-lg md:text-xl text-slate-300 mb-10">
+							Cursos que complementam a formação
+						</p>
+						<Carousel />
 				</div>
-			</section> */}
+			</section>
 		</div>
 	);
 }

@@ -1,0 +1,154 @@
+import { useRef } from "react";
+import ServicePlanet, { PLANET_STOP_SPACING } from "../components/planet/ServicePlanet";
+import ServiceGlyph from "../components/planet/ServiceGlyph";
+import { services } from "../components/planet/services";
+import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
+import { gsap, useGSAP } from "../utils/gsap";
+
+export default function Services() {
+	const servicesRef = useHeaderAnchor("services");
+	const stageRef = useRef<HTMLDivElement>(null);
+
+	/**
+	 * Cena do planeta. Desktop: o palco fica fixo e a rolagem gira o planeta,
+	 * parada a parada; a cada estação que chega ao centro, o painel do serviço
+	 * correspondente troca (os painéis se empilham só durante a cena, via
+	 * classe `is-orbiting`). Celular: lista normal, com o planeta girando
+	 * enquanto a seção passa. Sem movimento: lista estática.
+	 */
+	useGSAP(
+		() => {
+			const stage = stageRef.current;
+			if (!stage) return;
+			const mm = gsap.matchMedia();
+			const last = services.length - 1;
+
+			mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+				stage.classList.add("is-orbiting");
+				const panels = gsap.utils.toArray<HTMLElement>(".service-panel");
+				const ticks = gsap.utils.toArray<HTMLElement>(".service-tick");
+				gsap.set(panels.slice(1), { autoAlpha: 0, y: 40 });
+
+				// Chegada, enquanto a seção sobe: o planeta vem do fundo, depois o
+				// título e o primeiro serviço. Ao encostar no topo, já está tudo lá.
+				gsap.timeline({
+					defaults: { ease: "power2.out" },
+					scrollTrigger: { trigger: stage, start: "top 80%", end: "top top", scrub: 1 },
+				})
+					.from(".services-planet", { scale: 0.6, autoAlpha: 0, filter: "blur(12px)", duration: 0.6 }, 0)
+					.from(".services-heading > *", { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.4 }, 0.15)
+					.from(panels[0], { y: 40, autoAlpha: 0, duration: 0.4 }, 0.35);
+
+				const tl = gsap.timeline({
+					defaults: { ease: "power2.inOut" },
+					scrollTrigger: {
+						trigger: stage,
+						start: "top top",
+						end: `+=${services.length * 80}%`,
+						pin: true,
+						scrub: 1,
+						anticipatePin: 1,
+					},
+				});
+
+				// Pausa curta na primeira parada antes de girar
+				tl.to({}, { duration: 0.4 });
+
+				for (let i = 1; i <= last; i++) {
+					tl.to(".planet-surface", { x: -i * PLANET_STOP_SPACING, duration: 1 })
+						.to(panels[i - 1], { autoAlpha: 0, y: -40, duration: 0.35 }, "<")
+						.to(panels[i], { autoAlpha: 1, y: 0, duration: 0.45 }, "<0.5")
+						.to(ticks[i], { scaleX: 1, duration: 0.5 }, "<-0.3")
+						// Pausa em cada parada: o serviço fica legível e parado
+						.to({}, { duration: 0.5 });
+				}
+
+				return () => stage.classList.remove("is-orbiting");
+			});
+
+			mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+				gsap.to(".planet-surface", {
+					x: -last * PLANET_STOP_SPACING,
+					ease: "none",
+					scrollTrigger: { trigger: stage, start: "top 60%", end: "bottom 60%", scrub: 1 },
+				});
+				gsap.from(".service-panel", {
+					y: 40,
+					autoAlpha: 0,
+					stagger: 0.2,
+					ease: "power2.out",
+					scrollTrigger: { trigger: ".service-list", start: "top 85%", end: "bottom 70%", scrub: 1 },
+				});
+			});
+
+			return () => mm.revert();
+		},
+		{ scope: stageRef }
+	);
+
+	return (
+		<div className="relative" ref={servicesRef}>
+			<section id="services" aria-labelledby="services-title">
+				<div
+					ref={stageRef}
+					className="services-stage wrapper !h-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-16 gap-y-10 items-center py-24 md:py-32 lg:min-h-screen"
+				>
+					<div className="services-planet relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:max-w-[34rem] lg:row-span-2">
+						<ServicePlanet services={services} className="w-full h-auto overflow-visible" />
+					</div>
+
+					<div className="services-heading">
+						<p className="text-sm md:text-base text-slate-400 uppercase tracking-[0.2em] font-[family-name:var(--font-geist-mono)] mb-3">
+							Rota de serviços
+						</p>
+						<h2 id="services-title" className="text-5xl md:text-6xl font-bold text-cyan-400">
+							O que eu faço
+						</h2>
+						{/* Progresso das paradas: só aparece na cena fixa do desktop */}
+						<div aria-hidden="true" className="services-ticks hidden gap-2 mt-8">
+							{services.map((s, i) => (
+								<span key={s.id} className="relative h-0.5 w-12 overflow-hidden rounded-full bg-white/15">
+									<span
+										className={`service-tick absolute inset-0 origin-left bg-cyan-400 ${
+											i === 0 ? "" : "scale-x-0"
+										}`}
+									/>
+								</span>
+							))}
+						</div>
+					</div>
+
+					<ol className="service-list flex flex-col gap-12 lg:self-start">
+						{services.map((service, i) => (
+							<li key={service.id} className="service-panel">
+								<div className="flex items-center gap-4 mb-4">
+									<ServiceGlyph icon={service.icon} className="size-12 md:size-14 shrink-0 text-slate-200" />
+									<span className="text-sm text-slate-400 tracking-[0.2em] font-[family-name:var(--font-geist-mono)]">
+										{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+									</span>
+								</div>
+								<h3 className="text-3xl md:text-4xl font-bold text-slate-50 mb-3">{service.title}</h3>
+								<p className="text-lg md:text-xl text-slate-300 max-w-xl leading-relaxed">
+									{service.description}
+								</p>
+								<ul aria-label={`Tecnologias de ${service.title}`} className="flex flex-wrap gap-2 mt-6">
+									{service.stack.map((tech) => (
+										<li
+											key={tech}
+											className="px-3 py-1 rounded-full text-sm text-cyan-100 bg-cyan-400/10 ring-1 ring-inset ring-cyan-300/25"
+										>
+											{tech}
+										</li>
+									))}
+								</ul>
+								<p className="mt-4 text-sm text-slate-400 font-[family-name:var(--font-geist-mono)]">
+									Em projetos como {service.projects.join(" e ")}
+								</p>
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
+		</div>
+	);
+}

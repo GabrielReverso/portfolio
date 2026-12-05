@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é exportado como estático (`output: "export"`) e publicado no **GitHub Pages** via GitHub Actions, sob o basePath `/portfolio` em produção.
 
-Não há backend, API routes, banco de dados ou testes automatizados neste projeto — é um site estático de apresentação (seções: Home, Sobre mim, Tecnologias, Projetos, Currículo, Contato).
+Não há backend, API routes, banco de dados ou testes automatizados neste projeto — é um site estático de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Currículo, Contato).
 
 ## Comandos
 
@@ -27,7 +27,7 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 
 ### Composição de página única
 
-`src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Technologies → Projects → Curriculum → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#technologies`, `#projects`, `#curriculum`, `#contact`).
+`src/app/page.tsx` é o único "route" real da aplicação e apenas empilha as seções, nesta ordem: `Header → MainSection → AboutMe → Services → Projects → Technologies → Curriculum → Contact → Footer`. Cada seção vive em `src/app/sections/` e é responsável por uma parte visível da página (a navegação do Header rola até as âncoras `#home`, `#about-me`, `#services`, `#projects`, `#technologies`, `#curriculum`, `#contact`).
 
 `src/app/layout.tsx` concentra `metadata`/`viewport` (SEO, OpenGraph, Twitter card) e carrega as fontes Geist e o CSS global (`globals.css` + ícones Fontello).
 
@@ -37,14 +37,14 @@ O deploy é automático via GitHub Actions (`.github/workflows/deploy.yml`): a c
 
 ### Estrutura de pastas (`src/app/`)
 
-- `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Technologies, Projects, Curriculum, Contact, Footer).
-- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `SpaceCanvas`, `SmoothScroll`, `ScrollProgress`, `TechMarquee`, `Timeline`, `GoToStartShape`, constelação de projetos em `components/constellation/`, carrossel Embla em `components/carousel/`).
-- `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
+- `sections/` — uma seção grande por arquivo/área da página (Header, MainSection, AboutMe, Services, Projects, Technologies, Curriculum, Contact, Footer).
+- `components/` — componentes reutilizáveis usados pelas seções (ex.: `ProjectModal`, `SpaceCanvas`, `SmoothScroll`, `ScrollProgress`, `TechMarquee`, `Timeline`, constelação de projetos em `components/constellation/`, planeta da seção "O que eu faço" em `components/planet/` (dados em `services.ts`, `ServicePlanet` em SVG cuja faixa `.planet-surface` desliza para simular a rotação, ícones em `ServiceGlyph`), buraco negro do Contato em `components/blackhole/` (`BlackHole` mostra uma ilustração SVG estática e só carrega o `BlackHoleCanvas` em WebGL puro via `next/dynamic` quando o visitante se aproxima; sem WebGL, com GPU lenta ou movimento reduzido, fica o SVG; `WormholeLink` é o "Voltar ao início": um `<a href="#home">` real que, com movimento, mergulha no buraco negro, salta ao topo no escuro e deixa o hero rebobinar a própria cena de hiperespaço), carrossel Embla de certificados em `components/carousel/` — dados em `certificate-array.ts`, exibido dentro da seção Currículo, sem autoplay, cada certificado abre em tamanho real).
+- `components/shared/` — componentes genéricos de UI reaproveitados em várias seções (`FontelloIcon`, `LogoLink`, `BackgroundShape`, `ExternalLink`, `ActionLink`). `ActionLink` é o botão de ação padrão (`<a>` real, variantes `primary`/`secondary`, opções `external`, `download` e `glow`): use uma única ação `primary` por bloco. As formas de `BackgroundShape` são exclusivas do hero; nas demais seções a decoração vem do próprio universo (estrelas, órbitas, planetas). **Antes de criar um componente novo, verifique se algo em `components/shared/` ou `components/` já resolve o caso.**
 - `stores/` — stores Zustand.
 - `utils/hooks/` — hooks customizados (prefixo `use`/`Use`, um hook por arquivo).
 - `utils/functions/` — funções utilitárias puras, sem estado (ver padrão abaixo).
 - `utils/gsap.ts` — ponto único de importação do GSAP: registra `useGSAP`, `ScrollTrigger`, `ScrollSmoother`, `Flip` e `SplitText` uma vez. Importe `gsap`/plugins sempre daqui.
-- `utils/space.ts` — estado da "câmera" do céu (`warp`, `darkness`, `converge`, `scrollBoost`), animado pelas cenas e lido pelo `SpaceCanvas` a cada quadro. A dobra espacial (`warp` > 0) e o empurrão da rolagem são exclusivos do hero; depois dele o céu fica calmo (deriva lenta, estrelas mais apagadas).
+- `utils/space.ts` — estado da "câmera" do céu (`warp`, `darkness`, `converge`, `scrollBoost`, `singularity` — aproximação do buraco negro, lida pelo shader), animado pelas cenas e lido pelo `SpaceCanvas` a cada quadro. A dobra espacial (`warp` > 0) e o empurrão da rolagem são exclusivos do hero; depois dele o céu fica calmo (deriva lenta, estrelas mais apagadas).
 - `assets/` — imagens (`.webp`), SVGs de logos (`assets/logos/`), imagens de projetos (`assets/projects/`), certificados (`assets/certificates/`) e a fonte de ícones Fontello (`assets/fontello/`).
 
 ### Padrão das funções utilitárias (`utils/functions/`)

@@ -30,14 +30,17 @@ const OTHER_TECHS: TechItem[] = [
 	{ logoName: "sass", link: "https://sass-lang.com" },
 ];
 
+// Os secundários se dividem em duas faixas menores, abaixo da principal
+const OTHER_ROWS = [OTHER_TECHS.slice(0, 7), OTHER_TECHS.slice(7)];
+
 export default function Technologies() {
 	const technologiesRef = useHeaderAnchor("technologies");
 	const revealRef = useRef<HTMLElement>(null);
 
 	/**
-	 * Cena 3 — a faixa: a palavra gigante atravessa o fundo, o título chega
-	 * desfocado e as faixas de logos entram por lados opostos, continuando a
-	 * deslizar com a rolagem (além do próprio loop do marquee).
+	 * Cena da faixa: o título chega desfocado e a esteira de blocos entra uma
+	 * única vez (faixas deslizando de lados opostos até o lugar). Depois disso
+	 * a rolagem não mexe mais nas faixas: só o loop constante do marquee.
 	 */
 	useGSAP(
 		() => {
@@ -45,15 +48,6 @@ export default function Technologies() {
 			if (!section) return;
 			const mm = gsap.matchMedia();
 			mm.add("(prefers-reduced-motion: no-preference)", () => {
-				const across = {
-					trigger: section,
-					start: "top bottom",
-					end: "bottom top",
-					scrub: 1,
-				};
-				gsap.fromTo(".tech-ghost", { xPercent: 10 }, { xPercent: -45, ease: "none", scrollTrigger: across });
-				gsap.fromTo(".tech-row--main", { x: "-14vw" }, { x: "6vw", ease: "none", scrollTrigger: across });
-				gsap.fromTo(".tech-row--other", { x: "14vw" }, { x: "-6vw", ease: "none", scrollTrigger: across });
 				gsap.from(".tech-heading > *", {
 					y: 70,
 					autoAlpha: 0,
@@ -64,9 +58,10 @@ export default function Technologies() {
 				});
 				gsap.from(".tech-row", {
 					autoAlpha: 0,
-					ease: "none",
-					stagger: 0.2,
-					scrollTrigger: { trigger: section, start: "top 70%", end: "top 20%", scrub: 1 },
+					x: (i: number) => (i % 2 === 0 ? "-8vw" : "8vw"),
+					ease: "power2.out",
+					stagger: 0.12,
+					scrollTrigger: { trigger: ".tech-band", start: "top 90%", end: "top 45%", scrub: 1 },
 				});
 			});
 			return () => mm.revert();
@@ -81,47 +76,51 @@ export default function Technologies() {
 				aria-labelledby="technologies-title"
 				className="relative w-full py-20 md:py-28 overflow-hidden"
 			>
-				{/* Palavra gigante que atravessa o fundo com a rolagem */}
-				<p aria-hidden="true" className="tech-ghost">
-					Tecnologias
-				</p>
 				<div className="tech-heading wrapper relative !h-auto">
 					<h2
 						id="technologies-title"
-						className="text-5xl md:text-6xl mb-6 font-bold text-violet-500"
+						className="text-5xl md:text-6xl mb-6 font-bold text-cyan-400"
 					>
 						Tecnologias
 					</h2>
-					<p
-						className="text-2xl md:text-3xl leading-snug max-w-3xl"
-					>
+					<p className="text-2xl md:text-3xl leading-snug max-w-3xl">
 						Principais tecnologias que costumo trabalhar
 					</p>
 				</div>
-				<div className="tech-row tech-row--main relative mt-8">
-					<TechMarquee
-						items={MAIN_TECHS}
-						important
-						direction="left"
-						duration={38}
-						label="Principais tecnologias"
-					/>
+
+				{/* Esteira inclinada: a faixa de cima é a stack principal; as de
+				    baixo, menores e mais apagadas, as demais tecnologias */}
+				<div className="tech-band mt-16 md:mt-24 py-6">
+					<div className="tech-row">
+						<TechMarquee
+							items={MAIN_TECHS}
+							important
+							direction="left"
+							duration={48}
+							repeat={2}
+							label="Principais tecnologias"
+						/>
+					</div>
+					{OTHER_ROWS.map((row, i) => (
+						<div key={i} className="tech-row">
+							<TechMarquee
+								items={row}
+								direction={i === 0 ? "right" : "left"}
+								duration={i === 0 ? 62 : 70}
+								repeat={2}
+								label={
+									i === 0
+										? "Outras tecnologias e linguagens"
+										: "Outras tecnologias e linguagens (continuação)"
+								}
+							/>
+						</div>
+					))}
 				</div>
-				<div className="tech-heading wrapper relative !h-auto mt-12">
-					<p
-						className="text-lg md:text-xl text-slate-300"
-					>
-						Outras tecnologias e linguagens que conheço
-					</p>
-				</div>
-				<div className="tech-row tech-row--other relative mt-4">
-					<TechMarquee
-						items={OTHER_TECHS}
-						direction="right"
-						duration={52}
-						label="Outras tecnologias e linguagens"
-					/>
-				</div>
+
+				<p className="tech-heading wrapper relative !h-auto mt-12 md:mt-16 text-sm md:text-base text-slate-400 font-[family-name:var(--font-geist-mono)]">
+					Em destaque, a stack principal · abaixo, outras tecnologias e linguagens que conheço
+				</p>
 			</section>
 		</div>
 	);

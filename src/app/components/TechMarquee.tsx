@@ -19,13 +19,15 @@ interface Props {
 	/** Segundos para uma volta completa */
 	duration?: number;
 	label: string;
+	/** Quantas vezes a lista se repete em cada volta, para cobrir faixas largas */
+	repeat?: number;
 }
 
 /**
- * Faixa de logos em loop contínuo (marquee). A lista é renderizada duas
- * vezes e a trilha anda 50% com GSAP, emendando sem corte. A faixa pausa
- * no hover/foco, acelera levemente com a velocidade da rolagem e para fora
- * da tela. Com movimento reduzido, vira uma lista estática (ver CSS).
+ * Faixa de blocos de logos em loop contínuo (marquee). A lista é renderizada
+ * duas vezes e a trilha anda 50% com GSAP, emendando sem corte. O ritmo é
+ * constante (a rolagem não interfere); a faixa pausa no hover/foco e para
+ * fora da tela. Com movimento reduzido, vira uma lista estática (ver CSS).
  */
 export default function TechMarquee({
 	items,
@@ -33,6 +35,7 @@ export default function TechMarquee({
 	direction = "left",
 	duration = 40,
 	label,
+	repeat = 1,
 }: Props) {
 	const rootRef = useRef<HTMLDivElement>(null);
 	const trackRef = useRef<HTMLDivElement>(null);
@@ -56,13 +59,10 @@ export default function TechMarquee({
 					}
 				);
 
-				let held = false;
 				const hold = () => {
-					held = true;
 					gsap.to(loop, { timeScale: 0, duration: 0.6, overwrite: true });
 				};
 				const release = () => {
-					held = false;
 					gsap.to(loop, { timeScale: 1, duration: 0.6, overwrite: true });
 				};
 				root.addEventListener("pointerenter", hold);
@@ -75,24 +75,6 @@ export default function TechMarquee({
 					start: "top bottom",
 					end: "bottom top",
 					onToggle: (self) => (self.isActive ? loop.resume() : loop.pause()),
-					// A rolagem dá um "empurrão" na faixa, que depois volta ao ritmo
-					onUpdate: (self) => {
-						if (held) return;
-						const boost = gsap.utils.clamp(
-							1,
-							4,
-							1 + Math.abs(self.getVelocity()) / 700
-						);
-						gsap.to(loop, {
-							timeScale: boost,
-							duration: 0.25,
-							overwrite: true,
-							onComplete: () => {
-								if (!held)
-									gsap.to(loop, { timeScale: 1, duration: 1.2 });
-							},
-						});
-					},
 				});
 
 				return () => {
@@ -110,19 +92,22 @@ export default function TechMarquee({
 
 	const group = (copy: boolean) => (
 		<ul
-			className="marquee-group flex shrink-0 items-center gap-12 md:gap-16 pr-12 md:pr-16"
+			className="marquee-group flex shrink-0 items-stretch gap-3 md:gap-4 pr-3 md:pr-4"
 			aria-hidden={copy || undefined}
 		>
-			{items.map((item) => (
-				<li key={item.logoName}>
-					<LogoLink
-						link={item.link}
-						logoName={item.logoName}
-						important={important}
-						decorative={copy}
-					/>
-				</li>
-			))}
+			{Array.from({ length: repeat }, (_, r) =>
+				items.map((item) => (
+					// Só a primeira passada da primeira volta é focável/anunciada
+					<li key={`${item.logoName}-${r}`} aria-hidden={(!copy && r > 0) || undefined}>
+						<LogoLink
+							link={item.link}
+							logoName={item.logoName}
+							important={important}
+							decorative={copy || r > 0}
+						/>
+					</li>
+				))
+			)}
 		</ul>
 	);
 
@@ -131,7 +116,7 @@ export default function TechMarquee({
 			ref={rootRef}
 			role="region"
 			aria-label={label}
-			className="marquee relative w-full overflow-hidden py-4"
+			className="marquee relative w-full overflow-hidden py-1.5 md:py-2"
 		>
 			<div ref={trackRef} className="marquee-track flex w-max">
 				{group(false)}

@@ -1,12 +1,11 @@
 import { useRef } from "react";
 import ExternalLink from "../components/shared/ExternalLink";
-import BackgroundShape from "../components/shared/BackgroundShape";
-import FontelloIcon from "../components/shared/FontelloIcon";
+import ActionLink from "../components/shared/ActionLink";
 import useHeaderAnchor from "../utils/hooks/UseHeaderAnchor";
-import { gsap, useGSAP } from "../utils/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "../utils/gsap";
 
 const LINK_CLASS =
-	"text-purple-400 font-bold underline-offset-4 hover:underline";
+	"text-cyan-300 font-semibold underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300";
 
 export default function AboutMe() {
 	const aboutRef = useHeaderAnchor("about-me");
@@ -15,9 +14,11 @@ export default function AboutMe() {
 	/**
 	 * Cena 2 — a chegada, o inverso do hero: lá os elementos vêm na direção do
 	 * espectador e somem; aqui eles emergem do fundo da tela (pequenos,
-	 * desfocados) até o lugar. Ordem: formas e título, depois localização e,
-	 * só então, os parágrafos e botões. No desktop a seção encosta no fim da
-	 * cena do hero e fica fixa durante a chegada; no celular, sem fixar.
+	 * desfocados) até o lugar. Ordem: estrela e título, depois localização e,
+	 * só então, os parágrafos e botões. No desktop a revelação começa ainda
+	 * durante a desaceleração do hiperespaço (a seção encosta no fim da cena
+	 * do hero) e termina quando chega ao topo; ali ela fica fixa por um tempo,
+	 * já legível. Assim não sobra tela vazia entre as duas cenas.
 	 */
 	useGSAP(
 		() => {
@@ -44,11 +45,9 @@ export default function AboutMe() {
 						scrollTrigger: desktop
 							? {
 									trigger: stage,
-									start: "top top",
-									end: "+=110%",
-									pin: true,
-									scrub: 1.5,
-									anticipatePin: 1,
+									start: "top 85%",
+									end: "top top",
+									scrub: 1,
 							  }
 							: {
 									trigger: stage,
@@ -57,11 +56,11 @@ export default function AboutMe() {
 									scrub: 1.5,
 							  },
 					})
-						// As formas emergem do fundo, de perto do centro da composição
+						// A estrela distante acende do fundo: halo, órbita, raios e núcleo
 						.fromTo(
-							".about-shapes > *",
-							{ ...fromDepth(0.15, 6), rotation: () => gsap.utils.random(-45, 45) },
-							{ ...settled, rotation: 0, duration: 0.6, stagger: 0.05 },
+							".about-star > *",
+							fromDepth(0.2, 10),
+							{ ...settled, duration: 0.6, stagger: 0.06 },
 							0
 						)
 						.fromTo(".about-eyebrow", fromDepth(0.5, 8), { ...settled, duration: 0.3 }, 0.05)
@@ -74,8 +73,22 @@ export default function AboutMe() {
 							{ ...settled, y: 0, duration: 0.3, stagger: 0.1 },
 							0.55
 						)
-						// Respiro no fim da cena: tudo legível e parado
-						.to({}, { duration: 0.25 });
+						// Respiro no fim da revelação
+						.to({}, { duration: 0.1 });
+
+					// Desktop: pausa de leitura, com tudo já no lugar
+					if (desktop) {
+						ScrollTrigger.create({
+							trigger: stage,
+							start: "top top",
+							end: "+=45%",
+							pin: true,
+							anticipatePin: 1,
+						});
+					}
+
+					// Órbita lenta e contínua, independente da rolagem
+					gsap.to(".about-orbit", { rotation: 360, duration: 90, ease: "none", repeat: -1 });
 				}
 			);
 
@@ -101,12 +114,12 @@ export default function AboutMe() {
 						>
 							Gabriel Reverso Pereira
 						</h2>
-						<p className="about-location text-2xl md:text-3xl mb-5 text-rose-300 font-bold">
+						<p className="about-location text-base md:text-lg mb-6 text-slate-400 uppercase tracking-[0.2em] font-[family-name:var(--font-geist-mono)]">
 							Ribeirão Preto, SP
 						</p>
 						<p className="about-text text-lg md:text-xl my-1.5">
 							Sou estudante de{" "}
-							<span className="text-cyan-600 font-bold">
+							<span className="text-slate-50 font-semibold">
 								Engenharia da Computação
 							</span>{" "}
 							na{" "}
@@ -117,7 +130,7 @@ export default function AboutMe() {
 							{/* nowrap: a pontuação fica colada ao destaque (a divisão em
 							    palavras da cena a trataria como palavra solta) */}
 							<span className="whitespace-nowrap">
-								<span className="text-cyan-600 font-bold">
+								<span className="text-slate-50 font-semibold">
 									Técnico de Automação Industrial
 								</span>
 								.
@@ -168,34 +181,28 @@ export default function AboutMe() {
 						</p>
 
 						<div className="about-actions flex flex-col sm:flex-row gap-4 mt-10 max-w-xl">
-							<ExternalLink
-								href="https://www.linkedin.com/in/gabriel-reverso-pereira"
-								className="flex items-center justify-center gap-1 h-16 w-full rounded-xl text-xl font-bold bg-[#0e76a8] text-white shadow-md shadow-[#0005] hover:bg-[#0f6086] transition-colors"
-							>
-								<FontelloIcon name={"icon-linkedin"} classStyling="text-2xl" />
-								LinkedIn
-							</ExternalLink>
-							<a
-								href="mailto:reversogabrielpereira@gmail.com"
-								className="flex items-center justify-center gap-1 h-16 w-full rounded-xl text-xl font-bold bg-[#a33939] text-white shadow-md shadow-[#0005] hover:bg-[#802626] transition-colors"
-							>
-								<FontelloIcon name={"icon-mail-alt"} classStyling="text-2xl" />
+							<ActionLink href="mailto:reversogabrielpereira@gmail.com" icon="icon-mail-alt" variant="primary" className="sm:flex-1">
 								E-mail
-							</a>
+							</ActionLink>
+							<ActionLink href="https://www.linkedin.com/in/gabriel-reverso-pereira" external icon="icon-linkedin" className="sm:flex-1">
+								LinkedIn
+							</ActionLink>
 						</div>
 					</div>
 
-					{/* Composição de formas: chega orbitando durante a cena */}
+					{/* Estrela distante: só luz, sem formas. Halo e raios de difração
+					    em volta de um núcleo, com um planeta pequeno numa órbita lenta */}
 					<div
 						aria-hidden="true"
-						className="about-shapes relative hidden lg:block h-[28rem] text-sm xl:text-base"
+						className="about-star relative hidden lg:flex h-[28rem] items-center justify-center"
 					>
-						<BackgroundShape height="xl" width="xl" rounded color="#5f0b81" left={"8%"} top={"4%"} zIndex={1} />
-						<BackgroundShape height="lg" width="lg" rounded solid={false} color="white" left={"30%"} top={"16%"} zIndex={2} />
-						<BackgroundShape height="md" width="md" rounded color="#016bd6" left={"56%"} top={"50%"} zIndex={3} />
-						<BackgroundShape height="sm" width="sm" rounded color="#9a01d6" left={"2%"} top={"66%"} zIndex={3} />
-						<BackgroundShape height="sm" width="sm" rounded color="#053eb0" left={"72%"} top={"8%"} zIndex={1} />
-						<BackgroundShape height="md" width="md" rounded solid={false} color="white" left={"36%"} top={"64%"} zIndex={2} />
+						<div className="absolute size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(165,243,252,0.28)_0%,rgba(139,92,246,0.14)_32%,transparent_68%)]" />
+						<div className="about-orbit absolute size-72 rounded-full border border-white/10">
+							<span className="absolute left-1/2 -top-1.5 size-3 -translate-x-1/2 rounded-full bg-violet-300 shadow-[0_0_12px_2px_rgba(167,139,250,0.5)]" />
+						</div>
+						<div className="absolute w-[22rem] h-px bg-gradient-to-r from-transparent via-cyan-100/60 to-transparent" />
+						<div className="absolute h-[16rem] w-px bg-gradient-to-b from-transparent via-cyan-100/50 to-transparent" />
+						<div className="relative size-5 rounded-full bg-white shadow-[0_0_24px_6px_rgba(165,243,252,0.85),0_0_80px_28px_rgba(139,92,246,0.35)]" />
 					</div>
 				</div>
 			</section>

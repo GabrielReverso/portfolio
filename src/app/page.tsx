@@ -3,6 +3,7 @@
 import MainSection from "./sections/MainSection";
 import Header from "./sections/Header";
 import AboutMe from "./sections/AboutMe";
+import Services from "./sections/Services";
 import Technologies from "./sections/Technologies";
 import Projects from "./sections/Projects";
 import Curriculum from "./sections/Curriculum";
@@ -35,8 +36,9 @@ export default function Home() {
 				<main className="relative z-10 overflow-x-clip">
 					<MainSection />
 					<AboutMe />
-					<Technologies />
+					<Services />
 					<Projects />
+					<Technologies />
 					<Curriculum />
 					<Contact />
 				</main>

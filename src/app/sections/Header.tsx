@@ -7,8 +7,9 @@ import ScrollProgress from "../components/ScrollProgress";
 const NAV_ITEMS = [
 	{ anchor: "home", label: "Home" },
 	{ anchor: "about-me", label: "Sobre mim" },
-	{ anchor: "technologies", label: "Tecnologias" },
+	{ anchor: "services", label: "O que faço" },
 	{ anchor: "projects", label: "Projetos" },
+	{ anchor: "technologies", label: "Tecnologias" },
 	{ anchor: "curriculum", label: "Currículo" },
 	{ anchor: "contact", label: "Contato" },
 ];

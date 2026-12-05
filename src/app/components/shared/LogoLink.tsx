@@ -82,9 +82,10 @@ const logoMap = {
 };
 
 /**
- * Logo de tecnologia em estilo minimalista: marca em tons de cinza + nome,
- * com opacidade baixa em repouso; no hover/foco a cor original volta. Abre o site da
- * tecnologia em nova aba.
+ * Logo de tecnologia num bloco ("tecla") da faixa de tecnologias. Principal:
+ * bloco maior, marca em cor plena. Secundário: bloco menor, marca em tons de
+ * cinza e mais apagado; no hover/foco a cor volta. Abre o site da tecnologia
+ * em nova aba.
  */
 export default function LogoLink({
 	link,
@@ -96,22 +97,26 @@ export default function LogoLink({
 		<ExternalLink
 			href={link}
 			tabIndex={decorative ? -1 : undefined}
-			className={`logo-link flex shrink-0 items-center gap-3 ${
-				important ? "logo-link--main" : "logo-link--muted"
+			className={`logo-link flex shrink-0 items-center justify-center rounded-xl ${
+				important
+					? "logo-link--main gap-3 md:gap-4 h-20 md:h-24 min-w-44 md:min-w-56 px-6 md:px-8"
+					: "logo-link--muted gap-2.5 h-14 md:h-16 min-w-32 md:min-w-40 px-5"
 			}`}
 		>
 			<Image
 				className={`logo-link__mark w-auto ${
 					INVERTED_LOGOS.has(logoName) ? "logo-link__mark--invert" : ""
-				} ${important ? "h-8 md:h-10" : "h-6 md:h-7"}`}
+				} ${important ? "h-9 md:h-11" : "h-6 md:h-7"}`}
 				src={logoMap[logoName]}
 				alt=""
 				loading="lazy"
 				unoptimized
 			/>
 			<span
-				className={`whitespace-nowrap font-[family-name:var(--font-geist-mono)] ${
-					important ? "text-lg md:text-xl" : "text-base md:text-lg"
+				className={`whitespace-nowrap ${
+					important
+						? "text-lg md:text-2xl font-bold tracking-tight"
+						: "text-sm md:text-base font-[family-name:var(--font-geist-mono)]"
 				}`}
 			>
 				{logoLabels[logoName]}
