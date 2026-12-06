@@ -2,8 +2,8 @@ import { CSSProperties } from "react";
 
 interface Props {
   color?: string
-  width?: "sm" | "md" | "lg" | "xl"
-  height?: "sm" | "md" | "lg" | "xl"
+  width?: "xs" | "sm" | "md" | "lg" | "xl"
+  height?: "xs" | "sm" | "md" | "lg" | "xl"
   solid?: true | false
   rounded?: true | false
   zIndex?: number
@@ -18,6 +18,7 @@ interface Props {
 }
 
 const sizes = {
+  xs: "6.5em",
   sm: "8em",
   md: "10em",
   lg: "15em",
