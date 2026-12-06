@@ -238,7 +238,7 @@ export default function MainSection({ contact }: Props) {
 						<ResponsiveIconScroll />
 					</a>
 				</div>
-				<div className="hero-picture relative mt-10 select-none text-[0.625rem] md:text-xs lg:text-base">
+				<div className="hero-picture relative mt-10 text-[0.625rem] md:text-xs lg:text-base">
 					<div className="hero-shapes absolute inset-0">
 						<div className="hero-deco absolute inset-0">
 						<BackgroundShape height="xl" width="lg" rounded color="#053eb0" left={"65%"} top={"40%"} zIndex={1} depth={50} />

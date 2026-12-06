@@ -39,6 +39,9 @@ body {
 	background: var(--background);
 	font-family: var(--font-geist-sans), system-ui, sans-serif;
 	overflow-x: hidden;
+	/* Site de apresentação: nada de seleção de texto nem cursor de texto (o admin volta ao normal em keystatic/layout.tsx) */
+	user-select: none;
+	-webkit-user-select: none;
 }
 
 /*
