@@ -80,7 +80,7 @@ portfolio/
 
 A página é gerada de forma estática no build. As únicas rotas de servidor são as do admin (`/keystatic` e `/api/keystatic`), que têm `noindex`, `X-Frame-Options: DENY` e `no-store`.
 
-Para o detalhamento (padrões de código, cenas de rolagem, regras de cada componente), veja o [CLAUDE.md](CLAUDE.md). Contexto de produto e identidade visual estão em [PRODUCT.md](PRODUCT.md) e [DESIGN.md](DESIGN.md).
+A documentação completa está em [docs/](docs/README.md): [arquitetura](docs/arquitetura.md), [conteúdo e admin](docs/conteudo-e-admin.md), [movimento](docs/movimento.md), [componentes](docs/componentes.md), [operação](docs/operacao.md), [testes](docs/testes.md) e [receitas](docs/receitas.md). O [CLAUDE.md](CLAUDE.md) traz as regras para o assistente de código. Contexto de produto e identidade visual estão em [PRODUCT.md](PRODUCT.md) e [DESIGN.md](DESIGN.md).
 
 ## 🧪 Testes e verificação
 

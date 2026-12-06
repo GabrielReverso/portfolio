@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Sobre o projeto
 
+> A documentação completa para pessoas fica em `docs/` (arquitetura, conteúdo e admin, movimento, componentes, operação, testes, receitas). Ao mudar um comportamento descrito lá, atualize o documento correspondente.
+
 Portfólio pessoal de Gabriel Reverso Pereira: uma landing page única (single-page) construída com **Next.js 15 (App Router)**, **React 19**, **TypeScript** e **Tailwind CSS**. O site é publicado na **Vercel** em `https://gabrielreverso.dev.br` (na raiz, sem basePath). A página inicial é gerada de forma estática no build, mas o projeto **não** usa mais `output: "export"`: o admin do conteúdo (Keystatic) precisa de rotas de servidor. A versão original, feita à mão, fica arquivada na branch `old` e na tag `v1-original`, publicada no GitHub Pages (`/portfolio`, com `noindex`).
 
 Não há banco de dados nem backend próprio. As únicas rotas de servidor são as do admin do conteúdo, `/keystatic` e `/api/keystatic` (Keystatic, login pelo GitHub); o resto é um site de apresentação (seções: Home, Sobre mim, O que eu faço, Projetos, Tecnologias, Minha jornada, Contato).
