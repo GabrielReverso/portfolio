@@ -205,6 +205,28 @@ html:not(.scenes-ready) .page-root {
 	width: min(100%, 44vw, 720px);
 }
 
+/*
+ * Telas bem grandes: a foto cresce (e as formas junto, que são em em) e o
+ * conjunto ganha folga à direita, em vez de parar nos 720px / 1480px.
+ */
+@media screen and (min-width: 1600px) {
+	.hero-wrapper {
+		padding-right: max(4vw, calc(85vw - 1640px));
+	}
+
+	#home .hero-picture {
+		width: min(100%, 44vw, 820px);
+		font-size: clamp(1rem, 1.02vw, 1.35rem);
+	}
+}
+
+@media screen and (min-width: 2200px) {
+	#home .hero-picture {
+		width: min(100%, 920px);
+		font-size: 1.35rem;
+	}
+}
+
 @media screen and (max-width: 1430px) {
 	#home {
 		height: fit-content;

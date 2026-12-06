@@ -238,7 +238,7 @@ export default function MainSection({ contact }: Props) {
 						<ResponsiveIconScroll />
 					</a>
 				</div>
-				<div className="hero-picture relative mt-10 text-[0.625rem] md:text-xs lg:text-base">
+				<div className="hero-picture relative mt-10 select-none text-[0.625rem] md:text-xs lg:text-base">
 					<div className="hero-shapes absolute inset-0">
 						<div className="hero-deco absolute inset-0">
 						<BackgroundShape height="xl" width="lg" rounded color="#053eb0" left={"65%"} top={"40%"} zIndex={1} depth={50} />
@@ -249,13 +249,13 @@ export default function MainSection({ contact }: Props) {
 						<BackgroundShape height="xl" width="xl" rounded color="white" left={"18%"} top={"10%"} zIndex={1} solid={false} depth={20} />
 						</div>
 					</div>
-					<div className="hero-photo relative z-10 top-10 lg:top-16 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]">
+					<div className="hero-photo relative z-10 top-10 lg:top-16 [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] min-[1600px]:[mask-image:linear-gradient(to_bottom,#000_88%,transparent)]">
 						<div data-parallax={10}>
 							<Image
 								className="relative block w-full h-auto"
 								src={require("../assets/gabriel.webp")}
 								alt="Foto de Gabriel Reverso Pereira"
-								sizes="(min-width: 1024px) 40vw, 90vw"
+								sizes="(min-width: 2200px) 920px, (min-width: 1600px) 820px, (min-width: 1024px) 40vw, 90vw"
 								priority
 							/>
 						</div>
