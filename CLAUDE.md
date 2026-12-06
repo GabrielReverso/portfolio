@@ -19,7 +19,7 @@ pnpm lint     # roda o next lint
 
 O gerenciador de pacotes do projeto é o **pnpm** (fixado via `packageManager` em `package.json`). Não use `npm`/`yarn` para instalar ou atualizar dependências — isso geraria um `package-lock.json`/`yarn.lock` divergente do `pnpm-lock.yaml`.
 
-Não existe framework de testes (sem Jest/Vitest/Testing Library). A única verificação automática são os testes das funções puras (links seguros e datas da jornada), em `tests/*.test.mjs`, rodados com `node --test "tests/*.test.mjs"` (Node 22). Fora isso, valide com `npx tsc --noEmit`, build e navegador — não invente outros comandos de teste.
+Não existe framework de testes (sem Jest/Vitest/Testing Library). A única verificação automática são os testes das funções puras (links seguros, jornada, projetos, serviços, tecnologias, arquivos do CMS, trajetória da linha do tempo e órbitas), um arquivo por módulo em `tests/*.test.mjs`. Para ser testável, o módulo precisa ser puro e só pode importar irmãos com `import type` (o Node não resolve o alias `@/` nem imports sem extensão); pacotes externos podem. Ao criar lógica pura nova, escreva o teste junto. Rode com `node --test "tests/*.test.mjs"` (Node 22). Fora isso, valide com `npx tsc --noEmit`, build e navegador — não invente outros comandos de teste.
 
 O deploy é automático na Vercel: push em `master` publica em produção (`gabrielreverso.dev.br`) e as demais branches geram previews. O workflow `.github/workflows/deploy.yml` (GitHub Pages) deixa de existir na `master` quando esta branch for mergeada; ele continua só na branch `old`, que publica a versão antiga.
 
