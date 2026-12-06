@@ -24,6 +24,13 @@ No seletor de branch do admin a `master` vem por padrão; ao testar previews, es
 
 O otimizador do Next está ligado: `images.formats` serve AVIF e WebP e `images.localPatterns` libera só `/content/**` (CMS) e `/_next/static/media/**` (imagens importadas); qualquer outro caminho dá 400. Toda imagem usa `next/image` com `sizes` coerente com a largura renderizada, e só o hero tem `priority`. SVG (logos) entra com `.svg` na URL e não passa pelo otimizador. Medido ao percorrer a página e abrir dois modais: ~2,4 MB → 136 KB (desktop) e ~2,2 MB → 91 KB (celular).
 
+## Desempenho (Lighthouse)
+
+- `experimental.inlineCss` (em `next.config.ts`) embute o CSS no HTML: some o "render-blocking" das folhas de estilo e a cadeia HTML → CSS → fontes fica mais curta.
+- A fonte de ícones Fontello declara `font-display: swap`.
+- **Forced reflow** que sobra vem de dentro do GSAP/ScrollTrigger (`getComputedStyle` e medidas de layout ao montar as cenas) e do agendador do React; é inerente às cenas e não se corrige sem refazê-las.
+- Em máquina de desenvolvimento a nota local varia muito de uma rodada para outra (TBT e CLS oscilam); compare as métricas estruturais (render-blocking, font-display, cadeia de rede) e rode várias vezes. O número que vale é o da Vercel em produção.
+
 ## Build e validação local
 
 ```bash

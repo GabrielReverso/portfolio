@@ -11,6 +11,8 @@ const adminHeaders = [
 
 const nextConfig: NextConfig = {
 	reactStrictMode: true,
+	// Embute o CSS no HTML: tira as folhas de estilo do caminho crítico (render-blocking)
+	experimental: { inlineCss: true },
 	images: {
 		formats: ["image/avif", "image/webp"],
 		// O otimizador só atende as imagens do conteúdo do CMS e as do próprio
